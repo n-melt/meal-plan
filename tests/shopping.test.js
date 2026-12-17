@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {aggregate,priceItem,totals} from '../js/shopping.js';
+import {validate} from '../js/data.js';
+import {clean} from '../js/preferences.js';
+const item={foodId:'f',dimension:'mass',quantity:600,optional:false};
+const offer=(extra={})=>({foodId:'f',storeId:'s',chain:'Chain',quantity:500,unit:'g',price:4,checkedAt:'2026-11-12',...extra});
+test('round up whole packages and retain ingredient-use cost',()=>{const x=priceItem(item,[offer()]);assert.equal(x.offer.packages,2);assert.equal(x.offer.purchaseCost,8);assert.equal(x.offer.useCost,4.8);});
+test('store preference and minimum checkout cost',()=>{assert.equal(priceItem(item,[offer(),offer({storeId:'b',quantity:1000,price:6})]).offer.storeId,'b');assert.equal(priceItem(item,[offer(),offer({storeId:'b',quantity:1000,price:6})],['s']).offer.storeId,'s');});
+test('mass cannot match volume and missing price stays unknown',()=>{const x=priceItem(item,[offer({unit:'ml'})]);assert.equal(x.offer,null);assert.deepEqual(totals([x]),{use:0,purchase:0,unknown:1,known:0});});
+test('unknown and optional quantities never silently receive cost',()=>{assert.equal(priceItem({...item,quantity:null},[offer()]).offer,null);assert.equal(priceItem({...item,optional:true},[offer()]).offer,null);assert.equal(priceItem(item,[offer({price:null})]).offer,null);});
+test('equivalent units consolidate by food ID; ranges use upper bound',()=>{const d={foods:[{id:'f',name:'Flour'}],ingredients:[{id:'1',recipeId:'r',foodId:'f',quantity:1,unit:'kg'},{id:'2',recipeId:'q',foodId:'f',quantity:200,quantityMax:300,unit:'g'},{id:'3',recipeId:'q',foodId:'f',quantity:1,unit:'cup'}]};const a=aggregate(d,['r','q']);assert.equal(a.length,2);assert.equal(a.find(x=>x.dimension==='mass').quantity,1300);});
+test('recorded zero price is valid and invalid price does not become free',()=>{assert.equal(priceItem(item,[offer({price:0})]).offer.purchaseCost,0);assert.equal(priceItem(item,[offer({price:-1})]).offer,null);});
+test('preferences validated and deduplicated',()=>{assert.deepEqual(clean({selected:['r','r',3]}).selected,['r']);assert.throws(()=>clean({selected:'r'}));});
+test('ZIP cap and referential integrity enforced',()=>{const d={schemaVersion:1,recipes:[{id:'r'}],foods:[{id:'f'}],ingredients:[]};assert.throws(()=>validate(d,{schemaVersion:1,zipCodes:['12345','12346','12347','12348','12349','12350','12351'],prices:[]}));assert.throws(()=>validate({...d,ingredients:[{recipeId:'bad',foodId:'f'}]},{schemaVersion:1,zipCodes:[],prices:[]}));});
+import {read,write} from '../js/preferences.js';
+test('household and ZIP preferences remain isolated',()=>{const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};const s=clean({selected:['r'],favorites:['r'],checked:{x:true}});write('12345','A',s);assert.deepEqual(read('12345','A'),s);assert.deepEqual(read('54321','A').selected,[]);assert.deepEqual(read('12345','B').favorites,[]);});
