@@ -1,0 +1,1506 @@
+{
+  "schemaVersion": 1,
+  "description": "Culinary shopping categories. Herbs and seasonings are spices; legumes, nuts and seeds are proteins; dairy, oils and prepared sauces are misc. Workbook Category or Food type columns take precedence when converting.",
+  "foods": [
+    {
+      "id": "F0001",
+      "name": "all-purpose flour",
+      "category": "grain"
+    },
+    {
+      "id": "F0002",
+      "name": "allspice berries",
+      "category": "spice"
+    },
+    {
+      "id": "F0003",
+      "name": "annatto",
+      "category": "spice"
+    },
+    {
+      "id": "F0004",
+      "name": "apple cider vinegar",
+      "category": "misc"
+    },
+    {
+      "id": "F0005",
+      "name": "asparagus",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0006",
+      "name": "avocado",
+      "category": "fruit"
+    },
+    {
+      "id": "F0007",
+      "name": "avocado oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0008",
+      "name": "baby arugula",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0009",
+      "name": "baby bella mushrooms",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0010",
+      "name": "baby bok choy",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0011",
+      "name": "baby potatoes",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0012",
+      "name": "baby spinach",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0013",
+      "name": "baking powder",
+      "category": "misc"
+    },
+    {
+      "id": "F0014",
+      "name": "balsamic vinegar",
+      "category": "misc"
+    },
+    {
+      "id": "F0015",
+      "name": "basil pesto",
+      "category": "misc"
+    },
+    {
+      "id": "F0016",
+      "name": "basmati rice",
+      "category": "grain"
+    },
+    {
+      "id": "F0017",
+      "name": "bay leaves",
+      "category": "spice"
+    },
+    {
+      "id": "F0018",
+      "name": "bell peppers",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0019",
+      "name": "black pepper",
+      "category": "spice"
+    },
+    {
+      "id": "F0020",
+      "name": "black peppercorns",
+      "category": "spice"
+    },
+    {
+      "id": "F0021",
+      "name": "blue cheese",
+      "category": "misc"
+    },
+    {
+      "id": "F0022",
+      "name": "bone-in skin-on chicken breast",
+      "category": "protein"
+    },
+    {
+      "id": "F0023",
+      "name": "bone-in skin-on chicken drumstick",
+      "category": "protein"
+    },
+    {
+      "id": "F0024",
+      "name": "bone-in skin-on chicken pieces",
+      "category": "protein"
+    },
+    {
+      "id": "F0025",
+      "name": "bone-in skin-on chicken thigh",
+      "category": "protein"
+    },
+    {
+      "id": "F0026",
+      "name": "boneless chicken breast",
+      "category": "protein"
+    },
+    {
+      "id": "F0027",
+      "name": "boneless skinless chicken breast",
+      "category": "protein"
+    },
+    {
+      "id": "F0028",
+      "name": "boneless skinless chicken pieces",
+      "category": "protein"
+    },
+    {
+      "id": "F0029",
+      "name": "boneless skinless chicken thigh",
+      "category": "protein"
+    },
+    {
+      "id": "F0030",
+      "name": "broccoli",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0031",
+      "name": "brown sugar",
+      "category": "misc"
+    },
+    {
+      "id": "F0032",
+      "name": "brussels sprouts",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0033",
+      "name": "butter",
+      "category": "misc"
+    },
+    {
+      "id": "F0034",
+      "name": "butter lettuce",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0035",
+      "name": "butternut squash",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0036",
+      "name": "cabbage",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0037",
+      "name": "canned chopped tomatoes",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0038",
+      "name": "canola oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0039",
+      "name": "cardamom",
+      "category": "spice"
+    },
+    {
+      "id": "F0040",
+      "name": "cardamom pods",
+      "category": "spice"
+    },
+    {
+      "id": "F0041",
+      "name": "carrot",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0042",
+      "name": "cashews",
+      "category": "protein"
+    },
+    {
+      "id": "F0043",
+      "name": "cayenne pepper",
+      "category": "spice"
+    },
+    {
+      "id": "F0044",
+      "name": "celery",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0045",
+      "name": "cheddar cheese",
+      "category": "misc"
+    },
+    {
+      "id": "F0046",
+      "name": "cherry tomatoes",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0047",
+      "name": "chicken bone broth",
+      "category": "misc"
+    },
+    {
+      "id": "F0048",
+      "name": "chicken breast",
+      "category": "protein"
+    },
+    {
+      "id": "F0049",
+      "name": "chicken broth",
+      "category": "misc"
+    },
+    {
+      "id": "F0050",
+      "name": "chicken leg",
+      "category": "protein"
+    },
+    {
+      "id": "F0051",
+      "name": "chicken pieces",
+      "category": "protein"
+    },
+    {
+      "id": "F0052",
+      "name": "chicken tender",
+      "category": "protein"
+    },
+    {
+      "id": "F0053",
+      "name": "chicken thigh",
+      "category": "protein"
+    },
+    {
+      "id": "F0054",
+      "name": "chili oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0055",
+      "name": "chili paste (sambal oelek)",
+      "category": "misc"
+    },
+    {
+      "id": "F0056",
+      "name": "chili powder",
+      "category": "spice"
+    },
+    {
+      "id": "F0057",
+      "name": "chinkiang vinegar",
+      "category": "misc"
+    },
+    {
+      "id": "F0058",
+      "name": "chipotle peppers in adobo sauce",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0059",
+      "name": "cilantro",
+      "category": "spice"
+    },
+    {
+      "id": "F0060",
+      "name": "coconut milk",
+      "category": "misc"
+    },
+    {
+      "id": "F0061",
+      "name": "coconut oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0062",
+      "name": "cooked bacon",
+      "category": "protein"
+    },
+    {
+      "id": "F0063",
+      "name": "cooked black beans",
+      "category": "protein"
+    },
+    {
+      "id": "F0064",
+      "name": "cooked chicken",
+      "category": "protein"
+    },
+    {
+      "id": "F0065",
+      "name": "cooked corn",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0066",
+      "name": "cooked jasmine rice",
+      "category": "grain"
+    },
+    {
+      "id": "F0067",
+      "name": "cooked long-grain rice",
+      "category": "grain"
+    },
+    {
+      "id": "F0068",
+      "name": "cooked orzo",
+      "category": "grain"
+    },
+    {
+      "id": "F0069",
+      "name": "cooked quinoa",
+      "category": "grain"
+    },
+    {
+      "id": "F0070",
+      "name": "cooked rice",
+      "category": "grain"
+    },
+    {
+      "id": "F0071",
+      "name": "corn",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0072",
+      "name": "corn masa mix",
+      "category": "grain"
+    },
+    {
+      "id": "F0073",
+      "name": "corn tortillas",
+      "category": "grain"
+    },
+    {
+      "id": "F0074",
+      "name": "cornstarch",
+      "category": "grain"
+    },
+    {
+      "id": "F0075",
+      "name": "cotija cheese",
+      "category": "misc"
+    },
+    {
+      "id": "F0076",
+      "name": "cream cheese",
+      "category": "misc"
+    },
+    {
+      "id": "F0077",
+      "name": "creamy peanut butter",
+      "category": "protein"
+    },
+    {
+      "id": "F0078",
+      "name": "crushed fennel",
+      "category": "spice"
+    },
+    {
+      "id": "F0079",
+      "name": "crushed red pepper flakes",
+      "category": "spice"
+    },
+    {
+      "id": "F0080",
+      "name": "crushed tomatoes",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0081",
+      "name": "crusty bread",
+      "category": "grain"
+    },
+    {
+      "id": "F0082",
+      "name": "cucumber",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0083",
+      "name": "culantro",
+      "category": "spice"
+    },
+    {
+      "id": "F0084",
+      "name": "cumin",
+      "category": "spice"
+    },
+    {
+      "id": "F0085",
+      "name": "curry powder",
+      "category": "spice"
+    },
+    {
+      "id": "F0086",
+      "name": "daqoos",
+      "category": "misc"
+    },
+    {
+      "id": "F0087",
+      "name": "dark brown sugar",
+      "category": "misc"
+    },
+    {
+      "id": "F0088",
+      "name": "diamond crystal kosher salt",
+      "category": "spice"
+    },
+    {
+      "id": "F0089",
+      "name": "diced tomatoes",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0090",
+      "name": "dijon mustard",
+      "category": "misc"
+    },
+    {
+      "id": "F0091",
+      "name": "dried basil",
+      "category": "spice"
+    },
+    {
+      "id": "F0092",
+      "name": "dried dill",
+      "category": "spice"
+    },
+    {
+      "id": "F0093",
+      "name": "dried loomi lime",
+      "category": "spice"
+    },
+    {
+      "id": "F0094",
+      "name": "dried oregano",
+      "category": "spice"
+    },
+    {
+      "id": "F0095",
+      "name": "dried parsley",
+      "category": "spice"
+    },
+    {
+      "id": "F0096",
+      "name": "dried red chiles",
+      "category": "spice"
+    },
+    {
+      "id": "F0097",
+      "name": "dried rosemary",
+      "category": "spice"
+    },
+    {
+      "id": "F0098",
+      "name": "dried sage",
+      "category": "spice"
+    },
+    {
+      "id": "F0099",
+      "name": "dried thyme",
+      "category": "spice"
+    },
+    {
+      "id": "F0100",
+      "name": "egg",
+      "category": "protein"
+    },
+    {
+      "id": "F0101",
+      "name": "egg noodles",
+      "category": "grain"
+    },
+    {
+      "id": "F0102",
+      "name": "english cucumber",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0103",
+      "name": "extra virgin olive oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0104",
+      "name": "fajita seasoning",
+      "category": "spice"
+    },
+    {
+      "id": "F0105",
+      "name": "feta cheese",
+      "category": "misc"
+    },
+    {
+      "id": "F0106",
+      "name": "fine sea salt",
+      "category": "spice"
+    },
+    {
+      "id": "F0107",
+      "name": "fish sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0108",
+      "name": "flaky sea salt",
+      "category": "spice"
+    },
+    {
+      "id": "F0109",
+      "name": "fresh basil",
+      "category": "spice"
+    },
+    {
+      "id": "F0110",
+      "name": "fresh chives",
+      "category": "spice"
+    },
+    {
+      "id": "F0111",
+      "name": "fresh dill",
+      "category": "spice"
+    },
+    {
+      "id": "F0112",
+      "name": "fresh ginger",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0113",
+      "name": "fresh mint",
+      "category": "spice"
+    },
+    {
+      "id": "F0114",
+      "name": "fresh oregano",
+      "category": "spice"
+    },
+    {
+      "id": "F0115",
+      "name": "fresh parsley",
+      "category": "spice"
+    },
+    {
+      "id": "F0116",
+      "name": "fresh pumpkin",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0117",
+      "name": "fresh rosemary",
+      "category": "spice"
+    },
+    {
+      "id": "F0118",
+      "name": "fresh thai basil",
+      "category": "spice"
+    },
+    {
+      "id": "F0119",
+      "name": "fresh thai chiles",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0120",
+      "name": "fresh thyme",
+      "category": "spice"
+    },
+    {
+      "id": "F0121",
+      "name": "frisée",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0122",
+      "name": "frozen green beans",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0123",
+      "name": "full-fat coconut milk",
+      "category": "misc"
+    },
+    {
+      "id": "F0124",
+      "name": "full-fat plain greek yogurt",
+      "category": "misc"
+    },
+    {
+      "id": "F0125",
+      "name": "garam masala",
+      "category": "spice"
+    },
+    {
+      "id": "F0126",
+      "name": "garlic",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0127",
+      "name": "garlic powder",
+      "category": "spice"
+    },
+    {
+      "id": "F0128",
+      "name": "garlic tahini",
+      "category": "misc"
+    },
+    {
+      "id": "F0129",
+      "name": "ghee",
+      "category": "misc"
+    },
+    {
+      "id": "F0130",
+      "name": "gluten free tortillas",
+      "category": "grain"
+    },
+    {
+      "id": "F0131",
+      "name": "golden raisins",
+      "category": "fruit"
+    },
+    {
+      "id": "F0132",
+      "name": "greek olives",
+      "category": "fruit"
+    },
+    {
+      "id": "F0133",
+      "name": "green bell pepper",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0134",
+      "name": "green olives",
+      "category": "fruit"
+    },
+    {
+      "id": "F0135",
+      "name": "green onion",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0136",
+      "name": "ground allspice",
+      "category": "spice"
+    },
+    {
+      "id": "F0137",
+      "name": "ground chicken",
+      "category": "protein"
+    },
+    {
+      "id": "F0138",
+      "name": "ground cinnamon",
+      "category": "spice"
+    },
+    {
+      "id": "F0139",
+      "name": "ground cloves",
+      "category": "spice"
+    },
+    {
+      "id": "F0140",
+      "name": "ground coriander",
+      "category": "spice"
+    },
+    {
+      "id": "F0141",
+      "name": "ground ginger",
+      "category": "spice"
+    },
+    {
+      "id": "F0142",
+      "name": "ground nutmeg",
+      "category": "spice"
+    },
+    {
+      "id": "F0143",
+      "name": "ground turmeric",
+      "category": "spice"
+    },
+    {
+      "id": "F0144",
+      "name": "ground white pepper",
+      "category": "spice"
+    },
+    {
+      "id": "F0145",
+      "name": "half-and-half",
+      "category": "misc"
+    },
+    {
+      "id": "F0146",
+      "name": "heavy cream",
+      "category": "misc"
+    },
+    {
+      "id": "F0147",
+      "name": "honey",
+      "category": "misc"
+    },
+    {
+      "id": "F0148",
+      "name": "hot sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0149",
+      "name": "hummus",
+      "category": "protein"
+    },
+    {
+      "id": "F0150",
+      "name": "italian seasoning",
+      "category": "spice"
+    },
+    {
+      "id": "F0151",
+      "name": "italian/greek seasoning",
+      "category": "spice"
+    },
+    {
+      "id": "F0152",
+      "name": "jalapeño",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0153",
+      "name": "jamaican curry powder",
+      "category": "spice"
+    },
+    {
+      "id": "F0154",
+      "name": "jasmine rice",
+      "category": "grain"
+    },
+    {
+      "id": "F0155",
+      "name": "jerk seasoning",
+      "category": "spice"
+    },
+    {
+      "id": "F0156",
+      "name": "kalamata olives",
+      "category": "fruit"
+    },
+    {
+      "id": "F0157",
+      "name": "kale",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0158",
+      "name": "ketchup",
+      "category": "misc"
+    },
+    {
+      "id": "F0159",
+      "name": "khai jiao",
+      "category": "protein"
+    },
+    {
+      "id": "F0160",
+      "name": "kosher salt",
+      "category": "spice"
+    },
+    {
+      "id": "F0161",
+      "name": "lemon",
+      "category": "fruit"
+    },
+    {
+      "id": "F0162",
+      "name": "lemon juice",
+      "category": "fruit"
+    },
+    {
+      "id": "F0163",
+      "name": "lemon pepper seasoning",
+      "category": "spice"
+    },
+    {
+      "id": "F0164",
+      "name": "lemon wedges",
+      "category": "fruit"
+    },
+    {
+      "id": "F0165",
+      "name": "lemongrass",
+      "category": "spice"
+    },
+    {
+      "id": "F0166",
+      "name": "lettuce",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0167",
+      "name": "light brown sugar",
+      "category": "misc"
+    },
+    {
+      "id": "F0168",
+      "name": "light soy sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0169",
+      "name": "lime",
+      "category": "fruit"
+    },
+    {
+      "id": "F0170",
+      "name": "lime juice",
+      "category": "fruit"
+    },
+    {
+      "id": "F0171",
+      "name": "long grain white rice",
+      "category": "grain"
+    },
+    {
+      "id": "F0172",
+      "name": "low sodium soy sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0173",
+      "name": "low-sodium chicken broth",
+      "category": "misc"
+    },
+    {
+      "id": "F0174",
+      "name": "makrut lime leaves",
+      "category": "spice"
+    },
+    {
+      "id": "F0175",
+      "name": "mango",
+      "category": "fruit"
+    },
+    {
+      "id": "F0176",
+      "name": "marinara sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0177",
+      "name": "marsala cooking wine",
+      "category": "misc"
+    },
+    {
+      "id": "F0178",
+      "name": "mayonnaise",
+      "category": "misc"
+    },
+    {
+      "id": "F0179",
+      "name": "mexican cheese blend",
+      "category": "misc"
+    },
+    {
+      "id": "F0180",
+      "name": "microgreens",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0181",
+      "name": "milk",
+      "category": "misc"
+    },
+    {
+      "id": "F0182",
+      "name": "mixed fresh cilantro and thai basil",
+      "category": "spice"
+    },
+    {
+      "id": "F0183",
+      "name": "mixed fresh herbs",
+      "category": "spice"
+    },
+    {
+      "id": "F0184",
+      "name": "mixed pickling vegetables",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0185",
+      "name": "mixed sesame and sunflower seeds",
+      "category": "protein"
+    },
+    {
+      "id": "F0186",
+      "name": "molasses",
+      "category": "misc"
+    },
+    {
+      "id": "F0187",
+      "name": "mozzarella cheese",
+      "category": "misc"
+    },
+    {
+      "id": "F0188",
+      "name": "naan",
+      "category": "grain"
+    },
+    {
+      "id": "F0189",
+      "name": "neutral cooking oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0190",
+      "name": "olive oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0191",
+      "name": "olives",
+      "category": "fruit"
+    },
+    {
+      "id": "F0192",
+      "name": "onion",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0193",
+      "name": "onion powder",
+      "category": "spice"
+    },
+    {
+      "id": "F0194",
+      "name": "orange",
+      "category": "fruit"
+    },
+    {
+      "id": "F0195",
+      "name": "orange zest",
+      "category": "fruit"
+    },
+    {
+      "id": "F0196",
+      "name": "orzo",
+      "category": "grain"
+    },
+    {
+      "id": "F0197",
+      "name": "palm sugar",
+      "category": "misc"
+    },
+    {
+      "id": "F0198",
+      "name": "paprika",
+      "category": "spice"
+    },
+    {
+      "id": "F0199",
+      "name": "parmesan cheese",
+      "category": "misc"
+    },
+    {
+      "id": "F0200",
+      "name": "penne pasta",
+      "category": "grain"
+    },
+    {
+      "id": "F0201",
+      "name": "pepperoncini",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0202",
+      "name": "persian cucumber",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0203",
+      "name": "pickled jalapeños",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0204",
+      "name": "pickled onion",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0205",
+      "name": "pickled red onion",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0206",
+      "name": "pine nuts",
+      "category": "protein"
+    },
+    {
+      "id": "F0207",
+      "name": "pineapple salsa",
+      "category": "misc"
+    },
+    {
+      "id": "F0208",
+      "name": "pita bread",
+      "category": "grain"
+    },
+    {
+      "id": "F0209",
+      "name": "plain breadcrumbs",
+      "category": "grain"
+    },
+    {
+      "id": "F0210",
+      "name": "plain greek yogurt",
+      "category": "misc"
+    },
+    {
+      "id": "F0211",
+      "name": "plain whole-milk yogurt",
+      "category": "misc"
+    },
+    {
+      "id": "F0212",
+      "name": "plain yogurt",
+      "category": "misc"
+    },
+    {
+      "id": "F0213",
+      "name": "poblano pepper",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0214",
+      "name": "pomegranate",
+      "category": "fruit"
+    },
+    {
+      "id": "F0215",
+      "name": "potato",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0216",
+      "name": "powdered gelatin",
+      "category": "misc"
+    },
+    {
+      "id": "F0217",
+      "name": "prunes",
+      "category": "fruit"
+    },
+    {
+      "id": "F0218",
+      "name": "pumpkin puree",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0219",
+      "name": "radish",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0220",
+      "name": "raw cashews",
+      "category": "protein"
+    },
+    {
+      "id": "F0221",
+      "name": "red bell pepper",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0222",
+      "name": "red enchilada sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0223",
+      "name": "red onion",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0224",
+      "name": "red wine",
+      "category": "misc"
+    },
+    {
+      "id": "F0225",
+      "name": "red wine vinegar",
+      "category": "misc"
+    },
+    {
+      "id": "F0226",
+      "name": "rice noodles",
+      "category": "grain"
+    },
+    {
+      "id": "F0227",
+      "name": "rice vinegar",
+      "category": "misc"
+    },
+    {
+      "id": "F0228",
+      "name": "roasted bell pepper",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0229",
+      "name": "roasted cashews",
+      "category": "protein"
+    },
+    {
+      "id": "F0230",
+      "name": "roasted peanuts",
+      "category": "protein"
+    },
+    {
+      "id": "F0231",
+      "name": "roasted pistachios",
+      "category": "protein"
+    },
+    {
+      "id": "F0232",
+      "name": "roasted red pepper",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0233",
+      "name": "roma tomato",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0234",
+      "name": "romaine lettuce",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0235",
+      "name": "running wild pecan rub",
+      "category": "spice"
+    },
+    {
+      "id": "F0236",
+      "name": "russet potato",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0237",
+      "name": "sake",
+      "category": "misc"
+    },
+    {
+      "id": "F0238",
+      "name": "salsa verde",
+      "category": "misc"
+    },
+    {
+      "id": "F0239",
+      "name": "salt",
+      "category": "spice"
+    },
+    {
+      "id": "F0240",
+      "name": "salted butter",
+      "category": "misc"
+    },
+    {
+      "id": "F0241",
+      "name": "scotch bonnet pepper",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0242",
+      "name": "self-raising flour",
+      "category": "grain"
+    },
+    {
+      "id": "F0243",
+      "name": "serrano pepper",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0244",
+      "name": "sesame oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0245",
+      "name": "sesame seeds",
+      "category": "protein"
+    },
+    {
+      "id": "F0246",
+      "name": "shallot",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0247",
+      "name": "shaoxing wine",
+      "category": "misc"
+    },
+    {
+      "id": "F0248",
+      "name": "sichuan peppercorns",
+      "category": "spice"
+    },
+    {
+      "id": "F0249",
+      "name": "slivered almonds",
+      "category": "protein"
+    },
+    {
+      "id": "F0250",
+      "name": "smoked paprika",
+      "category": "spice"
+    },
+    {
+      "id": "F0251",
+      "name": "sour cream",
+      "category": "misc"
+    },
+    {
+      "id": "F0252",
+      "name": "sour orange",
+      "category": "fruit"
+    },
+    {
+      "id": "F0253",
+      "name": "sour orange juice",
+      "category": "fruit"
+    },
+    {
+      "id": "F0254",
+      "name": "southern thai curry paste",
+      "category": "misc"
+    },
+    {
+      "id": "F0255",
+      "name": "soy sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0256",
+      "name": "spaghetti",
+      "category": "grain"
+    },
+    {
+      "id": "F0257",
+      "name": "sriracha",
+      "category": "misc"
+    },
+    {
+      "id": "F0258",
+      "name": "steak seasoning",
+      "category": "spice"
+    },
+    {
+      "id": "F0259",
+      "name": "stoneground mustard",
+      "category": "misc"
+    },
+    {
+      "id": "F0260",
+      "name": "sugar",
+      "category": "misc"
+    },
+    {
+      "id": "F0261",
+      "name": "sumac",
+      "category": "spice"
+    },
+    {
+      "id": "F0262",
+      "name": "sun dried tomatoes",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0263",
+      "name": "sweet paprika",
+      "category": "spice"
+    },
+    {
+      "id": "F0264",
+      "name": "sweet thai chili sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0265",
+      "name": "tahini",
+      "category": "protein"
+    },
+    {
+      "id": "F0266",
+      "name": "tajin seasoning",
+      "category": "spice"
+    },
+    {
+      "id": "F0267",
+      "name": "tamari",
+      "category": "misc"
+    },
+    {
+      "id": "F0268",
+      "name": "thai eggplants",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0269",
+      "name": "thai green curry paste",
+      "category": "misc"
+    },
+    {
+      "id": "F0270",
+      "name": "thai red curry paste",
+      "category": "misc"
+    },
+    {
+      "id": "F0271",
+      "name": "thai yellow curry paste",
+      "category": "misc"
+    },
+    {
+      "id": "F0272",
+      "name": "toasted sesame oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0273",
+      "name": "tomatillos",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0274",
+      "name": "tomato",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0275",
+      "name": "tomato paste",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0276",
+      "name": "tomato sauce",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0277",
+      "name": "tortillas",
+      "category": "grain"
+    },
+    {
+      "id": "F0278",
+      "name": "tzatziki",
+      "category": "misc"
+    },
+    {
+      "id": "F0279",
+      "name": "unsalted butter",
+      "category": "misc"
+    },
+    {
+      "id": "F0280",
+      "name": "vegetable broth",
+      "category": "misc"
+    },
+    {
+      "id": "F0281",
+      "name": "vegetable oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0282",
+      "name": "vinegar",
+      "category": "misc"
+    },
+    {
+      "id": "F0283",
+      "name": "virgin coconut oil",
+      "category": "misc"
+    },
+    {
+      "id": "F0284",
+      "name": "water",
+      "category": "misc"
+    },
+    {
+      "id": "F0285",
+      "name": "waxy potato",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0286",
+      "name": "white beans",
+      "category": "protein"
+    },
+    {
+      "id": "F0287",
+      "name": "white bread",
+      "category": "grain"
+    },
+    {
+      "id": "F0288",
+      "name": "white distilled vinegar",
+      "category": "misc"
+    },
+    {
+      "id": "F0289",
+      "name": "white onion",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0290",
+      "name": "white rice",
+      "category": "grain"
+    },
+    {
+      "id": "F0291",
+      "name": "white wine",
+      "category": "misc"
+    },
+    {
+      "id": "F0292",
+      "name": "whole chicken",
+      "category": "protein"
+    },
+    {
+      "id": "F0293",
+      "name": "wonton wrappers",
+      "category": "grain"
+    },
+    {
+      "id": "F0294",
+      "name": "worcestershire sauce",
+      "category": "misc"
+    },
+    {
+      "id": "F0295",
+      "name": "yellow bell pepper",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0296",
+      "name": "yellow curry powder",
+      "category": "spice"
+    },
+    {
+      "id": "F0297",
+      "name": "yellow onion",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0298",
+      "name": "yellow squash",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0299",
+      "name": "yukon gold potato",
+      "category": "vegetable"
+    },
+    {
+      "id": "F0300",
+      "name": "zucchini",
+      "category": "vegetable"
+    }
+  ]
+}

@@ -1,0 +1,1361 @@
+{
+  "schemaVersion": 1,
+  "source": "Meal_Transformation_Graph.svg and embedded Meal_Transformation_Tree.html dataset",
+  "nodes": [
+    {
+      "id": "R001",
+      "x": 88.0,
+      "y": 681.5
+    },
+    {
+      "id": "R002",
+      "x": 435.0,
+      "y": 474.3076923076923
+    },
+    {
+      "id": "R003",
+      "x": 88.0,
+      "y": 519.5
+    },
+    {
+      "id": "R005",
+      "x": 88.0,
+      "y": 357.5
+    },
+    {
+      "id": "R006",
+      "x": 88.0,
+      "y": 762.5
+    },
+    {
+      "id": "R007",
+      "x": 435.0,
+      "y": 545.0769230769231
+    },
+    {
+      "id": "R008",
+      "x": 88.0,
+      "y": 924.5
+    },
+    {
+      "id": "R009",
+      "x": 435.0,
+      "y": 615.8461538461538
+    },
+    {
+      "id": "R018",
+      "x": 88.0,
+      "y": 843.5
+    },
+    {
+      "id": "R020",
+      "x": 435.0,
+      "y": 828.1538461538462
+    },
+    {
+      "id": "R027",
+      "x": 88.0,
+      "y": 1086.5
+    },
+    {
+      "id": "R030",
+      "x": 88.0,
+      "y": 600.5
+    },
+    {
+      "id": "R032",
+      "x": 435.0,
+      "y": 757.3846153846155
+    },
+    {
+      "id": "R033",
+      "x": 435.0,
+      "y": 898.9230769230769
+    },
+    {
+      "id": "R042",
+      "x": 435.0,
+      "y": 1111.2307692307693
+    },
+    {
+      "id": "R043",
+      "x": 435.0,
+      "y": 969.6923076923077
+    },
+    {
+      "id": "R044",
+      "x": 435.0,
+      "y": 1182.0
+    },
+    {
+      "id": "R045",
+      "x": 88.0,
+      "y": 1005.5
+    },
+    {
+      "id": "R054",
+      "x": 88.0,
+      "y": 438.5
+    },
+    {
+      "id": "R064",
+      "x": 435.0,
+      "y": 332.7692307692308
+    },
+    {
+      "id": "R065",
+      "x": 782.0,
+      "y": 722.0
+    },
+    {
+      "id": "R067",
+      "x": 435.0,
+      "y": 686.6153846153846
+    },
+    {
+      "id": "R069",
+      "x": 435.0,
+      "y": 1040.4615384615386
+    },
+    {
+      "id": "R013",
+      "x": 940.0,
+      "y": 385.5
+    },
+    {
+      "id": "R015",
+      "x": 940.0,
+      "y": 547.5
+    },
+    {
+      "id": "R016",
+      "x": 940.0,
+      "y": 628.5
+    },
+    {
+      "id": "R019",
+      "x": 940.0,
+      "y": 466.5
+    },
+    {
+      "id": "R025",
+      "x": 1298.0,
+      "y": 690.75
+    },
+    {
+      "id": "R036",
+      "x": 1298.0,
+      "y": 752.0
+    },
+    {
+      "id": "R037",
+      "x": 1298.0,
+      "y": 445.75
+    },
+    {
+      "id": "R038",
+      "x": 1656.0,
+      "y": 547.5
+    },
+    {
+      "id": "R039",
+      "x": 1298.0,
+      "y": 384.5
+    },
+    {
+      "id": "R040",
+      "x": 1298.0,
+      "y": 629.5
+    },
+    {
+      "id": "R041",
+      "x": 1656.0,
+      "y": 466.5
+    },
+    {
+      "id": "R011",
+      "x": 940.0,
+      "y": 961.0
+    },
+    {
+      "id": "R056",
+      "x": 940.0,
+      "y": 1042.0
+    },
+    {
+      "id": "R057",
+      "x": 1656.0,
+      "y": 1001.5
+    },
+    {
+      "id": "R059",
+      "x": 1656.0,
+      "y": 1082.5
+    },
+    {
+      "id": "R068",
+      "x": 940.0,
+      "y": 1123.0
+    },
+    {
+      "id": "R024",
+      "x": 88.0,
+      "y": 1338.5
+    },
+    {
+      "id": "R060",
+      "x": 504.0,
+      "y": 1379.0
+    },
+    {
+      "id": "R061",
+      "x": 88.0,
+      "y": 1419.5
+    },
+    {
+      "id": "R029",
+      "x": 662.0,
+      "y": 1338.5
+    },
+    {
+      "id": "R050",
+      "x": 662.0,
+      "y": 1419.5
+    },
+    {
+      "id": "R063",
+      "x": 1078.0,
+      "y": 1379.0
+    },
+    {
+      "id": "R022",
+      "x": 1652.0,
+      "y": 1379.0
+    },
+    {
+      "id": "R023",
+      "x": 1236.0,
+      "y": 1379.0
+    },
+    {
+      "id": "R034",
+      "x": 88.0,
+      "y": 1619.0
+    },
+    {
+      "id": "R048",
+      "x": 504.0,
+      "y": 1619.0
+    },
+    {
+      "id": "R051",
+      "x": 662.0,
+      "y": 1619.0
+    },
+    {
+      "id": "R053",
+      "x": 1078.0,
+      "y": 1619.0
+    },
+    {
+      "id": "R004",
+      "x": 67.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R010",
+      "x": 153.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R012",
+      "x": 239.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R014",
+      "x": 325.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R017",
+      "x": 411.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R021",
+      "x": 497.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R026",
+      "x": 583.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R028",
+      "x": 669.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R031",
+      "x": 755.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R035",
+      "x": 841.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R046",
+      "x": 927.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R047",
+      "x": 1013.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R049",
+      "x": 1099.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R052",
+      "x": 1185.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R055",
+      "x": 1271.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R058",
+      "x": 1357.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R062",
+      "x": 1443.0,
+      "y": 1838.0
+    },
+    {
+      "id": "R066",
+      "x": 1529.0,
+      "y": 1838.0
+    }
+  ],
+  "edges": [
+    {
+      "parent_id": "R003",
+      "parent": "Roasted Chicken and Vegetables",
+      "daughter_id": "R002",
+      "daughter": "Easy Homemade Chicken Stew",
+      "reused_component": "roasted chicken and potatoes/carrots",
+      "adaptation": "Remove meat from bones; add cooked chicken and vegetables near end; broth flavor changes",
+      "confidence": "conditional",
+      "parent_url": "https://www.budgetbytes.com/roasted-chicken-and-vegetables/",
+      "daughter_url": "https://www.budgetbytes.com/chicken-stew/",
+      "id": "R003>R002",
+      "path": {
+        "d": "M144.00,547.50 C287.50,547.50 287.50,502.31 431.00,502.31",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R001",
+      "parent": "Air Fryer Chicken Breast",
+      "daughter_id": "R007",
+      "daughter": "Greek Chicken Soup",
+      "reused_component": "cooked chicken breast",
+      "adaptation": "Add cooked chicken near the end instead of simmering raw chicken",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/air-fryer-chicken-breast/",
+      "daughter_url": "https://www.budgetbytes.com/greek-chicken-soup/",
+      "id": "R001>R007",
+      "path": {
+        "d": "M144.00,709.50 C287.50,709.50 287.50,573.08 431.00,573.08",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R003",
+      "parent": "Roasted Chicken and Vegetables",
+      "daughter_id": "R007",
+      "daughter": "Greek Chicken Soup",
+      "reused_component": "roasted chicken meat",
+      "adaptation": "Debone and shred; add to rice-lemon soup near end",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/roasted-chicken-and-vegetables/",
+      "daughter_url": "https://www.budgetbytes.com/greek-chicken-soup/",
+      "id": "R003>R007",
+      "path": {
+        "d": "M144.00,547.50 C287.50,547.50 287.50,573.08 431.00,573.08",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R001",
+      "parent": "Air Fryer Chicken Breast",
+      "daughter_id": "R009",
+      "daughter": "Homemade Chicken and Dumplings",
+      "reused_component": "cooked chicken breast",
+      "adaptation": "Use diced cooked breast in dumpling stew; simmer vegetables separately",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/air-fryer-chicken-breast/",
+      "daughter_url": "https://www.budgetbytes.com/chicken-and-dumplings/",
+      "id": "R001>R009",
+      "path": {
+        "d": "M144.00,709.50 C287.50,709.50 287.50,643.85 431.00,643.85",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R003",
+      "parent": "Roasted Chicken and Vegetables",
+      "daughter_id": "R009",
+      "daughter": "Homemade Chicken and Dumplings",
+      "reused_component": "roasted chicken meat and carrots",
+      "adaptation": "Debone and shred; use cooked carrots; make dumpling base separately",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/roasted-chicken-and-vegetables/",
+      "daughter_url": "https://www.budgetbytes.com/chicken-and-dumplings/",
+      "id": "R003>R009",
+      "path": {
+        "d": "M144.00,547.50 C287.50,547.50 287.50,643.85 431.00,643.85",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R001",
+      "parent": "Air Fryer Chicken Breast",
+      "daughter_id": "R020",
+      "daughter": "One Pot Creamy Pesto Chicken Pasta",
+      "reused_component": "cooked chicken breast",
+      "adaptation": "Cook pasta and pesto sauce; fold chicken in to warm",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/air-fryer-chicken-breast/",
+      "daughter_url": "https://www.budgetbytes.com/one-pot-creamy-pesto-chicken-pasta/",
+      "id": "R001>R020",
+      "path": {
+        "d": "M144.00,709.50 C287.50,709.50 287.50,856.15 431.00,856.15",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R006",
+      "parent": "Vegetables with Pesto Chicken",
+      "daughter_id": "R020",
+      "daughter": "One Pot Creamy Pesto Chicken Pasta",
+      "reused_component": "pesto chicken and vegetables",
+      "adaptation": "Use cooked pesto chicken; add pasta and creamy sauce",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/easy-pesto-chicken-and-vegetables/",
+      "daughter_url": "https://www.budgetbytes.com/one-pot-creamy-pesto-chicken-pasta/",
+      "id": "R006>R020",
+      "path": {
+        "d": "M144.00,790.50 C287.50,790.50 287.50,856.15 431.00,856.15",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R023",
+      "parent": "Spicy Grilled Jerk Chicken",
+      "daughter_id": "R022",
+      "daughter": "Rasta Pasta",
+      "reused_component": "jerk-seasoned cooked chicken",
+      "adaptation": "Reuse jerk chicken in rasta pasta; prepare pasta and creamy sauce",
+      "confidence": "strong",
+      "parent_url": "https://www.seriouseats.com/jerk-chicken",
+      "daughter_url": "https://www.budgetbytes.com/rasta-pasta/",
+      "id": "R023>R022",
+      "path": {
+        "d": "M1292.00,1407.00 C1470.00,1407.00 1470.00,1407.00 1648.00,1407.00",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R015",
+      "parent": "Greek Chicken",
+      "daughter_id": "R025",
+      "daughter": "Greek Goddess Chicken Lettuce Wraps",
+      "reused_component": "cooked Greek chicken",
+      "adaptation": "Use seasoned chicken in lettuce wraps; add fresh toppings",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/greek-marinated-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/greek-goddess-chicken-lettuce-wraps/",
+      "id": "R015>R025",
+      "path": {
+        "d": "M996.00,575.50 C1145.00,575.50 1145.00,718.75 1294.00,718.75",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R016",
+      "parent": "Chicken Shawarma",
+      "daughter_id": "R025",
+      "daughter": "Greek Goddess Chicken Lettuce Wraps",
+      "reused_component": "cooked shawarma chicken",
+      "adaptation": "Use in lettuce wraps; spice profile compatible",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/chicken-shawarma/",
+      "daughter_url": "https://www.halfbakedharvest.com/greek-goddess-chicken-lettuce-wraps/",
+      "id": "R016>R025",
+      "path": {
+        "d": "M996.00,656.50 C1145.00,656.50 1145.00,718.75 1294.00,718.75",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R001",
+      "parent": "Air Fryer Chicken Breast",
+      "daughter_id": "R032",
+      "daughter": "Sesame Ginger Orange Chicken Salad",
+      "reused_component": "cooked chicken breast",
+      "adaptation": "Recipe explicitly calls for cooked chicken",
+      "confidence": "direct",
+      "parent_url": "https://www.budgetbytes.com/air-fryer-chicken-breast/",
+      "daughter_url": "https://www.halfbakedharvest.com/orange-chicken-salad/",
+      "id": "R001>R032",
+      "path": {
+        "d": "M144.00,709.50 C287.50,709.50 287.50,785.38 431.00,785.38",
+        "stroke": "#176b58",
+        "dash": "",
+        "kind": "direct"
+      }
+    },
+    {
+      "parent_id": "R018",
+      "parent": "Sous Vide and Smoked Chicken",
+      "daughter_id": "R032",
+      "daughter": "Sesame Ginger Orange Chicken Salad",
+      "reused_component": "smoked cooked chicken",
+      "adaptation": "Recipe calls for cooked chicken; smoked flavor may dominate",
+      "confidence": "direct",
+      "parent_url": "https://recipes.anovaculinary.com/recipe/sous-vide-and-smoked-chicken",
+      "daughter_url": "https://www.halfbakedharvest.com/orange-chicken-salad/",
+      "id": "R018>R032",
+      "path": {
+        "d": "M144.00,871.50 C287.50,871.50 287.50,785.38 431.00,785.38",
+        "stroke": "#176b58",
+        "dash": "",
+        "kind": "direct"
+      }
+    },
+    {
+      "parent_id": "R030",
+      "parent": "Easy Stir-Fried Chicken With Ginger and Scallions",
+      "daughter_id": "R032",
+      "daughter": "Sesame Ginger Orange Chicken Salad",
+      "reused_component": "ginger-scallion chicken",
+      "adaptation": "Reuse cooked chicken in sesame ginger salad; cool safely",
+      "confidence": "strong",
+      "parent_url": "https://www.seriouseats.com/easy-stir-fried-chicken-ginger-scallions-recipe",
+      "daughter_url": "https://www.halfbakedharvest.com/orange-chicken-salad/",
+      "id": "R030>R032",
+      "path": {
+        "d": "M144.00,628.50 C287.50,628.50 287.50,785.38 431.00,785.38",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R001",
+      "parent": "Air Fryer Chicken Breast",
+      "daughter_id": "R033",
+      "daughter": "Pesto Chicken and Avocado Bacon Salad Wraps",
+      "reused_component": "cooked chicken breast",
+      "adaptation": "Recipe explicitly calls for cooked chicken",
+      "confidence": "direct",
+      "parent_url": "https://www.budgetbytes.com/air-fryer-chicken-breast/",
+      "daughter_url": "https://www.halfbakedharvest.com/pesto-chicken-and-avocado-bacon-salad-wraps/",
+      "id": "R001>R033",
+      "path": {
+        "d": "M144.00,709.50 C287.50,709.50 287.50,926.92 431.00,926.92",
+        "stroke": "#176b58",
+        "dash": "",
+        "kind": "direct"
+      }
+    },
+    {
+      "parent_id": "R018",
+      "parent": "Sous Vide and Smoked Chicken",
+      "daughter_id": "R033",
+      "daughter": "Pesto Chicken and Avocado Bacon Salad Wraps",
+      "reused_component": "smoked cooked chicken",
+      "adaptation": "Recipe calls for cooked chicken; smoked flavor pairs with bacon",
+      "confidence": "direct",
+      "parent_url": "https://recipes.anovaculinary.com/recipe/sous-vide-and-smoked-chicken",
+      "daughter_url": "https://www.halfbakedharvest.com/pesto-chicken-and-avocado-bacon-salad-wraps/",
+      "id": "R018>R033",
+      "path": {
+        "d": "M144.00,871.50 C287.50,871.50 287.50,926.92 431.00,926.92",
+        "stroke": "#176b58",
+        "dash": "",
+        "kind": "direct"
+      }
+    },
+    {
+      "parent_id": "R006",
+      "parent": "Vegetables with Pesto Chicken",
+      "daughter_id": "R033",
+      "daughter": "Pesto Chicken and Avocado Bacon Salad Wraps",
+      "reused_component": "pesto chicken",
+      "adaptation": "Use cooked pesto chicken in salad wraps",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/easy-pesto-chicken-and-vegetables/",
+      "daughter_url": "https://www.halfbakedharvest.com/pesto-chicken-and-avocado-bacon-salad-wraps/",
+      "id": "R006>R033",
+      "path": {
+        "d": "M144.00,790.50 C287.50,790.50 287.50,926.92 431.00,926.92",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R016",
+      "parent": "Chicken Shawarma",
+      "daughter_id": "R036",
+      "daughter": "Chicken Meatball Pita Bowls with Seasoned Fries and Feta",
+      "reused_component": "cooked shawarma chicken",
+      "adaptation": "Replace meatballs with shawarma chicken; not original meatball dish",
+      "confidence": "conditional",
+      "parent_url": "https://www.budgetbytes.com/chicken-shawarma/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-meatball-pita-bowls/",
+      "id": "R016>R036",
+      "path": {
+        "d": "M996.00,656.50 C1145.00,656.50 1145.00,780.00 1294.00,780.00",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R015",
+      "parent": "Greek Chicken",
+      "daughter_id": "R037",
+      "daughter": "Chicken Souvlaki Bowls with Garlic Fries",
+      "reused_component": "cooked Greek chicken",
+      "adaptation": "Use in souvlaki bowls; cook fries and assemble",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/greek-marinated-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-souvlaki-bowls/",
+      "id": "R015>R037",
+      "path": {
+        "d": "M996.00,575.50 C1145.00,575.50 1145.00,473.75 1294.00,473.75",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R015",
+      "parent": "Greek Chicken",
+      "daughter_id": "R038",
+      "daughter": "Chicken Tzatziki Bowls",
+      "reused_component": "cooked Greek chicken",
+      "adaptation": "Use in tzatziki bowls; add fresh vegetables",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/greek-marinated-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-tzatziki-bowls/",
+      "id": "R015>R038",
+      "path": {
+        "d": "M996.00,575.50 C1161.00,575.50 1161.00,535.00 1326.00,535.00 C1489.00,535.00 1489.00,575.50 1652.00,575.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R016",
+      "parent": "Chicken Shawarma",
+      "daughter_id": "R038",
+      "daughter": "Chicken Tzatziki Bowls",
+      "reused_component": "cooked shawarma chicken",
+      "adaptation": "Use in tzatziki bowls; add fresh toppings",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/chicken-shawarma/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-tzatziki-bowls/",
+      "id": "R016>R038",
+      "path": {
+        "d": "M996.00,656.50 C1161.00,656.50 1161.00,596.25 1326.00,596.25 C1489.00,596.25 1489.00,575.50 1652.00,575.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R037",
+      "parent": "Chicken Souvlaki Bowls with Garlic Fries",
+      "daughter_id": "R038",
+      "daughter": "Chicken Tzatziki Bowls",
+      "reused_component": "souvlaki chicken and Greek toppings",
+      "adaptation": "Reuse cooked chicken in tzatziki bowls",
+      "confidence": "strong",
+      "parent_url": "https://www.halfbakedharvest.com/chicken-souvlaki-bowls/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-tzatziki-bowls/",
+      "id": "R037>R038",
+      "path": {
+        "d": "M1354.00,473.75 C1503.00,473.75 1503.00,575.50 1652.00,575.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R015",
+      "parent": "Greek Chicken",
+      "daughter_id": "R039",
+      "daughter": "Greek Chicken Bowls with Tahini Feta Sauce",
+      "reused_component": "cooked Greek chicken",
+      "adaptation": "Use in rice bowls; add tahini-feta sauce",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/greek-marinated-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-bowls-with-feta-sauce/",
+      "id": "R015>R039",
+      "path": {
+        "d": "M996.00,575.50 C1145.00,575.50 1145.00,412.50 1294.00,412.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R015",
+      "parent": "Greek Chicken",
+      "daughter_id": "R040",
+      "daughter": "Greek Lemon Chicken Bowls with Sizzled Mint Goddess Sauce",
+      "reused_component": "cooked Greek chicken",
+      "adaptation": "Use in orzo bowls; add mint dressing and vegetables",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/greek-marinated-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/greek-lemon-chicken-bowls/",
+      "id": "R015>R040",
+      "path": {
+        "d": "M996.00,575.50 C1145.00,575.50 1145.00,657.50 1294.00,657.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R019",
+      "parent": "Sheet-Pan Chimichurri Chicken",
+      "daughter_id": "R040",
+      "daughter": "Greek Lemon Chicken Bowls with Sizzled Mint Goddess Sauce",
+      "reused_component": "chimichurri chicken and roasted vegetables",
+      "adaptation": "Reuse chicken/vegetables in orzo bowls; herb flavor compatible",
+      "confidence": "strong",
+      "parent_url": "https://www.seriouseats.com/sheet-pan-chimichurri-chicken-recipe-11786235",
+      "daughter_url": "https://www.halfbakedharvest.com/greek-lemon-chicken-bowls/",
+      "id": "R019>R040",
+      "path": {
+        "d": "M996.00,494.50 C1145.00,494.50 1145.00,657.50 1294.00,657.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R013",
+      "parent": "One Pot Lemon Pepper Chicken with Orzo",
+      "daughter_id": "R041",
+      "daughter": "Greek Tahini Chicken and Feta Orzo Bowls",
+      "reused_component": "cooked lemon chicken and orzo",
+      "adaptation": "Use existing chicken/orzo in bowl; add vegetables and tahini; adjust seasoning",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/lemon-pepper-chicken-with-orzo/",
+      "daughter_url": "https://www.halfbakedharvest.com/tahini-chicken-and-feta-orzo-bowls/",
+      "id": "R013>R041",
+      "path": {
+        "d": "M996.00,413.50 C1161.00,413.50 1161.00,290.00 1326.00,290.00 C1489.00,290.00 1489.00,494.50 1652.00,494.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R019",
+      "parent": "Sheet-Pan Chimichurri Chicken",
+      "daughter_id": "R041",
+      "daughter": "Greek Tahini Chicken and Feta Orzo Bowls",
+      "reused_component": "chimichurri chicken and roasted vegetables",
+      "adaptation": "Reuse chicken in feta-orzo bowl; make orzo separately",
+      "confidence": "strong",
+      "parent_url": "https://www.seriouseats.com/sheet-pan-chimichurri-chicken-recipe-11786235",
+      "daughter_url": "https://www.halfbakedharvest.com/tahini-chicken-and-feta-orzo-bowls/",
+      "id": "R019>R041",
+      "path": {
+        "d": "M996.00,494.50 C1161.00,494.50 1161.00,351.25 1326.00,351.25 C1489.00,351.25 1489.00,494.50 1652.00,494.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R039",
+      "parent": "Greek Chicken Bowls with Tahini Feta Sauce",
+      "daughter_id": "R041",
+      "daughter": "Greek Tahini Chicken and Feta Orzo Bowls",
+      "reused_component": "Greek chicken, feta and vegetables",
+      "adaptation": "Reuse chicken and toppings; add cooked orzo",
+      "confidence": "strong",
+      "parent_url": "https://www.halfbakedharvest.com/chicken-bowls-with-feta-sauce/",
+      "daughter_url": "https://www.halfbakedharvest.com/tahini-chicken-and-feta-orzo-bowls/",
+      "id": "R039>R041",
+      "path": {
+        "d": "M1354.00,412.50 C1503.00,412.50 1503.00,494.50 1652.00,494.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R008",
+      "parent": "Sheet Pan Chicken Fajitas",
+      "daughter_id": "R042",
+      "daughter": "Crispy Chicken Tinga Taquitos with Salty Lime Avocado Crema",
+      "reused_component": "fajita chicken",
+      "adaptation": "Replace ground chicken tinga with shredded fajita chicken; change texture and seasoning",
+      "confidence": "conditional",
+      "parent_url": "https://www.budgetbytes.com/oven-fajitas/",
+      "daughter_url": "https://www.halfbakedharvest.com/crispy-chicken-tinga-taquitos/",
+      "id": "R008>R042",
+      "path": {
+        "d": "M144.00,952.50 C287.50,952.50 287.50,1139.23 431.00,1139.23",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R027",
+      "parent": "Chipotle Honey Chicken Recipe",
+      "daughter_id": "R042",
+      "daughter": "Crispy Chicken Tinga Taquitos with Salty Lime Avocado Crema",
+      "reused_component": "chipotle chicken",
+      "adaptation": "Use shredded chipotle chicken instead of ground tinga; assemble taquitos",
+      "confidence": "conditional",
+      "parent_url": "https://www.budgetbytes.com/honey-chipotle-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/crispy-chicken-tinga-taquitos/",
+      "id": "R027>R042",
+      "path": {
+        "d": "M144.00,1114.50 C287.50,1114.50 287.50,1139.23 431.00,1139.23",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R001",
+      "parent": "Air Fryer Chicken Breast",
+      "daughter_id": "R043",
+      "daughter": "Fajita Chicken and Avocado Ranch Salad Wraps",
+      "reused_component": "cooked chicken breast",
+      "adaptation": "Recipe explicitly calls for cooked chicken; season with fajita spices",
+      "confidence": "direct",
+      "parent_url": "https://www.budgetbytes.com/air-fryer-chicken-breast/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-and-avocado-ranch-salad-wraps/",
+      "id": "R001>R043",
+      "path": {
+        "d": "M144.00,709.50 C287.50,709.50 287.50,997.69 431.00,997.69",
+        "stroke": "#176b58",
+        "dash": "",
+        "kind": "direct"
+      }
+    },
+    {
+      "parent_id": "R008",
+      "parent": "Sheet Pan Chicken Fajitas",
+      "daughter_id": "R043",
+      "daughter": "Fajita Chicken and Avocado Ranch Salad Wraps",
+      "reused_component": "fajita chicken, peppers and onions",
+      "adaptation": "Recipe explicitly uses cooked chicken and roasted peppers; use fajita filling",
+      "confidence": "direct",
+      "parent_url": "https://www.budgetbytes.com/oven-fajitas/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-and-avocado-ranch-salad-wraps/",
+      "id": "R008>R043",
+      "path": {
+        "d": "M144.00,952.50 C287.50,952.50 287.50,997.69 431.00,997.69",
+        "stroke": "#176b58",
+        "dash": "",
+        "kind": "direct"
+      }
+    },
+    {
+      "parent_id": "R018",
+      "parent": "Sous Vide and Smoked Chicken",
+      "daughter_id": "R043",
+      "daughter": "Fajita Chicken and Avocado Ranch Salad Wraps",
+      "reused_component": "smoked cooked chicken",
+      "adaptation": "Use as cooked protein in fajita wraps; add fajita seasoning",
+      "confidence": "strong",
+      "parent_url": "https://recipes.anovaculinary.com/recipe/sous-vide-and-smoked-chicken",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-and-avocado-ranch-salad-wraps/",
+      "id": "R018>R043",
+      "path": {
+        "d": "M144.00,871.50 C287.50,871.50 287.50,997.69 431.00,997.69",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R008",
+      "parent": "Sheet Pan Chicken Fajitas",
+      "daughter_id": "R044",
+      "daughter": "One Skillet Street Corn Chicken Enchilada Bake",
+      "reused_component": "fajita chicken, peppers and onions",
+      "adaptation": "Use cooked fajita filling in enchilada bake; reduce initial saut\u00e9",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/oven-fajitas/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-enchilada-bake/",
+      "id": "R008>R044",
+      "path": {
+        "d": "M144.00,952.50 C287.50,952.50 287.50,1210.00 431.00,1210.00",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R027",
+      "parent": "Chipotle Honey Chicken Recipe",
+      "daughter_id": "R044",
+      "daughter": "One Skillet Street Corn Chicken Enchilada Bake",
+      "reused_component": "chipotle chicken",
+      "adaptation": "Reuse chicken in enchilada bake; prepare peppers and sauce",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/honey-chipotle-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-enchilada-bake/",
+      "id": "R027>R044",
+      "path": {
+        "d": "M144.00,1114.50 C287.50,1114.50 287.50,1210.00 431.00,1210.00",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R045",
+      "parent": "Slow Cooker Salsa Verde Chicken Tacos",
+      "daughter_id": "R044",
+      "daughter": "One Skillet Street Corn Chicken Enchilada Bake",
+      "reused_component": "salsa-verde cooked chicken",
+      "adaptation": "Use in enchilada bake; green salsa alters red-sauce flavor",
+      "confidence": "strong",
+      "parent_url": "https://www.seriouseats.com/slow-cooker-salsa-verde-chicken-tacos-recipe-11908997",
+      "daughter_url": "https://www.halfbakedharvest.com/chicken-enchilada-bake/",
+      "id": "R045>R044",
+      "path": {
+        "d": "M144.00,1033.50 C287.50,1033.50 287.50,1210.00 431.00,1210.00",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R034",
+      "parent": "Spaghetti and Parmesan Chicken Meatballs",
+      "daughter_id": "R048",
+      "daughter": "Sopa de Alb\u00f3ndigas de Pollo (Nicaraguan Chicken Meatball Soup)",
+      "reused_component": "cooked chicken meatballs",
+      "adaptation": "Use pre-cooked meatballs in soup; Italian seasoning changes flavor",
+      "confidence": "conditional",
+      "parent_url": "https://www.seriouseats.com/spaghetti-and-parmesan-chicken-meatballs-recipe-11799003",
+      "daughter_url": "https://www.seriouseats.com/sopa-de-albondigas-de-pollo-nicaraguan-chicken-meatball-soup-recipe-11878787",
+      "id": "R034>R048",
+      "path": {
+        "d": "M144.00,1647.00 C322.00,1647.00 322.00,1647.00 500.00,1647.00",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R051",
+      "parent": "Kaeng Kari Kai (Thai Chicken Yellow Curry)",
+      "daughter_id": "R053",
+      "daughter": "Simple Thai Yellow Chicken Pumpkin Curry",
+      "reused_component": "cooked yellow curry chicken and potatoes",
+      "adaptation": "Adapt curry with pumpkin; not a direct execution of original recipe",
+      "confidence": "conditional",
+      "parent_url": "https://www.seriouseats.com/chicken-yellow-curry-recipe",
+      "daughter_url": "https://www.halfbakedharvest.com/simple-thai-yellow-chicken-pumpkin-curry/",
+      "id": "R051>R053",
+      "path": {
+        "d": "M718.00,1647.00 C896.00,1647.00 896.00,1647.00 1074.00,1647.00",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R056",
+      "parent": "30 Minute Spicy Indian Butter Chicken",
+      "daughter_id": "R057",
+      "daughter": "Creamy Butternut Squash Butter Chicken",
+      "reused_component": "cooked butter chicken and sauce",
+      "adaptation": "Add cooked squash; adaptation of existing curry",
+      "confidence": "strong",
+      "parent_url": "https://www.halfbakedharvest.com/butter-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/butternut-squash-butter-chicken/",
+      "id": "R056>R057",
+      "path": {
+        "d": "M996.00,1070.00 C1324.00,1070.00 1324.00,1029.50 1652.00,1029.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R011",
+      "parent": "Easy Slow Cooker Chicken Tikka Masala",
+      "daughter_id": "R057",
+      "daughter": "Creamy Butternut Squash Butter Chicken",
+      "reused_component": "cooked tikka chicken and tomato-cream sauce",
+      "adaptation": "Add roasted squash to leftover tikka masala; adaptation, not original recipe",
+      "confidence": "conditional",
+      "parent_url": "https://www.budgetbytes.com/slow-cooker-chicken-tikka-masala/",
+      "daughter_url": "https://www.halfbakedharvest.com/butternut-squash-butter-chicken/",
+      "id": "R011>R057",
+      "path": {
+        "d": "M996.00,989.00 C1324.00,989.00 1324.00,1029.50 1652.00,1029.50",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R068",
+      "parent": "Garam Masala Chicken Curry Recipe",
+      "daughter_id": "R057",
+      "daughter": "Creamy Butternut Squash Butter Chicken",
+      "reused_component": "cooked garam-masala chicken curry",
+      "adaptation": "Adapt curry with butternut squash; differs from original butter chicken",
+      "confidence": "conditional",
+      "parent_url": "https://nourishedkitchen.com/garam-masala-chicken-curry/",
+      "daughter_url": "https://www.halfbakedharvest.com/butternut-squash-butter-chicken/",
+      "id": "R068>R057",
+      "path": {
+        "d": "M996.00,1151.00 C1324.00,1151.00 1324.00,1029.50 1652.00,1029.50",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R056",
+      "parent": "30 Minute Spicy Indian Butter Chicken",
+      "daughter_id": "R059",
+      "daughter": "One Pan Sesame Pumpkin Butter Chicken",
+      "reused_component": "cooked butter chicken and sauce",
+      "adaptation": "Add pumpkin and sesame; adaptation of existing curry",
+      "confidence": "strong",
+      "parent_url": "https://www.halfbakedharvest.com/butter-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/pumpkin-butter-chicken/",
+      "id": "R056>R059",
+      "path": {
+        "d": "M996.00,1070.00 C1324.00,1070.00 1324.00,1110.50 1652.00,1110.50",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R011",
+      "parent": "Easy Slow Cooker Chicken Tikka Masala",
+      "daughter_id": "R059",
+      "daughter": "One Pan Sesame Pumpkin Butter Chicken",
+      "reused_component": "cooked tikka chicken and sauce",
+      "adaptation": "Add pumpkin and sesame to leftover sauce; adaptation, not original recipe",
+      "confidence": "conditional",
+      "parent_url": "https://www.budgetbytes.com/slow-cooker-chicken-tikka-masala/",
+      "daughter_url": "https://www.halfbakedharvest.com/pumpkin-butter-chicken/",
+      "id": "R011>R059",
+      "path": {
+        "d": "M996.00,989.00 C1324.00,989.00 1324.00,1110.50 1652.00,1110.50",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R068",
+      "parent": "Garam Masala Chicken Curry Recipe",
+      "daughter_id": "R059",
+      "daughter": "One Pan Sesame Pumpkin Butter Chicken",
+      "reused_component": "cooked garam-masala chicken curry",
+      "adaptation": "Adapt curry with pumpkin; differs from original butter chicken",
+      "confidence": "conditional",
+      "parent_url": "https://nourishedkitchen.com/garam-masala-chicken-curry/",
+      "daughter_url": "https://www.halfbakedharvest.com/pumpkin-butter-chicken/",
+      "id": "R068>R059",
+      "path": {
+        "d": "M996.00,1151.00 C1324.00,1151.00 1324.00,1110.50 1652.00,1110.50",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R024",
+      "parent": "Easy Teriyaki Chicken",
+      "daughter_id": "R060",
+      "daughter": "Sous Vide Teriyaki Chicken Bowl",
+      "reused_component": "teriyaki chicken",
+      "adaptation": "Reuse cooked teriyaki chicken in rice bowl; prepare rice and pickles",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/easy-teriyaki-chicken/",
+      "daughter_url": "https://recipes.anovaculinary.com/recipe/sous-vide-teriyaki-chicken-bowl",
+      "id": "R024>R060",
+      "path": {
+        "d": "M144.00,1366.50 C322.00,1366.50 322.00,1407.00 500.00,1407.00",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R061",
+      "parent": "Sous Vide Teriyaki Chicken Breast",
+      "daughter_id": "R060",
+      "daughter": "Sous Vide Teriyaki Chicken Bowl",
+      "reused_component": "cooked teriyaki chicken breast",
+      "adaptation": "Use in teriyaki rice bowl; prepare rice, sauce and pickles",
+      "confidence": "strong",
+      "parent_url": "https://recipes.anovaculinary.com/recipe/sous-vide-teriyaki-chicken-breast",
+      "daughter_url": "https://recipes.anovaculinary.com/recipe/sous-vide-teriyaki-chicken-bowl",
+      "id": "R061>R060",
+      "path": {
+        "d": "M144.00,1447.50 C322.00,1447.50 322.00,1407.00 500.00,1407.00",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R029",
+      "parent": "Thai Peanut Chicken | Half Baked Harvest",
+      "daughter_id": "R063",
+      "daughter": "30 Minute Creamy Thai Turmeric Chicken and Noodles",
+      "reused_component": "cooked Thai peanut chicken",
+      "adaptation": "Use cooked chicken in turmeric noodles; peanut sauce may alter intended flavor",
+      "confidence": "conditional",
+      "parent_url": "https://www.halfbakedharvest.com/thai-peanut-chicken-pumpkin-curry-wsticky-pomegranate-rice/",
+      "daughter_url": "https://www.halfbakedharvest.com/thai-turmeric-chicken-and-noodles/",
+      "id": "R029>R063",
+      "path": {
+        "d": "M718.00,1366.50 C896.00,1366.50 896.00,1407.00 1074.00,1407.00",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R050",
+      "parent": "Gaeng Khiao Waan Gai (Thai Green Curry with Chicken)",
+      "daughter_id": "R063",
+      "daughter": "30 Minute Creamy Thai Turmeric Chicken and Noodles",
+      "reused_component": "cooked chicken in coconut curry",
+      "adaptation": "Adapt green curry into noodle soup; green-curry flavor remains",
+      "confidence": "conditional",
+      "parent_url": "https://www.seriouseats.com/gaeng-khiao-waan-gai-thai-green-curry-with-chicken-recipe-5189726",
+      "daughter_url": "https://www.halfbakedharvest.com/thai-turmeric-chicken-and-noodles/",
+      "id": "R050>R063",
+      "path": {
+        "d": "M718.00,1447.50 C896.00,1447.50 896.00,1407.00 1074.00,1407.00",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R054",
+      "parent": "Thai Basil Sesame Cashew Chicken with Coconut Rice",
+      "daughter_id": "R064",
+      "daughter": "Better Than Takeout Sweet Thai Basil Chicken",
+      "reused_component": "cooked basil chicken and cashews",
+      "adaptation": "Use chicken and cashews in Thai basil bowl; different sauce",
+      "confidence": "strong",
+      "parent_url": "https://www.halfbakedharvest.com/sesame-cashew-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/better-than-takeout-sweet-thai-basil-chicken/",
+      "id": "R054>R064",
+      "path": {
+        "d": "M144.00,466.50 C287.50,466.50 287.50,360.77 431.00,360.77",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R030",
+      "parent": "Easy Stir-Fried Chicken With Ginger and Scallions",
+      "daughter_id": "R065",
+      "daughter": "Thai Black Pepper Chicken and Garlic Noodles",
+      "reused_component": "ginger-scallion chicken",
+      "adaptation": "Reuse chicken in garlic noodles; prepare noodles and broccoli",
+      "confidence": "strong",
+      "parent_url": "https://www.seriouseats.com/easy-stir-fried-chicken-ginger-scallions-recipe",
+      "daughter_url": "https://www.halfbakedharvest.com/thai-black-pepper-chicken/",
+      "id": "R030>R065",
+      "path": {
+        "d": "M144.00,628.50 C303.50,628.50 303.50,431.54 463.00,431.54 C620.50,431.54 620.50,750.00 778.00,750.00",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R005",
+      "parent": "Easy 5-star Chicken Stir Fry",
+      "daughter_id": "R065",
+      "daughter": "Thai Black Pepper Chicken and Garlic Noodles",
+      "reused_component": "cooked chicken and broccoli",
+      "adaptation": "Reuse stir-fried chicken/broccoli; make garlic noodle sauce; existing soy flavor persists",
+      "confidence": "conditional",
+      "parent_url": "https://www.budgetbytes.com/chicken-stir-fry/",
+      "daughter_url": "https://www.halfbakedharvest.com/thai-black-pepper-chicken/",
+      "id": "R005>R065",
+      "path": {
+        "d": "M144.00,385.50 C303.50,385.50 303.50,290.00 463.00,290.00 C620.50,290.00 620.50,750.00 778.00,750.00",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R064",
+      "parent": "Better Than Takeout Sweet Thai Basil Chicken",
+      "daughter_id": "R065",
+      "daughter": "Thai Black Pepper Chicken and Garlic Noodles",
+      "reused_component": "cooked basil chicken",
+      "adaptation": "Reuse chicken in garlic noodles; existing basil flavor persists",
+      "confidence": "conditional",
+      "parent_url": "https://www.halfbakedharvest.com/better-than-takeout-sweet-thai-basil-chicken/",
+      "daughter_url": "https://www.halfbakedharvest.com/thai-black-pepper-chicken/",
+      "id": "R064>R065",
+      "path": {
+        "d": "M491.00,360.77 C634.50,360.77 634.50,750.00 778.00,750.00",
+        "stroke": "#ad7638",
+        "dash": "8 5",
+        "kind": "conditional"
+      }
+    },
+    {
+      "parent_id": "R001",
+      "parent": "Air Fryer Chicken Breast",
+      "daughter_id": "R067",
+      "daughter": "Lemony Pesto Chicken Noodle Soup",
+      "reused_component": "cooked chicken breast",
+      "adaptation": "Add cooked chicken near end of pesto noodle soup",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/air-fryer-chicken-breast/",
+      "daughter_url": "https://www.halfbakedharvest.com/pesto-chicken-noodle-soup/",
+      "id": "R001>R067",
+      "path": {
+        "d": "M144.00,709.50 C287.50,709.50 287.50,714.62 431.00,714.62",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R003",
+      "parent": "Roasted Chicken and Vegetables",
+      "daughter_id": "R067",
+      "daughter": "Lemony Pesto Chicken Noodle Soup",
+      "reused_component": "roasted chicken meat and carrots",
+      "adaptation": "Debone; fold into pesto noodle soup at end",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/roasted-chicken-and-vegetables/",
+      "daughter_url": "https://www.halfbakedharvest.com/pesto-chicken-noodle-soup/",
+      "id": "R003>R067",
+      "path": {
+        "d": "M144.00,547.50 C287.50,547.50 287.50,714.62 431.00,714.62",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R006",
+      "parent": "Vegetables with Pesto Chicken",
+      "daughter_id": "R067",
+      "daughter": "Lemony Pesto Chicken Noodle Soup",
+      "reused_component": "pesto chicken and vegetables",
+      "adaptation": "Fold into pesto noodle soup late; vegetable texture may soften",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/easy-pesto-chicken-and-vegetables/",
+      "daughter_url": "https://www.halfbakedharvest.com/pesto-chicken-noodle-soup/",
+      "id": "R006>R067",
+      "path": {
+        "d": "M144.00,790.50 C287.50,790.50 287.50,714.62 431.00,714.62",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R001",
+      "parent": "Air Fryer Chicken Breast",
+      "daughter_id": "R069",
+      "daughter": "Creamy White Chicken Chili",
+      "reused_component": "cooked chicken breast",
+      "adaptation": "Simmer chili base separately; add chicken late",
+      "confidence": "strong",
+      "parent_url": "https://www.budgetbytes.com/air-fryer-chicken-breast/",
+      "daughter_url": "https://www.halfbakedharvest.com/creamy-white-chicken-chili/",
+      "id": "R001>R069",
+      "path": {
+        "d": "M144.00,709.50 C287.50,709.50 287.50,1068.46 431.00,1068.46",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    },
+    {
+      "parent_id": "R045",
+      "parent": "Slow Cooker Salsa Verde Chicken Tacos",
+      "daughter_id": "R069",
+      "daughter": "Creamy White Chicken Chili",
+      "reused_component": "salsa-verde cooked chicken",
+      "adaptation": "Reuse chicken and salsa verde in white chili; add beans and broth",
+      "confidence": "strong",
+      "parent_url": "https://www.seriouseats.com/slow-cooker-salsa-verde-chicken-tacos-recipe-11908997",
+      "daughter_url": "https://www.halfbakedharvest.com/creamy-white-chicken-chili/",
+      "id": "R045>R069",
+      "path": {
+        "d": "M144.00,1033.50 C287.50,1033.50 287.50,1068.46 431.00,1068.46",
+        "stroke": "#4c657b",
+        "dash": "",
+        "kind": "strong"
+      }
+    }
+  ]
+}
