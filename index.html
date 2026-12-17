@@ -522,8 +522,8 @@ input.personal-quantity-input{width:112px;max-width:100%;min-height:38px;font-si
 .macro-pair-label{font-size:.75rem;color:var(--muted);margin:6px 0 0}.macro-grid dd{font-size:clamp(.82rem,3.5vw,1.08rem);overflow-wrap:anywhere;line-height:1.5}
 @media(max-width:360px){.auth-card{padding:17px}.auth-form{gap:9px}.auth-card h2{font-size:1.1rem}.macro-grid{gap:8px 10px}.macro-grid dd{font-size:.85rem}}
 </style></head>
-<body><div class="scene" aria-hidden="true"><picture id="backgroundPicture"><source id="backgroundMobile" media="(max-width: 767px), (hover: none) and (pointer: coarse)" srcset="assets/autumn-iphone.gif"><img id="backgroundImage" src="assets/autumn-desktop.gif" alt="" decoding="async" fetchpriority="high"></picture></div><div id="authScreen" class="auth-screen" aria-labelledby="authTitle"><div class="auth-card"><h2 id="authTitle">Good meals. A simpler week.</h2><p class="auth-subtitle">Your personal meal planner</p><div id="authChoices" class="auth-choices"><button type="button" class="btn" id="chooseLogin">Log in</button><button type="button" class="btn secondary" id="chooseSignup">Sign up</button><button type="button" class="btn secondary" id="chooseGuest">Continue as guest</button></div><form id="authForm" class="auth-form" hidden><label>Username<input id="authUsername" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40"></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required maxlength="256"></label><div id="authLegacy" class="auth-legacy" hidden><label>Import a previous profile<select id="authLegacySelect"><option value="">Start fresh</option></select></label><p class="small">Optional: copy previous local data without deleting the original. For a v4.5.5 account, use its original username and password.</p></div><label class="auth-remember"><input id="authRemember" type="checkbox"> Remember me</label><button type="submit" class="btn" id="authSubmit">Log in</button><button type="button" id="authBack" class="auth-back">Back</button></form><p id="authMessage" class="auth-error" role="alert" hidden></p><p class="auth-privacy">No email required. Accounts use Supabase authentication; planner data remains on this browser. Guest changes are temporary. Use a unique password.</p></div></div><div id="welcome" class="welcome" hidden inert><div class="welcome-account"><span id="welcomeAccountName"></span><button type="button" id="welcomeLogout">Log out</button></div><div class="welcome-actions" aria-label="Start planning"><button class="welcome-choice" id="startBrowse" disabled>Browse</button><button class="welcome-choice" id="startMealTree" disabled aria-pressed="false">Meal Tree</button><button class="welcome-choice" id="startPreset" disabled>Presets</button><p id="welcomeStatus" role="status" aria-live="polite"></p></div></div><div id="plannerApp" hidden inert><div class="layout"><dialog id="plannerSettings" class="settings-dialog" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="closeSettings" class="btn secondary" aria-label="Close settings">Close</button></div><button id="goHome" class="btn secondary home-button">Home</button><input id="mealTree" type="checkbox" hidden><button class="btn secondary" id="openGraveyard">Recipe graveyard</button><details class="setting-group"><summary>Account</summary><div class="auth-account"><strong id="accountName"></strong><button type="button" class="btn secondary" id="logout">Log out</button></div><p class="small">Your username is authenticated by Supabase. Plan, preferences and edits remain on this browser; guest changes disappear on reload or logout.</p></details><details class="setting-group"><summary>ZIP code</summary><label class="zipLabel">Pricing area<select id="zip" aria-label="ZIP code"></select></label></details><details class="setting-group"><summary>Stores</summary><fieldset id="stores"><legend>Compare stores</legend></fieldset><p class="small">No selection compares all available stores.</p></details><details class="setting-group" id="generalOptions"><summary>General options</summary><div class="general-options"><label><input type="checkbox" id="groupByStore"> Group shopping by store</label><label><input type="checkbox" id="showPrices"> Show prices</label><label><input type="checkbox" id="checkedToBottom"> Move checked items to bottom</label><label><input type="checkbox" id="keepAwake"> Keep screen awake</label><p class="small" id="wakeStatus" role="status" hidden></p></div></details><details class="setting-group"><summary>Season</summary><fieldset class="season-options" aria-label="Color palette"><div class="season-grid"><label><input type="radio" name="theme" value="autumn"><span>Autumn</span></label><label><input type="radio" name="theme" value="winter"><span>Winter</span></label></div><div class="season-soon"><span class="season-banner">Coming soon</span><div class="season-grid"><label><input type="radio" name="theme" value="spring" disabled><span>Spring</span></label><label><input type="radio" name="theme" value="summer" disabled><span>Summer</span></label></div></div></fieldset></details><details class="setting-group"><summary>Share your plan</summary><button class="btn" id="export">Export preferences</button><label class="importLabel">Import preferences<input id="import" type="file" accept=".js,.json"></label></details></dialog><main class="shell"><header><div><h1 tabindex="-1">Good meals.<br>A simpler week.</h1></div><button id="openSettings" class="gear-button" aria-label="Open settings" aria-haspopup="dialog"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 3-.7 2.2-2 .9-2.1-.5-2 3.4 1.5 1.7v2.6L2.7 15l2 3.4 2.1-.5 2 .9.7 2.2h5l.7-2.2 2-.9 2.1.5 2-3.4-1.5-1.7v-2.6L21.3 9l-2-3.4-2.1.5-2-.9L14.5 3z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
-<div id="status" role="status" class="notice">Loading recipe data…</div>
+<body><div class="scene" aria-hidden="true"><picture id="backgroundPicture"><source id="backgroundMobile" media="(max-width: 767px), (hover: none) and (pointer: coarse)" srcset="assets/autumn-iphone.gif"><img id="backgroundImage" src="assets/autumn-desktop.gif" alt="" decoding="async" fetchpriority="high"></picture></div><div id="authScreen" class="auth-screen" aria-labelledby="authTitle"><div class="auth-card"><h2 id="authTitle">Good meals. A simpler week.</h2><p class="auth-subtitle">Your personal meal planner</p><div id="authChoices" class="auth-choices"><button type="button" class="btn" id="chooseLogin">Log in</button><button type="button" class="btn secondary" id="chooseSignup">Sign up</button><button type="button" class="btn secondary" id="chooseGuest">Continue as guest</button></div><form id="authForm" class="auth-form" hidden><label>Username<input id="authUsername" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40"></label><label>Password<input id="authPassword" type="password" autocomplete="current-password" required maxlength="256"></label><div id="authLegacy" class="auth-legacy" hidden><label>Import a previous profile<select id="authLegacySelect"><option value="">Start fresh</option></select></label><p class="small">Optional: copy previous local data without deleting the original. For a v4.5.5 account, use its original username and password.</p></div><label class="auth-remember"><input id="authRemember" type="checkbox"> Remember me</label><button type="submit" class="btn" id="authSubmit">Log in</button><button type="button" id="authBack" class="auth-back">Back</button></form><p id="authMessage" class="auth-error" role="alert" hidden></p><p class="auth-privacy">No email required. Accounts use Supabase authentication; planner data remains on this browser. Guest changes are temporary. Use a unique password.</p></div></div><div id="welcome" class="welcome" hidden inert><div class="welcome-account"><span id="welcomeAccountName"></span><button type="button" id="welcomeLogout">Log out</button></div><div class="welcome-actions" aria-label="Start planning"><button class="welcome-choice" id="startBrowse" disabled>Browse</button><button class="welcome-choice" id="startMealTree" disabled aria-pressed="false">Meal Tree</button><button class="welcome-choice" id="startPreset" disabled>Presets</button><p id="welcomeStatus" role="status" aria-live="polite"></p><div id="welcomeSync" class="small" hidden><span data-sync-message role="status" aria-live="polite"></span> <button type="button" class="btn secondary" data-sync-retry hidden>Retry sync</button> <button type="button" class="btn secondary" data-sync-recovery hidden>Export recovery data</button></div></div></div><div id="plannerApp" hidden inert><div class="layout"><dialog id="plannerSettings" class="settings-dialog" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="closeSettings" class="btn secondary" aria-label="Close settings">Close</button></div><button id="goHome" class="btn secondary home-button">Home</button><input id="mealTree" type="checkbox" hidden><button class="btn secondary" id="openGraveyard">Recipe graveyard</button><details class="setting-group"><summary>Account</summary><div class="auth-account"><strong id="accountName"></strong><button type="button" class="btn secondary" id="logout">Log out</button></div><p class="small">Your username is authenticated by Supabase. Plan, preferences and edits remain on this browser; guest changes disappear on reload or logout.</p></details><details class="setting-group"><summary>ZIP code</summary><label class="zipLabel">Pricing area<select id="zip" aria-label="ZIP code"></select></label></details><details class="setting-group"><summary>Stores</summary><fieldset id="stores"><legend>Compare stores</legend></fieldset><p class="small">No selection compares all available stores.</p></details><details class="setting-group" id="generalOptions"><summary>General options</summary><div class="general-options"><label><input type="checkbox" id="groupByStore"> Group shopping by store</label><label><input type="checkbox" id="showPrices"> Show prices</label><label><input type="checkbox" id="checkedToBottom"> Move checked items to bottom</label><label><input type="checkbox" id="keepAwake"> Keep screen awake</label><p class="small" id="wakeStatus" role="status" hidden></p></div></details><details class="setting-group"><summary>Season</summary><fieldset class="season-options" aria-label="Color palette"><div class="season-grid"><label><input type="radio" name="theme" value="autumn"><span>Autumn</span></label><label><input type="radio" name="theme" value="winter"><span>Winter</span></label></div><div class="season-soon"><span class="season-banner">Coming soon</span><div class="season-grid"><label><input type="radio" name="theme" value="spring" disabled><span>Spring</span></label><label><input type="radio" name="theme" value="summer" disabled><span>Summer</span></label></div></div></fieldset></details><details class="setting-group"><summary>Share your plan</summary><button class="btn" id="export">Export preferences</button><label class="importLabel">Import preferences<input id="import" type="file" accept=".js,.json"></label></details></dialog><main class="shell"><header><div><h1 tabindex="-1">Good meals.<br>A simpler week.</h1></div><button id="openSettings" class="gear-button" aria-label="Open settings" aria-haspopup="dialog"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 3-.7 2.2-2 .9-2.1-.5-2 3.4 1.5 1.7v2.6L2.7 15l2 3.4 2.1-.5 2 .9.7 2.2h5l.7-2.2 2-.9 2.1.5 2-3.4-1.5-1.7v-2.6L21.3 9l-2-3.4-2.1.5-2-.9L14.5 3z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
+<div id="status" role="status" class="notice">Loading recipe data…</div><div id="plannerSync" class="small" hidden><span data-sync-message role="status" aria-live="polite"></span> <button type="button" class="btn secondary" data-sync-retry hidden>Retry sync</button> <button type="button" class="btn secondary" data-sync-recovery hidden>Export recovery data</button></div>
 
 
 <div class="summary"><div class="metric"><span>Total Recipes</span><b id="available">—</b></div><div class="metric"><span>Week's Meals</span><b id="selectedCount">0</b></div><div class="metric"><span>Ingredient Subtotal</span><b id="useCost">—</b></div><div class="metric"><span>Shopping Subtotal</span><b id="packageCost">—</b></div></div>
@@ -1138,6 +1138,158 @@ function copyCloudImport(source,account,storage=globalThis.localStorage){
   if(source.kind!=='local')storage.setItem(sharedMarker,account.id);
  }
  storage.setItem(marker,account.id);
+}
+
+// supabase-sync.js
+// Meal Planner 4.5.7: RLS-protected per-account synchronization.
+// Reuse the existing Supabase Auth client. Never call this for a guest.
+// Reuse the existing exported parser without requiring a new export in personal-edits.js.
+const syncCleanPersonal=input=>readPersonalEdits('sync-validation',{getItem:()=>JSON.stringify(input)});
+
+const syncTables={profiles:['user_id'],preferences:['user_id','zip_code'],favorites:['user_id','zip_code','recipe_id'],graveyard:['user_id','zip_code','recipe_id'],meal_selections:['user_id','zip_code','recipe_id'],meal_presets:['user_id','zip_code','preset_id'],preparation_transfers:['user_id','zip_code','ingredient_id'],shopping_checkmarks:['user_id','zip_code','check_id'],shopping_overrides:['user_id','plan_key','item_key'],recipe_ingredient_edits:['user_id','ingredient_id'],recipe_method_edits:['user_id','recipe_id'],browse_filters:['user_id','zip_code']};
+const syncCopy=x=>JSON.parse(JSON.stringify(x));
+function syncCanonical(x){if(Array.isArray(x))return x.map(syncCanonical);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,syncCanonical(x[k])]));return x;}
+const syncEqual=(a,b)=>JSON.stringify(syncCanonical(a))===JSON.stringify(syncCanonical(b));
+const syncKey=(table,row)=>JSON.stringify([table,...syncTables[table].map(k=>row[k])]);
+function syncValues(row){if(!row)return null;const {created_at,updated_at,revision,plan_hash,...values}=row;return values;}
+const syncMap=entries=>new Map(entries.map(({table,row})=>[syncKey(table,row),{table,row}]));
+const syncOrder=(a,b)=>a.position-b.position||JSON.stringify(a).localeCompare(JSON.stringify(b));
+const syncZip=z=>typeof z==='string'&&(/^[0-9]{5}$/.test(z)||z==='');
+function plannerZipRows(user_id,zip_code,input){
+ const s=clean(input),rows=[],add=(table,values)=>rows.push({table,row:{user_id,zip_code,...values}});
+ add('preferences',{theme:s.theme,stores:s.stores,group_by_store:s.groupByStore,show_prices:s.showPrices,keep_awake:s.keepAwake,checked_to_bottom:s.checkedToBottom,meal_tree:s.mealTree});
+ add('browse_filters',{tags:s.tags,search:s.search,starred_only:s.starredOnly});
+ for(const table of ['favorites','graveyard'])s[table].forEach((recipe_id,position)=>add(table,{recipe_id,position}));
+ const positions=new Map(s.selected.map((id,i)=>[id,i]));
+ for(const recipe_id of new Set([...s.selected,...Object.keys(s.portions)]))add('meal_selections',{recipe_id,selected:positions.has(recipe_id),selected_position:positions.get(recipe_id)??null,portion:s.portions[recipe_id]??null});
+ s.mealSets.forEach((p,position)=>add('meal_presets',{preset_id:p.id,name:p.name,position,selected_recipe_ids:p.selected,portions:p.portions,prep_transfers:p.prepTransfers}));
+ s.prepTransfers.forEach((p,position)=>add('preparation_transfers',{ingredient_id:p.ingredientId,edge_id:p.edgeId,position}));
+ for(const [check_id,is_checked] of Object.entries(s.checked))add('shopping_checkmarks',{check_id,is_checked});
+ return rows;
+}
+function plannerPersonalRows(user_id,input){
+ const e=syncCleanPersonal(input),rows=[],add=(table,values)=>rows.push({table,row:{user_id,...values}});
+ for(const [ingredient_id,v] of Object.entries(e.ingredients))add('recipe_ingredient_edits',{ingredient_id,quantity:v.quantity,quantity_max:v.quantityMax,unit:v.unit});
+ for(const [recipe_id,method] of Object.entries(e.methods))add('recipe_method_edits',{recipe_id,method});
+ for(const [plan_key,items] of Object.entries(e.shopping))for(const [item_key,v] of Object.entries(items))add('shopping_overrides',{plan_key,item_key,quantity:v.quantity,unit:v.unit});
+ return rows;
+}
+function plannerDecode(entries,zip){
+ const all=t=>entries.filter(x=>x.table===t).map(x=>x.row), scoped=t=>all(t).filter(r=>r.zip_code===zip),p=scoped('preferences')[0],f=scoped('browse_filters')[0];
+ const m=scoped('meal_selections');
+ const state=clean({...p&&{theme:p.theme,stores:p.stores,groupByStore:p.group_by_store,showPrices:p.show_prices,keepAwake:p.keep_awake,checkedToBottom:p.checked_to_bottom,mealTree:p.meal_tree},...f&&{tags:f.tags,search:f.search,starredOnly:f.starred_only},favorites:scoped('favorites').sort(syncOrder).map(r=>r.recipe_id),graveyard:scoped('graveyard').sort(syncOrder).map(r=>r.recipe_id),selected:m.filter(r=>r.selected).sort((a,b)=>a.selected_position-b.selected_position||a.recipe_id.localeCompare(b.recipe_id)).map(r=>r.recipe_id),portions:Object.fromEntries(m.filter(r=>r.portion!==null).map(r=>[r.recipe_id,r.portion])),mealSets:scoped('meal_presets').sort(syncOrder).map(r=>({id:r.preset_id,name:r.name,selected:r.selected_recipe_ids,portions:r.portions,prepTransfers:r.prep_transfers})),prepTransfers:scoped('preparation_transfers').sort(syncOrder).map(r=>({ingredientId:r.ingredient_id,edgeId:r.edge_id})),checked:Object.fromEntries(scoped('shopping_checkmarks').map(r=>[r.check_id,r.is_checked]))});
+ const plans=new Map();for(const r of all('shopping_overrides')){if(!plans.has(r.plan_key))plans.set(r.plan_key,[]);plans.get(r.plan_key).push([r.item_key,{quantity:r.quantity,unit:r.unit}]);}
+ const personal=syncCleanPersonal({ingredients:Object.fromEntries(all('recipe_ingredient_edits').map(r=>[r.ingredient_id,{quantity:r.quantity,quantityMax:r.quantity_max,unit:r.unit}])),methods:Object.fromEntries(all('recipe_method_edits').map(r=>[r.recipe_id,r.method])),shopping:Object.fromEntries([...plans].map(([k,v])=>[k,Object.fromEntries(v)]))});
+ return {state,personal,profile:all('profiles')[0]||null};
+}
+// Diff only the UI snapshot that the user actually saw, not the newest server snapshot.
+function plannerDiff(previous,next,virtual=new Set()){
+ const a=syncMap(previous),b=syncMap(next),ops=[];
+ for(const key of new Set([...a.keys(),...b.keys()])){
+  const old=a.get(key),now=b.get(key);if(syncEqual(old?.row??null,now?.row??null))continue;
+  ops.push({table:(now||old).table,before:virtual.has(key)?null:old?.row??null,after:now?.row??null});
+ }return ops;
+}
+// Three-way merge. Changes to disjoint fields of an existing row can coexist.
+// A conflicting row is left intact remotely and the original local operation is archived.
+function plannerMerge(op,remote){
+ const before=op.before,after=op.after,current=syncValues(remote);
+ if(syncEqual(current,after))return {kind:'done'};
+ if(syncEqual(current,before))return {kind:after?(current?'update':'insert'):'delete',row:after};
+ if(!before||!after||!current)return {kind:'conflict'};
+ const patch={};for(const k of Object.keys(after))if(!syncEqual(before[k],after[k])){
+  if(!syncEqual(current[k],before[k])&&!syncEqual(current[k],after[k]))return {kind:'conflict'};
+  patch[k]=after[k];
+ }
+ const row={...current,...patch};return syncEqual(row,current)?{kind:'done'}:{kind:'update',row};
+}
+function syncThrow(result){if(result.error)throw Object.assign(Error(result.error.message||'Database request failed'),{code:result.error.code});return result.data;}
+function syncFilter(q,table,row){for(const k of syncTables[table]){
+ // Shopping lookups use the indexed SHA-256 hash, not a potentially long plan key.
+ if(k==='plan_key'&&row.plan_hash)q=q.eq('plan_hash',row.plan_hash);else q=q.eq(k,row[k]);
+ }return q;}
+async function syncLookup(db,op){const key=op.after||op.before;let lookup=key;
+ if(op.table==='shopping_overrides'){
+  const hash=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(key.plan_key));
+  lookup={...key,plan_hash:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')};
+ }
+ const row=syncThrow(await syncFilter(db.from(op.table).select('*'),op.table,lookup).maybeSingle());
+ if(row&&op.table==='shopping_overrides'&&row.plan_key!==key.plan_key)throw Error('Shopping plan key mismatch.');return row;
+}
+async function syncApply(db,op){
+ for(let attempt=0;attempt<5;attempt++){
+  const current=await syncLookup(db,op),decision=plannerMerge(op,current);
+  if(decision.kind==='done'||decision.kind==='conflict')return {decision,current};
+  if(decision.kind==='insert'){
+   const r=await db.from(op.table).insert(decision.row).select('*').single();
+   if(r.error?.code==='23505')continue;syncThrow(r);return {decision,current:r.data};
+  }
+  let q=decision.kind==='delete'?db.from(op.table).delete():db.from(op.table).update(decision.row);
+  const r=syncThrow(await syncFilter(q,op.table,current).eq('revision',current.revision).eq('updated_at',current.updated_at).select('*').maybeSingle());
+  if(r)return {decision,current:decision.kind==='delete'?null:r};
+ }
+ throw Error('The record changed repeatedly. Synchronization will retry.');
+}
+async function syncFetchAll(db,id){
+ const pages=await Promise.all(Object.entries(syncTables).map(async([table,keys])=>{
+  const rows=[];let offset=0;
+  for(;;){let q=db.from(table).select('*').eq('user_id',id);for(const k of keys)q=q.order(k==='plan_key'?'plan_hash':k);const page=syncThrow(await q.range(offset,offset+499));if(!page.length)break;rows.push(...page);offset+=page.length;}
+  return rows.map(row=>({table,row}));
+ }));return pages.flat();
+}
+function createPlannerSync({db,account,storage=globalThis.localStorage,onStatus=()=>{},onRemote=()=>{},confirmImport=()=>false,initialZip='',allowedZips=[]}){
+ if(account.anonymous)throw Error('Guest data cannot be synchronized.');
+ const id=account.id,prefix='recipePlanner:sync:v1:'+encodeURIComponent(id)+':',journalPrefix=prefix+'op:',archivePrefix=prefix+'recovery:',validZips=new Set([...allowedZips,'']),keys=()=>Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(Boolean),unique=()=>globalThis.crypto.randomUUID(),readJson=k=>JSON.parse(storage.getItem(k)||'null');
+ let rows=[],baselines=new Map(),virtuals=new Map(),closed=false,running=null,timer=null,poll=null,channel=null,started=false,dirty=0,lastError='',sequence=0;
+ const status=()=>{const archives=keys().filter(k=>k.startsWith(archivePrefix));onStatus({pending:keys().filter(k=>k.startsWith(journalPrefix)).length,recovery:archives.length,conflicts:archives.filter(k=>!k.endsWith('initial-browser-backup')).length,error:lastError,running:!!running});};
+ const archive=(kind,value,key=unique())=>storage.setItem(archivePrefix+key,JSON.stringify({kind,at:new Date().toISOString(),...value}));
+ const queued=()=>keys().filter(k=>k.startsWith(journalPrefix)).sort().map(k=>[k,readJson(k)]).filter(([,v])=>v);
+ function enqueue(ops){if(!ops.length)return;const key=journalPrefix+String(Date.now()).padStart(16,'0')+'-'+String(sequence++).padStart(8,'0')+'-'+unique();storage.setItem(key,JSON.stringify(ops));dirty++;schedule();status();}
+ function displayBaseline(scope,entries){baselines.set(scope,syncCopy(entries));const known=syncMap(rows);virtuals.set(scope,new Set(entries.filter(e=>!known.has(syncKey(e.table,e.row))).map(e=>syncKey(e.table,e.row))));}
+ function capture(scope,next){if(closed)throw Error('Synchronization is closed.');const old=baselines.get(scope)||[],v=virtuals.get(scope)||new Set();const ops=plannerDiff(old,next,v);enqueue(ops);const changed=new Set(ops.map(o=>syncKey(o.table,o.after||o.before)));baselines.set(scope,syncCopy(next));virtuals.set(scope,new Set([...v].filter(k=>!changed.has(k))));}
+ function localSnapshot(){const suffix=':'+encodeURIComponent(id),zips=new Set();for(const k of keys())if(k.startsWith('recipePlanner:v1:')&&k.endsWith(suffix)){const z=decodeURIComponent(k.slice('recipePlanner:v1:'.length,-suffix.length));if(syncZip(z)||z==='unpriced')zips.add(z==='unpriced'?'':z);}
+  const personal=readPersonalEdits(id,storage),context=last(id,storage),states=Object.fromEntries([...zips].map(z=>[z,read(z,id,storage)]));return {states,personal,context};}
+ function localEntries(local){return [...Object.entries(local.states).flatMap(([z,s])=>plannerZipRows(id,z,s)),...plannerPersonalRows(id,local.personal)];}
+ function schedule(delay=300){if(closed||!started)return;clearTimeout(timer);timer=setTimeout(()=>{refresh().catch(()=>{});},delay);}
+ async function drain(){
+  // Same-origin tabs share the durable journal. Web Locks serialize their writes when available.
+  const work=async()=>{for(const [key,original] of queued()){
+   let ops=readJson(key)||[];while(ops.length&&!closed){const op=ops[0];if(!syncTables[op.table]||(op.after||op.before)?.user_id!==id)throw Error('Invalid synchronization journal.');
+    const result=await syncApply(db,op);if(result.decision.kind==='conflict')archive('concurrent-edit',{operation:op,server:result.current},key.slice(journalPrefix.length)+'-'+ops.length);
+    ops=ops.slice(1);if(ops.length)storage.setItem(key,JSON.stringify(ops));else storage.removeItem(key);
+   }
+  }};
+  if(globalThis.navigator?.locks)await navigator.locks.request(prefix+'writer',work);else await work();
+ }
+ async function refresh(){if(closed)return;if(running)return running;
+  running=(async()=>{try{await drain();const generation=dirty;const fresh=await syncFetchAll(db,id);if(closed)return;if(dirty!==generation||queued().length){schedule();return;}rows=fresh;lastError='';onRemote();}
+   catch(e){lastError=e.message||'Database synchronization failed.';throw e;}
+   finally{running=null;status();}})();status();return running;
+ }
+ async function start(){
+  rows=await syncFetchAll(db,id);
+  if(!storage.getItem(prefix+'initialized')){
+   const local=localSnapshot(),entries=localEntries(local);const hasLocal=entries.length>0;
+   if(hasLocal){if(!storage.getItem(archivePrefix+'initial-browser-backup'))archive('pre-sync-browser-data',local,'initial-browser-backup');
+    if(!rows.length&&!queued().length&&confirmImport())enqueue(entries.map(e=>({table:e.table,before:null,after:e.row})));
+   }
+   // Stage the profile in the same durable journal before marking initialization.
+   if(!rows.some(e=>e.table==='profiles')&&!queued().some(([,ops])=>ops.some(o=>o.table==='profiles'))){
+    const z=syncZip(local.context.zip)&&validZips.has(local.context.zip)?local.context.zip:initialZip;
+    enqueue([{table:'profiles',before:null,after:{user_id:id,username:account.name,active_zip:z}}]);
+   }
+   storage.setItem(prefix+'initialized','1');
+  }else if(!rows.some(e=>e.table==='profiles')&&!queued().some(([,ops])=>ops.some(o=>o.table==='profiles'))){enqueue([{table:'profiles',before:null,after:{user_id:id,username:account.name,active_zip:initialZip}}]);}
+  await drain();rows=await syncFetchAll(db,id);started=true;
+  try{await db.realtime.setAuth();if(closed)return;channel=db.channel('meal-planner:user:'+id,{config:{private:true}}).on('broadcast',{event:'planner_changed'},()=>schedule(450)).subscribe(s=>{if(s==='SUBSCRIBED')schedule(100);});}catch{/* API polling remains active */}
+  poll=setInterval(()=>{if(!globalThis.document?.hidden)schedule(0);},60000);status();
+ }
+ function recover(){return keys().filter(k=>k.startsWith(archivePrefix)||k.startsWith(journalPrefix)).map(k=>({key:k,value:readJson(k)}));}
+ return {start,refresh,snapshot:z=>plannerDecode(rows,z),zipCodes:()=>[...new Set(rows.map(e=>e.row.zip_code).filter(syncZip))],
+  showZip(z,s){displayBaseline('zip:'+z,plannerZipRows(id,z,s));},ensureZip(z,s){if(!baselines.has('zip:'+z))displayBaseline('zip:'+z,plannerZipRows(id,z,s));},showPersonal(e){displayBaseline('personal',plannerPersonalRows(id,e));},showProfile(p){displayBaseline('profile',p?[{table:'profiles',row:syncValues(p)}]:[]);},
+  saveZip(z,s){capture('zip:'+z,plannerZipRows(id,z,s));},savePersonal(e){capture('personal',plannerPersonalRows(id,e));},saveProfile(z){if(!validZips.has(z))throw Error('Invalid ZIP.');capture('profile',[{table:'profiles',row:{user_id:id,username:account.name,active_zip:z}}]);},
+  recover,status,async stop(){closed=true;clearTimeout(timer);clearInterval(poll);if(channel)try{await db.removeChannel(channel);}catch{}if(running)try{await running;}catch{}},
+  get pending(){return queued().reduce((n,[,ops])=>n+ops.length,0);}};
 }
 
 // recipe-components.js
@@ -2214,6 +2366,10 @@ let data,state,context={},zip='',household='',activeAccount=null;
 const guestPlannerStorage=createMemoryStorage();
 function plannerStorage(){return activeAccount?.anonymous?guestPlannerStorage:globalThis.localStorage;}
 let personalEdits=emptyPersonalEdits(),personalMemo={},editSession=null;
+let plannerSync=null;
+let syncDeferred=false;
+const syncZipCache=new Map();
+let syncUnsaved=false;
 const pencilIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1L21 7l-4-4L5 15z"/></svg>';
 function personalData(){if(personalMemo.source!==data||personalMemo.edits!==personalEdits)personalMemo={source:data,edits:personalEdits,value:personalRecipeData(data,personalEdits)};return personalMemo.value;}
 function shoppingOverrides(){return personalEdits.shopping[personalPlanKey(data,state)]||{};}
@@ -2221,13 +2377,28 @@ function personalText(value,changed){return changed?`<span class="personal-handw
 function editControls(section,label){const editing=editSession?.section===section;return `<div class="personal-edit-controls"><button type="button" class="personal-edit-button" data-personal-toggle="${section}" aria-label="${editing?'Done editing':'Edit'} ${label}" title="${editing?'Done':'Edit '+label}">${editing?'Done':pencilIcon}</button>${editing?'<button type="button" class="personal-reset-button" data-personal-reset-section>Reset all</button><button type="button" class="personal-reset-button" data-personal-cancel>Cancel</button>':''}</div>`;}
 function editableRecipeSection(recipe,section,label,body){return `<div class="personal-section"><details class="recipe-section" data-disclosure="${esc(recipe.id)}:${section}"><summary>${label}</summary>${body}</details>${editControls(section,label.toLowerCase())}</div>`;}
 function methodMarkup(recipe){const value=personalMethod(recipe,personalEdits);return `<div class="method section-content" id="previewMethod">${methodDiff(originalMethod(recipe),value).map(part=>personalText(part.text,part.edited)).join('')}</div>`;}
-function savePersonal(next){if(!activeAccount||!writePersonalEdits(activeAccount.id,next,plannerStorage()))throw Error('Browser storage is unavailable. Your edits have not been saved.');personalEdits=next;}
+function savePersonal(next){
+ if(!activeAccount)throw Error('Log in first.');
+ if(plannerSync)plannerSync.savePersonal(next);
+ if(!writePersonalEdits(activeAccount.id,next,plannerStorage())&&!plannerSync)throw Error('Browser storage is unavailable. Your edits have not been saved.');
+ personalEdits=next;
+}
 
 function notice(s){$('#status').textContent=s;}
-function save(){if(!activeAccount||!write(zip,household,state,plannerStorage()))notice('Browser saving is unavailable. Export preferences to keep your changes.');}
+function save(){
+ if(!activeAccount)return;
+ try{if(plannerSync)plannerSync.saveZip(zip,state);}
+ catch(e){syncUnsaved=true;notice('Cloud queue could not be saved: '+e.message+'. Export preferences before leaving this page.');return;}
+ syncUnsaved=false;if(plannerSync)syncZipCache.set(zip,clean(state));
+ if(!write(zip,household,state,plannerStorage())&&!plannerSync)notice('Browser saving is unavailable. Export preferences to keep your changes.');
+}
+function saveActiveZip(){
+ remember(zip,household,plannerStorage());
+ if(plannerSync)try{plannerSync.saveProfile(zip);}catch(e){notice('Could not queue the ZIP change: '+e.message);}
+}
 function sourceSite(url){try{const h=new URL(url).hostname.replace(/^www\./,'');return ({'budgetbytes.com':'Budget Bytes','halfbakedharvest.com':'Half-Baked Harvest','seriouseats.com':'Serious Eats','nourishedkitchen.com':'Nourished Kitchen','recipes.anovaculinary.com':'Anova Culinary','veggiedesserts.com':'Veggie Desserts'})[h]||h;}catch{return 'Recipe source';}}
 function safeLink(url,label){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?`<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`:'';}catch{return '';}}
-function switchContext(){if(!activeAccount)return;editSession=null;state=read(zip,household,plannerStorage());const ids=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])state[k]=state[k].filter(id=>ids.has(id));remember(zip,household,plannerStorage());restoreControls();render();}
+function switchContext(){if(!activeAccount)return;editSession=null;state=plannerSync&&syncZipCache.has(zip)?clean(syncZipCache.get(zip)):read(zip,household,plannerStorage());const ids=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])state[k]=state[k].filter(id=>ids.has(id));remember(zip,household,plannerStorage());plannerSync?.ensureZip(zip,state);restoreControls();render();}
 function setup(d){data=d;zip=data.pricing.zipCodes.includes(context.zip)?context.zip:(data.pricing.zipCodes[0]||'');$('#zip').innerHTML=zip?data.pricing.zipCodes.map(z=>`<option value="${z}">${z}</option>`).join(''):'<option value="">No pricing ZIPs loaded</option>';$('#zip').value=zip;$('#zip').disabled=!zip;$('#tag').innerHTML='<legend class="visually-hidden">Recipe tags</legend>'+ [...new Set([...data.recipes.flatMap(r=>r.tags),'Graveyard','Mother','Daughter'])].sort().map(t=>`<label><input type="checkbox" data-tag="${esc(t)}"> ${esc(t)}</label>`).join('');notice('');switchContext();}
 function restoreControls(){
  document.documentElement.dataset.theme=state.theme;applyAppearance();applyBoxOpacity();restoreMealTree();document.querySelectorAll('input[name=theme]').forEach(el=>el.checked=el.value===state.theme);for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).checked=state[id];syncWakeLock();$('#search').value=state.search;$('#starredOnly').checked=state.starredOnly;
@@ -2309,13 +2480,13 @@ $('#search').oninput=()=>{if(state){state.search=$('#search').value;save();const
 document.querySelectorAll('input[name=theme]:not(:disabled)').forEach(el=>el.onchange=()=>{if(state&&el.checked){state.theme=el.value;restoreControls();save();}});
 for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).onchange=()=>{if(!state)return;state[id]=$('#'+id).checked;save();if(id==='keepAwake')syncWakeLock();else{closeShoppingSource();render();}};
 $('#resetFilters').onclick=()=>{if(state){state.search='';state.tags=[];state.starredOnly=false;restoreControls();save();render();}};
-$('#zip').onchange=()=>{zip=$('#zip').value;context.zip=zip;switchContext();};
+$('#zip').onchange=()=>{zip=$('#zip').value;context.zip=zip;switchContext();saveActiveZip();};
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)goToView(b.dataset.tab);};
 $('#clear').onclick=()=>{if(state&&confirm('Clear weekly selections and shopping checkmarks?')){dismissFeedback();state.selected=[];state.prepTransfers=[];state.checked={};save();render();}};
 $('#export').onclick=()=>{if(!state)return;const blob=new Blob([serializePreferences(zip,state)],{type:'text/javascript'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='preferences.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 $('#import').onchange=async e=>{try{if(!state||!activeAccount)throw Error('Log in and load recipe data first.');const f=e.target.files[0];if(!f)return;if(f.size>1000000)throw Error('Preferences file is too large.');const x=parsePreferences(await f.text());if(!confirm('Replace your saved preferences with this file?'))return;
 const valid=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])x.preferences[k]=x.preferences[k].filter(id=>valid.has(id));
-if(data.pricing.zipCodes.includes(x.zip)){zip=x.zip;$('#zip').value=zip;remember(zip,household,plannerStorage());}
+if(data.pricing.zipCodes.includes(x.zip)){zip=x.zip;$('#zip').value=zip;plannerSync?.ensureZip(zip,syncZipCache.get(zip)||read(zip,household,plannerStorage()));saveActiveZip();}
 else if(x.zip!==zip)x.preferences.stores=[];
 state=x.preferences;restoreControls();save();render();notice('Preferences imported.');}catch(err){notice(err.message);}finally{e.target.value='';}};
 $('#loadFiles').onclick=async()=>{try{const r=$('#recipeFile').files[0],p=$('#priceFile').files[0];if(!r||!p)throw Error('Choose both JSON files.');setup(validate(JSON.parse(await r.text()),JSON.parse(await p.text()),$('#conversionFile').files[0]?JSON.parse(await $('#conversionFile').files[0].text()):data?.conversions,data?.transformations));}catch(e){notice(e.message);}};
@@ -2853,23 +3024,77 @@ function chooseAuthMode(mode){
  if(mode)$('#authUsername').focus({preventScroll:true});else $('#chooseLogin').focus({preventScroll:true});
 }
 function setAuthBusy(busy){authBusy=busy;for(const el of $('#authScreen').querySelectorAll('button,input,select'))el.disabled=busy;$('#authSubmit').textContent=busy?'Please wait…':authMode==='signup'?'Sign up':'Log in';$('#chooseGuest').textContent=busy?'Please wait…':'Continue as guest';}
+// Synchronization status is independent of the existing recipe-data notices.
+function displaySyncStatus({pending=0,recovery=0,conflicts=0,error='',running=false}={}){
+ const text=error?'Cloud sync paused: '+error+(pending?' (local changes queued)':''):pending?'Cloud sync: '+pending+' local change batch(es) pending':running?'Synchronizing…':'Cloud data synchronized';
+ for(const id of ['welcomeSync','plannerSync']){
+  const el=$('#'+id);if(!el)continue;el.hidden=!plannerSync;el.querySelector('[data-sync-message]').textContent=text+(conflicts?' · Concurrent edit(s): server value retained; export recovery data.':recovery?' · Previous browser data available for recovery.':'');
+  el.querySelector('[data-sync-retry]').hidden=!error&&!pending;el.querySelector('[data-sync-recovery]').hidden=!recovery&&!pending;
+ }
+}
+function exportSyncRecovery(){
+ if(!plannerSync)return;
+ const blob=new Blob([JSON.stringify(plannerSync.recover(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meal-planner-sync-recovery.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+for(const el of document.querySelectorAll('[data-sync-retry]'))el.onclick=()=>plannerSync?.refresh().catch(()=>{});
+for(const el of document.querySelectorAll('[data-sync-recovery]'))el.onclick=exportSyncRecovery;
+function syncCanApply(){return !syncUnsaved&&!editSession&&!screenBusy&&!document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]');}
+function syncHydrate(d,initial=false){
+ if(!plannerSync||!activeAccount||activeAccount.anonymous)return;
+ if(!initial&&!syncCanApply()){syncDeferred=true;return;}
+ syncDeferred=false;
+ const oldZip=zip,oldState=state,oldPersonal=personalEdits;
+ const profile=plannerSync.snapshot('').profile;
+ const nextZip=d.pricing.zipCodes.includes(profile?.active_zip)?profile.active_zip:(d.pricing.zipCodes[0]||'');
+ // Refresh every available ZIP cache so context changes are synchronous and do not
+ // overwrite remote values with old local preferences.
+ for(const z of new Set([...d.pricing.zipCodes,'',...plannerSync.zipCodes()])){
+  const remote=plannerSync.snapshot(z).state;
+  const ids=new Set(d.recipes.map(r=>r.id));for(const k of ['selected','favorites'])remote[k]=remote[k].filter(id=>ids.has(id));
+  syncZipCache.set(z,remote);write(z,activeAccount.id,remote,plannerStorage());plannerSync.showZip(z,remote);
+ }
+ const remote=plannerSync.snapshot(nextZip);personalEdits=remote.personal;
+ writePersonalEdits(activeAccount.id,personalEdits,plannerStorage());plannerSync.showPersonal(personalEdits);plannerSync.showProfile(profile);
+ context={zip:nextZip,household:activeAccount.id};remember(nextZip,activeAccount.id,plannerStorage());
+ if(initial)return;
+ const next=clean(syncZipCache.get(nextZip));
+ // No needless DOM rebuilds or loss of an in-progress meal-tree draft.
+ if(oldZip===nextZip&&syncEqual(oldState,next)&&syncEqual(oldPersonal,personalEdits)){personalEdits=oldPersonal;return;}
+ zip=nextZip;$('#zip').value=zip;state=next;
+ if(oldZip===nextZip&&treeDraftOwner===oldState)treeDraftOwner=state;
+ personalMemo={};shoppingMemo={};restoreControls();render();updatePreview();
+}
+function syncRefreshVisible(){if(plannerSync&&!document.hidden)plannerSync.refresh().catch(()=>{});}
+window.addEventListener('online',syncRefreshVisible);window.addEventListener('focus',syncRefreshVisible);document.addEventListener('visibilitychange',syncRefreshVisible);
+document.addEventListener('focusout',()=>{if(syncDeferred)setTimeout(()=>{if(plannerSync&&syncCanApply())plannerSync.refresh().catch(()=>{});},0);});
 async function activateAccount(account){
  const d=await dataReady;if(!d)throw Error('Recipe data could not be loaded. '+dataLoadError);
  if(account.anonymous)guestPlannerStorage.clear();
+ if(plannerSync){await plannerSync.stop();plannerSync=null;}
+ syncZipCache.clear();syncUnsaved=false;syncDeferred=false;
  activeAccount=account;household=account.id;context=last(household,plannerStorage());personalEdits=readPersonalEdits(account.id,plannerStorage());personalMemo={};shoppingMemo={};editSession=null;treeZoom=1;viewScroll.clear();viewCache.clear();
+ if(!account.anonymous){
+  const sync=createPlannerSync({db:authService().client,account,initialZip:d.pricing.zipCodes[0]||'',allowedZips:d.pricing.zipCodes,onStatus:displaySyncStatus,onRemote:()=>{if(plannerSync===sync&&state)syncHydrate(d);},confirmImport:()=>confirm('This cloud account has no planner data. Import the existing planner data saved in this browser?')});
+  plannerSync=sync;
+  try{await sync.start();syncHydrate(d,true);}catch(e){await sync.stop();plannerSync=null;activeAccount=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();displaySyncStatus();throw Error('Could not initialize cloud data. Verify the 12 database tables and permissions, then reload to retry. '+e.message);}
+ }else displaySyncStatus();
  $('#accountName').textContent=account.name;$('#welcomeAccountName').textContent=account.name;
- setup(d);goToView('browse');$('#authForm').reset();$('#authPassword').value='';$('#authScreen').hidden=true;$('#authScreen').inert=true;$('#welcome').hidden=false;$('#welcome').inert=false;revealWelcome();$('#welcome').setAttribute('tabindex','-1');$('#welcome').focus({preventScroll:true});window.scrollTo(0,0);
+ setup(d);plannerSync?.status();goToView('browse');$('#authForm').reset();$('#authPassword').value='';$('#authScreen').hidden=true;$('#authScreen').inert=true;$('#welcome').hidden=false;$('#welcome').inert=false;revealWelcome();$('#welcome').setAttribute('tabindex','-1');$('#welcome').focus({preventScroll:true});window.scrollTo(0,0);
 }
 async function signOut(){
  if(!activeAccount||screenBusy||authBusy||!discardPersonalEdit())return;
+ if(syncUnsaved&&!confirm('An edit could not be stored locally. Export preferences first if needed. Log out anyway?'))return;
  authBusy=true;$('#logout').disabled=true;$('#welcomeLogout').disabled=true;
  let warning='';
- try{warning=await authService().signOut();}catch(error){notice('Could not clear the saved login. '+error.message);return;}
+ try{
+  if(plannerSync){try{await plannerSync.refresh();}catch{}if(plannerSync.pending&&!confirm('Some changes have not reached Supabase. They are saved in this browser and will retry when you log in here again. Log out anyway?'))return;await plannerSync.stop();plannerSync=null;displaySyncStatus();}
+  warning=await authService().signOut();
+ }catch(error){notice('Could not clear the saved login. '+error.message);return;}
  finally{authBusy=false;$('#logout').disabled=false;$('#welcomeLogout').disabled=false;}
  revealTimers.forEach(clearTimeout);dismissFeedback();closeFilterDropdown();closeOverflowDropdown();closeShoppingSource();
  if($('#recipePreview').open)$('#recipePreview').close();if($('#plannerSettings').open)$('#plannerSettings').close();
  $('#plannerApp').hidden=true;$('#plannerApp').inert=true;$('#welcome').hidden=true;$('#welcome').inert=true;
- guestPlannerStorage.clear();activeAccount=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();personalMemo={};shoppingMemo={};editSession=null;previewId=null;previewOpener=null;treeDraft=newTreeDraft();treeDraftOwner=null;viewCache.clear();viewScroll.clear();
+ guestPlannerStorage.clear();syncZipCache.clear();syncUnsaved=false;syncDeferred=false;activeAccount=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();personalMemo={};shoppingMemo={};editSession=null;previewId=null;previewOpener=null;treeDraft=newTreeDraft();treeDraftOwner=null;viewCache.clear();viewScroll.clear();
  // Remove the previous account's displayed material before revealing the login screen.
  for(const id of ['previewBody','previewTitle','recipeGrid','weeklyGrid','presetGrid','graveyardGrid','shoppingList','shoppingEditHeader','treeGuide','mealTreeGraph','selectedTagChips','stores','accountName','welcomeAccountName','shoppingSourcePopover','shoppingEditHint','weekSummary','status','resultCount','treeDraftSummary','dockCount','dockCost','feedbackText','dialogFeedbackText'])$('#'+id).textContent='';
  for(const id of ['useCost','packageCost','shoppingUseTotal','shoppingPurchaseTotal','available','selectedCount','filterBadge'])$('#'+id).textContent='—';
@@ -2894,7 +3119,6 @@ $('#chooseGuest').onclick=async()=>{
  try{await activateAccount(await authService().guest());}catch(error){authMessage(error.message||'Guest sign-in failed.');}finally{setAuthBusy(false);}
 };
 (async()=>{setAuthBusy(true);try{const account=await authService().restore();if(account)await activateAccount(account);}catch(error){authMessage(error.message||'Saved login unavailable.');}finally{setAuthBusy(false);}})();
-
 
 })();
 </script></body></html>

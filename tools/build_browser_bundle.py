@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 root=Path(__file__).resolve().parents[1]
 parts=[]
-for name in ['food-types','data','preferences','recipes','shopping','meal-tree','personal-edits','accounts','supabase-auth','recipe-components','nutrition','display']:
+for name in ['food-types','data','preferences','recipes','shopping','meal-tree','personal-edits','accounts','supabase-auth','supabase-sync','recipe-components','nutrition','display']:
     s=(root/'js'/f'{name}.js').read_text()
     s=re.sub(r'^import .*?;\n','',s,flags=re.M)
     s=re.sub(r'\bexport (?=(?:async )?function|const|let|class)','',s)

@@ -1,3 +1,4 @@
+import {createPlannerSync,syncEqual} from './supabase-sync.js';
 import {createPlannerAuth,createMemoryStorage,cloudImportChoices,prepareCloudImport,copyCloudImport,SUPABASE_MIN_PASSWORD} from './supabase-auth.js';
 import {groupRecipeIngredients} from './recipe-components.js';
 import {mealNutrition} from './nutrition.js';
@@ -29,6 +30,10 @@ let data,state,context={},zip='',household='',activeAccount=null;
 const guestPlannerStorage=createMemoryStorage();
 function plannerStorage(){return activeAccount?.anonymous?guestPlannerStorage:globalThis.localStorage;}
 let personalEdits=emptyPersonalEdits(),personalMemo={},editSession=null;
+let plannerSync=null;
+let syncDeferred=false;
+const syncZipCache=new Map();
+let syncUnsaved=false;
 const pencilIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1L21 7l-4-4L5 15z"/></svg>';
 function personalData(){if(personalMemo.source!==data||personalMemo.edits!==personalEdits)personalMemo={source:data,edits:personalEdits,value:personalRecipeData(data,personalEdits)};return personalMemo.value;}
 function shoppingOverrides(){return personalEdits.shopping[personalPlanKey(data,state)]||{};}
@@ -36,13 +41,28 @@ function personalText(value,changed){return changed?`<span class="personal-handw
 function editControls(section,label){const editing=editSession?.section===section;return `<div class="personal-edit-controls"><button type="button" class="personal-edit-button" data-personal-toggle="${section}" aria-label="${editing?'Done editing':'Edit'} ${label}" title="${editing?'Done':'Edit '+label}">${editing?'Done':pencilIcon}</button>${editing?'<button type="button" class="personal-reset-button" data-personal-reset-section>Reset all</button><button type="button" class="personal-reset-button" data-personal-cancel>Cancel</button>':''}</div>`;}
 function editableRecipeSection(recipe,section,label,body){return `<div class="personal-section"><details class="recipe-section" data-disclosure="${esc(recipe.id)}:${section}"><summary>${label}</summary>${body}</details>${editControls(section,label.toLowerCase())}</div>`;}
 function methodMarkup(recipe){const value=personalMethod(recipe,personalEdits);return `<div class="method section-content" id="previewMethod">${methodDiff(originalMethod(recipe),value).map(part=>personalText(part.text,part.edited)).join('')}</div>`;}
-function savePersonal(next){if(!activeAccount||!writePersonalEdits(activeAccount.id,next,plannerStorage()))throw Error('Browser storage is unavailable. Your edits have not been saved.');personalEdits=next;}
+function savePersonal(next){
+ if(!activeAccount)throw Error('Log in first.');
+ if(plannerSync)plannerSync.savePersonal(next);
+ if(!writePersonalEdits(activeAccount.id,next,plannerStorage())&&!plannerSync)throw Error('Browser storage is unavailable. Your edits have not been saved.');
+ personalEdits=next;
+}
 
 function notice(s){$('#status').textContent=s;}
-function save(){if(!activeAccount||!write(zip,household,state,plannerStorage()))notice('Browser saving is unavailable. Export preferences to keep your changes.');}
+function save(){
+ if(!activeAccount)return;
+ try{if(plannerSync)plannerSync.saveZip(zip,state);}
+ catch(e){syncUnsaved=true;notice('Cloud queue could not be saved: '+e.message+'. Export preferences before leaving this page.');return;}
+ syncUnsaved=false;if(plannerSync)syncZipCache.set(zip,clean(state));
+ if(!write(zip,household,state,plannerStorage())&&!plannerSync)notice('Browser saving is unavailable. Export preferences to keep your changes.');
+}
+function saveActiveZip(){
+ remember(zip,household,plannerStorage());
+ if(plannerSync)try{plannerSync.saveProfile(zip);}catch(e){notice('Could not queue the ZIP change: '+e.message);}
+}
 function sourceSite(url){try{const h=new URL(url).hostname.replace(/^www\./,'');return ({'budgetbytes.com':'Budget Bytes','halfbakedharvest.com':'Half-Baked Harvest','seriouseats.com':'Serious Eats','nourishedkitchen.com':'Nourished Kitchen','recipes.anovaculinary.com':'Anova Culinary','veggiedesserts.com':'Veggie Desserts'})[h]||h;}catch{return 'Recipe source';}}
 function safeLink(url,label){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?`<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`:'';}catch{return '';}}
-function switchContext(){if(!activeAccount)return;editSession=null;state=read(zip,household,plannerStorage());const ids=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])state[k]=state[k].filter(id=>ids.has(id));remember(zip,household,plannerStorage());restoreControls();render();}
+function switchContext(){if(!activeAccount)return;editSession=null;state=plannerSync&&syncZipCache.has(zip)?clean(syncZipCache.get(zip)):read(zip,household,plannerStorage());const ids=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])state[k]=state[k].filter(id=>ids.has(id));remember(zip,household,plannerStorage());plannerSync?.ensureZip(zip,state);restoreControls();render();}
 function setup(d){data=d;zip=data.pricing.zipCodes.includes(context.zip)?context.zip:(data.pricing.zipCodes[0]||'');$('#zip').innerHTML=zip?data.pricing.zipCodes.map(z=>`<option value="${z}">${z}</option>`).join(''):'<option value="">No pricing ZIPs loaded</option>';$('#zip').value=zip;$('#zip').disabled=!zip;$('#tag').innerHTML='<legend class="visually-hidden">Recipe tags</legend>'+ [...new Set([...data.recipes.flatMap(r=>r.tags),'Graveyard','Mother','Daughter'])].sort().map(t=>`<label><input type="checkbox" data-tag="${esc(t)}"> ${esc(t)}</label>`).join('');notice('');switchContext();}
 function restoreControls(){
  document.documentElement.dataset.theme=state.theme;applyAppearance();applyBoxOpacity();restoreMealTree();document.querySelectorAll('input[name=theme]').forEach(el=>el.checked=el.value===state.theme);for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).checked=state[id];syncWakeLock();$('#search').value=state.search;$('#starredOnly').checked=state.starredOnly;
@@ -124,13 +144,13 @@ $('#search').oninput=()=>{if(state){state.search=$('#search').value;save();const
 document.querySelectorAll('input[name=theme]:not(:disabled)').forEach(el=>el.onchange=()=>{if(state&&el.checked){state.theme=el.value;restoreControls();save();}});
 for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).onchange=()=>{if(!state)return;state[id]=$('#'+id).checked;save();if(id==='keepAwake')syncWakeLock();else{closeShoppingSource();render();}};
 $('#resetFilters').onclick=()=>{if(state){state.search='';state.tags=[];state.starredOnly=false;restoreControls();save();render();}};
-$('#zip').onchange=()=>{zip=$('#zip').value;context.zip=zip;switchContext();};
+$('#zip').onchange=()=>{zip=$('#zip').value;context.zip=zip;switchContext();saveActiveZip();};
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)goToView(b.dataset.tab);};
 $('#clear').onclick=()=>{if(state&&confirm('Clear weekly selections and shopping checkmarks?')){dismissFeedback();state.selected=[];state.prepTransfers=[];state.checked={};save();render();}};
 $('#export').onclick=()=>{if(!state)return;const blob=new Blob([serializePreferences(zip,state)],{type:'text/javascript'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='preferences.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
 $('#import').onchange=async e=>{try{if(!state||!activeAccount)throw Error('Log in and load recipe data first.');const f=e.target.files[0];if(!f)return;if(f.size>1000000)throw Error('Preferences file is too large.');const x=parsePreferences(await f.text());if(!confirm('Replace your saved preferences with this file?'))return;
 const valid=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])x.preferences[k]=x.preferences[k].filter(id=>valid.has(id));
-if(data.pricing.zipCodes.includes(x.zip)){zip=x.zip;$('#zip').value=zip;remember(zip,household,plannerStorage());}
+if(data.pricing.zipCodes.includes(x.zip)){zip=x.zip;$('#zip').value=zip;plannerSync?.ensureZip(zip,syncZipCache.get(zip)||read(zip,household,plannerStorage()));saveActiveZip();}
 else if(x.zip!==zip)x.preferences.stores=[];
 state=x.preferences;restoreControls();save();render();notice('Preferences imported.');}catch(err){notice(err.message);}finally{e.target.value='';}};
 $('#loadFiles').onclick=async()=>{try{const r=$('#recipeFile').files[0],p=$('#priceFile').files[0];if(!r||!p)throw Error('Choose both JSON files.');setup(validate(JSON.parse(await r.text()),JSON.parse(await p.text()),$('#conversionFile').files[0]?JSON.parse(await $('#conversionFile').files[0].text()):data?.conversions,data?.transformations));}catch(e){notice(e.message);}};
@@ -668,23 +688,77 @@ function chooseAuthMode(mode){
  if(mode)$('#authUsername').focus({preventScroll:true});else $('#chooseLogin').focus({preventScroll:true});
 }
 function setAuthBusy(busy){authBusy=busy;for(const el of $('#authScreen').querySelectorAll('button,input,select'))el.disabled=busy;$('#authSubmit').textContent=busy?'Please wait…':authMode==='signup'?'Sign up':'Log in';$('#chooseGuest').textContent=busy?'Please wait…':'Continue as guest';}
+// Synchronization status is independent of the existing recipe-data notices.
+function displaySyncStatus({pending=0,recovery=0,conflicts=0,error='',running=false}={}){
+ const text=error?'Cloud sync paused: '+error+(pending?' (local changes queued)':''):pending?'Cloud sync: '+pending+' local change batch(es) pending':running?'Synchronizing…':'Cloud data synchronized';
+ for(const id of ['welcomeSync','plannerSync']){
+  const el=$('#'+id);if(!el)continue;el.hidden=!plannerSync;el.querySelector('[data-sync-message]').textContent=text+(conflicts?' · Concurrent edit(s): server value retained; export recovery data.':recovery?' · Previous browser data available for recovery.':'');
+  el.querySelector('[data-sync-retry]').hidden=!error&&!pending;el.querySelector('[data-sync-recovery]').hidden=!recovery&&!pending;
+ }
+}
+function exportSyncRecovery(){
+ if(!plannerSync)return;
+ const blob=new Blob([JSON.stringify(plannerSync.recover(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meal-planner-sync-recovery.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+for(const el of document.querySelectorAll('[data-sync-retry]'))el.onclick=()=>plannerSync?.refresh().catch(()=>{});
+for(const el of document.querySelectorAll('[data-sync-recovery]'))el.onclick=exportSyncRecovery;
+function syncCanApply(){return !syncUnsaved&&!editSession&&!screenBusy&&!document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]');}
+function syncHydrate(d,initial=false){
+ if(!plannerSync||!activeAccount||activeAccount.anonymous)return;
+ if(!initial&&!syncCanApply()){syncDeferred=true;return;}
+ syncDeferred=false;
+ const oldZip=zip,oldState=state,oldPersonal=personalEdits;
+ const profile=plannerSync.snapshot('').profile;
+ const nextZip=d.pricing.zipCodes.includes(profile?.active_zip)?profile.active_zip:(d.pricing.zipCodes[0]||'');
+ // Refresh every available ZIP cache so context changes are synchronous and do not
+ // overwrite remote values with old local preferences.
+ for(const z of new Set([...d.pricing.zipCodes,'',...plannerSync.zipCodes()])){
+  const remote=plannerSync.snapshot(z).state;
+  const ids=new Set(d.recipes.map(r=>r.id));for(const k of ['selected','favorites'])remote[k]=remote[k].filter(id=>ids.has(id));
+  syncZipCache.set(z,remote);write(z,activeAccount.id,remote,plannerStorage());plannerSync.showZip(z,remote);
+ }
+ const remote=plannerSync.snapshot(nextZip);personalEdits=remote.personal;
+ writePersonalEdits(activeAccount.id,personalEdits,plannerStorage());plannerSync.showPersonal(personalEdits);plannerSync.showProfile(profile);
+ context={zip:nextZip,household:activeAccount.id};remember(nextZip,activeAccount.id,plannerStorage());
+ if(initial)return;
+ const next=clean(syncZipCache.get(nextZip));
+ // No needless DOM rebuilds or loss of an in-progress meal-tree draft.
+ if(oldZip===nextZip&&syncEqual(oldState,next)&&syncEqual(oldPersonal,personalEdits)){personalEdits=oldPersonal;return;}
+ zip=nextZip;$('#zip').value=zip;state=next;
+ if(oldZip===nextZip&&treeDraftOwner===oldState)treeDraftOwner=state;
+ personalMemo={};shoppingMemo={};restoreControls();render();updatePreview();
+}
+function syncRefreshVisible(){if(plannerSync&&!document.hidden)plannerSync.refresh().catch(()=>{});}
+window.addEventListener('online',syncRefreshVisible);window.addEventListener('focus',syncRefreshVisible);document.addEventListener('visibilitychange',syncRefreshVisible);
+document.addEventListener('focusout',()=>{if(syncDeferred)setTimeout(()=>{if(plannerSync&&syncCanApply())plannerSync.refresh().catch(()=>{});},0);});
 async function activateAccount(account){
  const d=await dataReady;if(!d)throw Error('Recipe data could not be loaded. '+dataLoadError);
  if(account.anonymous)guestPlannerStorage.clear();
+ if(plannerSync){await plannerSync.stop();plannerSync=null;}
+ syncZipCache.clear();syncUnsaved=false;syncDeferred=false;
  activeAccount=account;household=account.id;context=last(household,plannerStorage());personalEdits=readPersonalEdits(account.id,plannerStorage());personalMemo={};shoppingMemo={};editSession=null;treeZoom=1;viewScroll.clear();viewCache.clear();
+ if(!account.anonymous){
+  const sync=createPlannerSync({db:authService().client,account,initialZip:d.pricing.zipCodes[0]||'',allowedZips:d.pricing.zipCodes,onStatus:displaySyncStatus,onRemote:()=>{if(plannerSync===sync&&state)syncHydrate(d);},confirmImport:()=>confirm('This cloud account has no planner data. Import the existing planner data saved in this browser?')});
+  plannerSync=sync;
+  try{await sync.start();syncHydrate(d,true);}catch(e){await sync.stop();plannerSync=null;activeAccount=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();displaySyncStatus();throw Error('Could not initialize cloud data. Verify the 12 database tables and permissions, then reload to retry. '+e.message);}
+ }else displaySyncStatus();
  $('#accountName').textContent=account.name;$('#welcomeAccountName').textContent=account.name;
- setup(d);goToView('browse');$('#authForm').reset();$('#authPassword').value='';$('#authScreen').hidden=true;$('#authScreen').inert=true;$('#welcome').hidden=false;$('#welcome').inert=false;revealWelcome();$('#welcome').setAttribute('tabindex','-1');$('#welcome').focus({preventScroll:true});window.scrollTo(0,0);
+ setup(d);plannerSync?.status();goToView('browse');$('#authForm').reset();$('#authPassword').value='';$('#authScreen').hidden=true;$('#authScreen').inert=true;$('#welcome').hidden=false;$('#welcome').inert=false;revealWelcome();$('#welcome').setAttribute('tabindex','-1');$('#welcome').focus({preventScroll:true});window.scrollTo(0,0);
 }
 async function signOut(){
  if(!activeAccount||screenBusy||authBusy||!discardPersonalEdit())return;
+ if(syncUnsaved&&!confirm('An edit could not be stored locally. Export preferences first if needed. Log out anyway?'))return;
  authBusy=true;$('#logout').disabled=true;$('#welcomeLogout').disabled=true;
  let warning='';
- try{warning=await authService().signOut();}catch(error){notice('Could not clear the saved login. '+error.message);return;}
+ try{
+  if(plannerSync){try{await plannerSync.refresh();}catch{}if(plannerSync.pending&&!confirm('Some changes have not reached Supabase. They are saved in this browser and will retry when you log in here again. Log out anyway?'))return;await plannerSync.stop();plannerSync=null;displaySyncStatus();}
+  warning=await authService().signOut();
+ }catch(error){notice('Could not clear the saved login. '+error.message);return;}
  finally{authBusy=false;$('#logout').disabled=false;$('#welcomeLogout').disabled=false;}
  revealTimers.forEach(clearTimeout);dismissFeedback();closeFilterDropdown();closeOverflowDropdown();closeShoppingSource();
  if($('#recipePreview').open)$('#recipePreview').close();if($('#plannerSettings').open)$('#plannerSettings').close();
  $('#plannerApp').hidden=true;$('#plannerApp').inert=true;$('#welcome').hidden=true;$('#welcome').inert=true;
- guestPlannerStorage.clear();activeAccount=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();personalMemo={};shoppingMemo={};editSession=null;previewId=null;previewOpener=null;treeDraft=newTreeDraft();treeDraftOwner=null;viewCache.clear();viewScroll.clear();
+ guestPlannerStorage.clear();syncZipCache.clear();syncUnsaved=false;syncDeferred=false;activeAccount=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();personalMemo={};shoppingMemo={};editSession=null;previewId=null;previewOpener=null;treeDraft=newTreeDraft();treeDraftOwner=null;viewCache.clear();viewScroll.clear();
  // Remove the previous account's displayed material before revealing the login screen.
  for(const id of ['previewBody','previewTitle','recipeGrid','weeklyGrid','presetGrid','graveyardGrid','shoppingList','shoppingEditHeader','treeGuide','mealTreeGraph','selectedTagChips','stores','accountName','welcomeAccountName','shoppingSourcePopover','shoppingEditHint','weekSummary','status','resultCount','treeDraftSummary','dockCount','dockCost','feedbackText','dialogFeedbackText'])$('#'+id).textContent='';
  for(const id of ['useCost','packageCost','shoppingUseTotal','shoppingPurchaseTotal','available','selectedCount','filterBadge'])$('#'+id).textContent='—';
