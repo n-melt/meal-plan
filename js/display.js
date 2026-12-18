@@ -782,4 +782,42 @@ $('#chooseGuest').onclick=async()=>{
  if(authBusy)return;authMessage('');setAuthBusy(true);
  try{await activateAccount(await authService().guest());}catch(error){authMessage(error.message||'Guest sign-in failed.');}finally{setAuthBusy(false);}
 };
-(async()=>{setAuthBusy(true);try{const account=await authService().restore();if(account)await activateAccount(account);}catch(error){authMessage(error.message||'Saved login unavailable.');}finally{setAuthBusy(false);}})();
+// QR login: the fragment is decoded locally; credentials never become query parameters.
+function consumePlannerQr(){
+ const params=new URLSearchParams(window.location.hash.slice(1));
+ if(!params.has('u')&&!params.has('p'))return null;
+ // Remove the credential-bearing fragment before any authentication request.
+ try{window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);}
+ catch{return {error:'Could not clear the QR login link safely. Open the planner in a new browser tab and scan again.'};}
+ if(params.getAll('u').length!==1||params.getAll('p').length!==1)return {error:'Invalid QR login link. Both a username and password are required.'};
+ const username=params.get('u'),password=params.get('p');
+ try{cloudUsername(username);}catch{return {error:'Invalid username in the QR login link.'};}
+ if(!password||[...password].length>256)return {error:'Invalid password in the QR login link.'};
+ return {username,password};
+}
+async function submitPlannerQr(qr){
+ if(authBusy){window.alert('The planner is processing another login. Please scan the QR code again when it is ready.');return;}
+ // A same-tab scan must not discard a signed-in user's unfinished edits.
+ if(activeAccount){
+  if(qr.error){window.alert(qr.error);return;}
+  if(!window.confirm('Log out of the current account and sign in using this QR code?'))return;
+  await signOut();
+  if(activeAccount||authBusy)return;
+ }
+ chooseAuthMode('login');
+ if(qr.error){authMessage(qr.error);return;}
+ $('#authUsername').value=qr.username;
+ $('#authPassword').value=qr.password;
+ $('#authRemember').checked=true;
+ if(!$('#authForm').checkValidity()){$('#authPassword').value='';authMessage('The QR login credentials do not meet the login form requirements.');return;}
+ // Use the same sign-in, account activation and cloud-sync path as manual login.
+ $('#authForm').requestSubmit();
+}
+// On a fresh page, an explicit QR login takes priority over a saved session.
+(async()=>{
+ const qr=consumePlannerQr();
+ if(qr){await submitPlannerQr(qr);return;}
+ setAuthBusy(true);try{const account=await authService().restore();if(account)await activateAccount(account);}catch(error){authMessage(error.message||'Saved login unavailable.');}finally{setAuthBusy(false);}
+})();
+// Browsers may navigate to a fragment without reloading an already open page.
+window.addEventListener('hashchange',()=>{const qr=consumePlannerQr();if(qr)void submitPlannerQr(qr);});
