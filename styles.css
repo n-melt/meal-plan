@@ -273,7 +273,7 @@ html .summary,html .plan-dock{display:none!important}.shell{padding-bottom:36px!
 .overflow-menu[open]>.btn{position:absolute;right:0;top:100%;min-width:180px;margin:0;background:var(--card);color:var(--ink);z-index:40;text-align:left;min-height:44px}.overflow-menu[open]>.btn+.btn{top:calc(100% + 44px)}
 
 /* Personal recipe and shopping annotations: no color or layout change in reading mode. */
-.personal-handwriting{font-family:"Pretty Notes","Patrick Hand","Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:1.06em;font-weight:700;letter-spacing:0;overflow-wrap:anywhere}
+.personal-handwriting{font-family:"Caveat","Kalam","Bradley Hand","Segoe Print",cursive;font-size:1.06em;font-weight:700;letter-spacing:0;overflow-wrap:anywhere}
 .personal-section{position:relative;display:flow-root;clear:both}
 .personal-section>.recipe-section{margin:6px 0}
 .personal-section>.recipe-section>summary{padding-right:50px}
@@ -520,3 +520,20 @@ input.personal-quantity-input{width:112px;max-width:100%;min-height:38px;font-si
 [data-appearance="16bit"] .auth-card{border-radius:8px;box-shadow:3px 3px 0 #142c2340,0 14px 42px #0004}
 .macro-pair-label{font-size:.75rem;color:var(--muted);margin:6px 0 0}.macro-grid dd{font-size:clamp(.82rem,3.5vw,1.08rem);overflow-wrap:anywhere;line-height:1.5}
 @media(max-width:360px){.auth-card{padding:17px}.auth-form{gap:9px}.auth-card h2{font-size:1.1rem}.macro-grid{gap:8px 10px}.macro-grid dd{font-size:.85rem}}
+
+/* 4.5.8: restrained controls, left alignment, and low-noise status indicators. */
+#recipeGrid .meal-card{text-align:left;align-items:flex-start}#recipeGrid .recipe-open{width:100%;justify-content:flex-start;text-align:left}#recipeGrid .recipe-open>span{text-align:left;justify-items:start}#recipeGrid .card-actions{align-self:stretch}#recipeGrid .tags{justify-content:flex-start}
+.tree-family-heading{cursor:pointer;list-style:none;min-height:44px;align-items:center}.tree-family-heading::-webkit-details-marker{display:none}.tree-family-heading::before{content:'›';font-size:1.3rem;line-height:1;transition:transform .15s}.tree-family[open]>.tree-family-heading::before{transform:rotate(90deg)}.tree-family-heading .tree-family-name{font-size:.91rem;font-weight:650;color:var(--ink);margin-right:auto}.tree-family:not([open])>.tree-family-heading{border-bottom:0}
+.password-wrap{position:relative;display:block}.auth-form .password-wrap input{padding-right:49px}.reveal-password{position:absolute;right:1px;top:0;bottom:0;width:44px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;border-radius:8px}.reveal-password[aria-pressed=false] .eye-slash{display:none}
+#welcomeSync,#plannerSync{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 14px);z-index:60;margin:0;padding:0;background:transparent;color:var(--muted)}
+.sync-cloud-button{width:46px;height:44px;padding:5px;display:grid;place-items:center;border:0;background:transparent;color:var(--muted);opacity:.83;cursor:pointer;border-radius:9px}.sync-cloud-button:hover{opacity:1;background:var(--card)}.cloud-shape{stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;fill:currentColor}.cloud-warning{display:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}[data-status=pending] .cloud-shape{fill:none;stroke-dasharray:4 3;animation:cloud-dash .95s linear infinite}[data-status=attention] .cloud-shape{fill:none;stroke-dasharray:3 2}[data-status=attention] .cloud-warning{display:block}@keyframes cloud-dash{to{stroke-dashoffset:-14}}.sync-popover{position:absolute;right:0;top:46px;width:min(270px,85vw);padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 6px 22px #0002;color:var(--ink);text-align:left}.sync-popover .btn{margin-top:6px}.sync-popover[hidden]{display:none!important}
+/* Keep the status separate from the fixed account controls. */
+.welcome-account{padding-right:44px}
+.remove-shopping{flex:0 0 28px;min-height:32px;padding:0;border:0;background:transparent;color:var(--muted);font-size:1.12rem;line-height:1;cursor:pointer;border-radius:6px}.remove-shopping:hover,.remove-shopping:focus-visible{background:var(--accent2);color:var(--ink)}.shopping-product{min-width:0;overflow-wrap:anywhere}.custom-shopping-details,.removed-shopping{margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card)}.custom-shopping-details summary,.removed-shopping summary{cursor:pointer;min-height:34px;align-content:center;font-weight:600}.custom-shopping-details form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;align-items:end;padding:8px 0}.custom-shopping-details label{display:grid;gap:4px;font-size:.8rem;min-width:0}.custom-shopping-details input{width:100%;min-width:0;min-height:44px;box-sizing:border-box;font-size:16px}.custom-shopping-details form>.btn{grid-column:1/-1;justify-self:start}.removed-shopping ul{list-style:none;padding:0;margin:6px 0}.removed-shopping li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}.macro-info{color:var(--muted);font-size:.82em}
+@media(max-width:600px){.custom-shopping-details form{grid-template-columns:1fr 1fr}.custom-shopping-details form label:first-child{grid-column:1/-1}.remove-shopping{flex-basis:24px;min-height:36px}.sync-cloud-button{width:42px}.welcome-account{padding-right:40px}}
+@media(prefers-reduced-motion:reduce){[data-status=pending] .cloud-shape{animation:none}.tree-family-heading::before{transition:none}}
+
+.auth-error[data-kind=info]{color:var(--muted)}
+.welcome-account{right:calc(max(12px,env(safe-area-inset-right)) + 50px);padding-right:9px;max-width:calc(100% - 76px)}
+#plannerApp .shell>header{padding-right:52px}
+.sync-cloud-button{background:color-mix(in srgb,var(--card) 82%,transparent)}

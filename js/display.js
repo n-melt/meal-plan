@@ -34,6 +34,16 @@ let plannerSync=null;
 let syncDeferred=false;
 const syncZipCache=new Map();
 let syncUnsaved=false;
+// The empty ZIP scope is reserved for the account-wide meal plan. Price and
+// store settings remain scoped to the actual pricing ZIP. Existing ZIP plans
+// are retained; the first upgrade seeds the shared plan from the active ZIP.
+const sharedFields=['selected','portions','prepTransfers','mealSets','graveyard','favorites','theme','mealTree'];
+let sharedPlan=null;
+function sharedFrom(s){const target=clean({});for(const k of sharedFields)target[k]=JSON.parse(JSON.stringify(s[k]));return target;}
+function withShared(s){if(!sharedPlan)return s;return clean({...s,...Object.fromEntries(sharedFields.map(k=>[k,JSON.parse(JSON.stringify(sharedPlan[k]))]))});}
+function sharedMarker(){return 'recipePlanner:shared-plan:v1:'+encodeURIComponent(household);}
+function loadGuestShared(s){if(sharedPlan)return;sharedPlan=plannerStorage().getItem(sharedMarker())?sharedFrom(read('',household,plannerStorage())):sharedFrom(s);}
+
 const pencilIcon='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5 5 5M4 20l5-1L21 7l-4-4L5 15z"/></svg>';
 function personalData(){if(personalMemo.source!==data||personalMemo.edits!==personalEdits)personalMemo={source:data,edits:personalEdits,value:personalRecipeData(data,personalEdits)};return personalMemo.value;}
 function shoppingOverrides(){return personalEdits.shopping[personalPlanKey(data,state)]||{};}
@@ -51,10 +61,21 @@ function savePersonal(next){
 function notice(s){$('#status').textContent=s;}
 function save(){
  if(!activeAccount)return;
- try{if(plannerSync)plannerSync.saveZip(zip,state);}
- catch(e){syncUnsaved=true;notice('Cloud queue could not be saved: '+e.message+'. Export preferences before leaving this page.');return;}
- syncUnsaved=false;if(plannerSync)syncZipCache.set(zip,clean(state));
- if(!write(zip,household,state,plannerStorage())&&!plannerSync)notice('Browser saving is unavailable. Export preferences to keep your changes.');
+ try{
+  const next=zip?sharedFrom(state):clean(state);
+  // The legacy ZIP rows retain their original meal selections; only ZIP-scoped
+  // settings/checkmarks are updated there. All new meal changes go to the shared scope.
+  const oldZipState=zip?(syncZipCache.get(zip)||read(zip,household,plannerStorage())):null;
+  const local=zip?clean({...state,...Object.fromEntries(sharedFields.map(k=>[k,oldZipState[k]]))}):null;
+  if(plannerSync){
+   if(!syncEqual(sharedPlan,next))plannerSync.saveZip('',next);
+   if(zip)plannerSync.saveZip(zip,local);
+  }
+  sharedPlan=next;write('',household,next,plannerStorage());plannerStorage().setItem(sharedMarker(),'1');
+  if(zip){if(plannerSync)syncZipCache.set(zip,local);if(!write(zip,household,local,plannerStorage())&&!plannerSync)notice('Browser saving is unavailable. Keep this page open and check browser storage.');}
+ }
+ catch(e){syncUnsaved=true;notice('Cloud queue could not be saved: '+e.message+'. Retry synchronization before leaving this page.');return;}
+ syncUnsaved=false;
 }
 function saveActiveZip(){
  remember(zip,household,plannerStorage());
@@ -62,7 +83,7 @@ function saveActiveZip(){
 }
 function sourceSite(url){try{const h=new URL(url).hostname.replace(/^www\./,'');return ({'budgetbytes.com':'Budget Bytes','halfbakedharvest.com':'Half-Baked Harvest','seriouseats.com':'Serious Eats','nourishedkitchen.com':'Nourished Kitchen','recipes.anovaculinary.com':'Anova Culinary','veggiedesserts.com':'Veggie Desserts'})[h]||h;}catch{return 'Recipe source';}}
 function safeLink(url,label){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?`<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`:'';}catch{return '';}}
-function switchContext(){if(!activeAccount)return;editSession=null;state=plannerSync&&syncZipCache.has(zip)?clean(syncZipCache.get(zip)):read(zip,household,plannerStorage());const ids=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])state[k]=state[k].filter(id=>ids.has(id));remember(zip,household,plannerStorage());plannerSync?.ensureZip(zip,state);restoreControls();render();}
+function switchContext(){if(!activeAccount)return;editSession=null;const old=state;const local=plannerSync&&syncZipCache.has(zip)?clean(syncZipCache.get(zip)):read(zip,household,plannerStorage());if(!plannerSync)loadGuestShared(local);state=zip?withShared(local):clean(sharedPlan||local);const ids=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])state[k]=state[k].filter(id=>ids.has(id));remember(zip,household,plannerStorage());if(zip)plannerSync?.ensureZip(zip,local);if(treeDraftOwner===old&&old)treeDraftOwner=state;restoreControls();render();}
 function setup(d){data=d;zip=data.pricing.zipCodes.includes(context.zip)?context.zip:(data.pricing.zipCodes[0]||'');$('#zip').innerHTML=zip?data.pricing.zipCodes.map(z=>`<option value="${z}">${z}</option>`).join(''):'<option value="">No pricing ZIPs loaded</option>';$('#zip').value=zip;$('#zip').disabled=!zip;$('#tag').innerHTML='<legend class="visually-hidden">Recipe tags</legend>'+ [...new Set([...data.recipes.flatMap(r=>r.tags),'Graveyard','Mother','Daughter'])].sort().map(t=>`<label><input type="checkbox" data-tag="${esc(t)}"> ${esc(t)}</label>`).join('');notice('');switchContext();}
 function restoreControls(){
  document.documentElement.dataset.theme=state.theme;applyAppearance();applyBoxOpacity();restoreMealTree();document.querySelectorAll('input[name=theme]').forEach(el=>el.checked=el.value===state.theme);for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).checked=state[id];syncWakeLock();$('#search').value=state.search;$('#starredOnly').checked=state.starredOnly;
@@ -73,7 +94,7 @@ function macroSection(r){
  const pair=(total,i)=>`${format(result.perServing[i])} / ${format(total)}${total===null?'':i===3?' kcal':' g'}`;
  const portion=result.servings===null?`${Number(result.batches.toFixed(2))} ${result.batches===1?'batch':'batches'}`:`${Number(result.servings.toFixed(2))} ${result.servings===1?'serving':'servings'}`;
  const changed=data.ingredients.some(i=>i.recipeId===r.id&&Object.hasOwn(personalEdits.ingredients,i.id)&&personalEdits.ingredients[i.id].unit===i.unit&&(!sameAmount(personalEdits.ingredients[i.id].quantity,i.quantity)||!sameAmount(personalEdits.ingredients[i.id].quantityMax,i.quantityMax)));
- return `<details class="recipe-section macros" data-disclosure="${esc(r.id)}:macros"><summary>Macros</summary><div class="section-content"><div class="macro-heading"><strong>${result.kind==='Unavailable'?'Nutrition unavailable':result.partial?'Recorded meal subtotal':'Entire planned meal'}</strong><span>${esc(portion)}</span></div><p class="macro-pair-label">Per serving / total cooked</p><dl class="macro-grid">${result.values.map((v,i)=>`<div><dt>${['Protein','Carbohydrates','Fat','Calories'][i]}</dt><dd>${pair(v,i)}</dd></div>`).join('')}</dl><p class="macro-provenance">${esc(result.kind)}${result.reference?' · '+safeLink(result.reference,'Source'):''}</p><p class="small">${esc(result.note)}${result.servings===null&&result.kind!=='Unavailable'?' Serving count unavailable; per-serving values cannot be calculated.':''}</p>${changed?'<p class="small">Nutrition reflects original ingredient quantities at the selected scale, not personal edits.</p>':''}</div></details>`;
+ return `<details class="recipe-section macros" data-disclosure="${esc(r.id)}:macros"><summary>Macros</summary><div class="section-content"><div class="macro-heading"><strong>${result.kind==='Unavailable'?'Nutrition unavailable':result.partial?'Recorded meal subtotal':'Entire planned meal'}</strong><span>${esc(portion)}</span></div><p class="macro-pair-label" title="${esc(result.kind+': '+result.note+(changed?' Original recipe quantities; personal edits are not included.':''))}">Per serving / total cooked <span aria-hidden="true" class="macro-info">ⓘ</span></p><dl class="macro-grid">${result.values.map((v,i)=>`<div><dt>${['Protein','Carbohydrates','Fat','Calories'][i]}</dt><dd>${pair(v,i)}</dd></div>`).join('')}</dl></div></details>`;
 }
 function applyBoxOpacity(){
  const value=75;
@@ -102,7 +123,43 @@ function htmlView(selector,html){
 }
 function gridView(selector,list){htmlView(selector,cards(list));}
 let shoppingMemo={};
-function currentShopping(){const signature=JSON.stringify([state.selected,state.portions,state.stores,zip]);if(shoppingMemo.data!==data||shoppingMemo.edits!==personalEdits||shoppingMemo.signature!==signature){const original=new Map(aggregate(data,state.selected,state.portions).map(i=>[i.key,i]));const items=shopping(personalData(),state,zip,shoppingOverrides()).map(i=>({...i,recipeQuantityEdited:!original.has(i.key)||!sameAmount(i.baseQuantity,original.get(i.key).quantity)}));shoppingMemo={data,edits:personalEdits,signature,items};}return shoppingMemo.items;}
+const customShoppingPlan='[["@custom-shopping-v1",1]]', removalPrefix='@removed:',customPrefix='@custom:';
+function customItems(){
+ return Object.entries(personalEdits.shopping[customShoppingPlan]||{}).flatMap(([key,v])=>{
+  if(!key.startsWith(customPrefix))return [];
+  try{const [id,name,cost]=JSON.parse(key.slice(customPrefix.length));if(typeof name!=='string'||!name||typeof id!=='string'||!Number.isFinite(v.quantity)||v.quantity<=0||!(cost===null||Number.isFinite(cost)&&cost>=0))return [];
+   return [{key,foodId:key,name,quantity:v.quantity,baseQuantity:v.quantity,unit:v.unit,optional:false,custom:true,reason:'Manually added item',offer:cost===null?null:{chain:'Custom items',storeId:'custom',source:'Manually entered total cost',quantity:v.quantity,unit:v.unit,packages:1,useCost:cost,purchaseCost:cost}}];
+  }catch{return [];}
+ });
+}
+function allRecipeShopping(){const original=new Map(aggregate(data,state.selected,state.portions).map(i=>[i.key,i]));return shopping(personalData(),state,zip,shoppingOverrides()).map(i=>({...i,recipeQuantityEdited:!original.has(i.key)||!sameAmount(i.baseQuantity,original.get(i.key).quantity)}));}
+function removedShopping(){const overrides=shoppingOverrides();return allRecipeShopping().filter(i=>Object.hasOwn(overrides,removalPrefix+i.key));}
+function currentShopping(){
+ const signature=JSON.stringify([state.selected,state.portions,state.stores,zip]);
+ if(shoppingMemo.data!==data||shoppingMemo.edits!==personalEdits||shoppingMemo.signature!==signature){
+  const overrides=shoppingOverrides(),items=allRecipeShopping().filter(i=>!Object.hasOwn(overrides,removalPrefix+i.key)).concat(customItems());
+  shoppingMemo={data,edits:personalEdits,signature,items};
+ }return shoppingMemo.items;
+}
+function changeShopping(item,restore=false){
+ if(!state||!item||editSession)return;
+ const next=JSON.parse(JSON.stringify(personalEdits)),plan=item.custom?customShoppingPlan:personalPlanKey(data,state),entries={...(next.shopping[plan]||{})};
+ if(item.custom)delete entries[item.key];else if(restore)delete entries[removalPrefix+item.key];else entries[removalPrefix+item.key]={quantity:0,unit:'removed'};
+ if(Object.keys(entries).length)next.shopping[plan]=entries;else delete next.shopping[plan];
+ try{savePersonal(next);render();}catch(e){notice(e.message);}
+}
+$('#customShoppingForm').onsubmit=e=>{
+ e.preventDefault();if(!state||editSession)return;
+ const name=$('#customItemName').value.trim(),quantity=Number($('#customItemQty').value),unit=$('#customItemUnit').value.trim()||'count',raw=$('#customItemCost').value,cost=raw===''?null:Number(raw);
+ if(!name||!Number.isFinite(quantity)||quantity<=0||quantity>1e9||cost!==null&&(!Number.isFinite(cost)||cost<0||cost>1e9)){notice('Enter an item, a positive quantity, and a valid optional total cost.');return;}
+ const next=JSON.parse(JSON.stringify(personalEdits)),entries={...(next.shopping[customShoppingPlan]||{})},key=customPrefix+JSON.stringify([crypto.randomUUID(),name,cost]);entries[key]={quantity,unit};next.shopping[customShoppingPlan]=entries;
+ try{savePersonal(next);e.target.reset();$('#customShoppingDetails').open=false;render();}catch(error){notice(error.message);}
+};
+$('#shopping').addEventListener('click',e=>{
+ const b=e.target.closest('[data-remove-shopping],[data-restore-shopping]');if(!b||!state||editSession)return;
+ if(b.hasAttribute('data-remove-shopping'))changeShopping(currentShopping()[Number(b.dataset.removeShopping)]);
+ else changeShopping(removedShopping()[Number(b.dataset.restoreShopping)],true);
+});
 let previewId=null,previewOpener=null;
 function openPreview(id,opener){
  if(!activeAccount||!state)return;const r=data.recipes.find(r=>r.id===id);if(!r)return;previewId=id;previewOpener=opener;
@@ -133,7 +190,7 @@ function render(){
  const found=browseResults();$('#resultCount').textContent=`${found.length} recipes`;
  gridView('#recipeGrid',found);htmlView('#weeklyGrid',weeklyCards());$('#weekSummary').textContent=`${state.selected.length} meals`;
  const stores=new Map(data.pricing.prices.filter(p=>p.zip===zip).map(p=>[p.storeId,p.chain]));htmlView('#stores','<legend>Include these stores when comparing prices</legend>'+([...stores].map(([id,chain])=>`<label><input type="checkbox" data-store="${esc(id)}" ${state.stores.includes(id)?'checked':''}> ${esc(chain)}</label>`).join('')||'<p class="small">No store prices loaded for this ZIP.</p>'));
- const items=currentShopping(),t=totals(items);for(const [id,val] of [['useCost',t.use],['packageCost',t.purchase]]){const el=$('#'+id);el.closest('.metric').hidden=!state.showPrices;el.textContent=!state.showPrices?'':!state.selected.length?'—':t.known?money(val):t.unknown?'Unavailable':money(0);}
+ const items=currentShopping(),t=totals(items);for(const [id,val] of [['useCost',t.use],['packageCost',t.purchase]]){const el=$('#'+id);el.closest('.metric').hidden=!state.showPrices;el.textContent=!state.showPrices?'':!items.length?'—':t.known?money(val):t.unknown?'Unavailable':money(0);}
  
  renderShopping(items);
 
@@ -144,15 +201,9 @@ $('#search').oninput=()=>{if(state){state.search=$('#search').value;save();const
 document.querySelectorAll('input[name=theme]:not(:disabled)').forEach(el=>el.onchange=()=>{if(state&&el.checked){state.theme=el.value;restoreControls();save();}});
 for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).onchange=()=>{if(!state)return;state[id]=$('#'+id).checked;save();if(id==='keepAwake')syncWakeLock();else{closeShoppingSource();render();}};
 $('#resetFilters').onclick=()=>{if(state){state.search='';state.tags=[];state.starredOnly=false;restoreControls();save();render();}};
-$('#zip').onchange=()=>{zip=$('#zip').value;context.zip=zip;switchContext();saveActiveZip();};
+$('#zip').onchange=()=>{if(!discardPersonalEdit()){$('#zip').value=zip;return;}zip=$('#zip').value;context.zip=zip;switchContext();saveActiveZip();};
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)goToView(b.dataset.tab);};
 $('#clear').onclick=()=>{if(state&&confirm('Clear weekly selections and shopping checkmarks?')){dismissFeedback();state.selected=[];state.prepTransfers=[];state.checked={};save();render();}};
-$('#export').onclick=()=>{if(!state)return;const blob=new Blob([serializePreferences(zip,state)],{type:'text/javascript'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='preferences.js';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
-$('#import').onchange=async e=>{try{if(!state||!activeAccount)throw Error('Log in and load recipe data first.');const f=e.target.files[0];if(!f)return;if(f.size>1000000)throw Error('Preferences file is too large.');const x=parsePreferences(await f.text());if(!confirm('Replace your saved preferences with this file?'))return;
-const valid=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])x.preferences[k]=x.preferences[k].filter(id=>valid.has(id));
-if(data.pricing.zipCodes.includes(x.zip)){zip=x.zip;$('#zip').value=zip;plannerSync?.ensureZip(zip,syncZipCache.get(zip)||read(zip,household,plannerStorage()));saveActiveZip();}
-else if(x.zip!==zip)x.preferences.stores=[];
-state=x.preferences;restoreControls();save();render();notice('Preferences imported.');}catch(err){notice(err.message);}finally{e.target.value='';}};
 $('#loadFiles').onclick=async()=>{try{const r=$('#recipeFile').files[0],p=$('#priceFile').files[0];if(!r||!p)throw Error('Choose both JSON files.');setup(validate(JSON.parse(await r.text()),JSON.parse(await p.text()),$('#conversionFile').files[0]?JSON.parse(await $('#conversionFile').files[0].text()):data?.conversions,data?.transformations));}catch(e){notice(e.message);}};
 
 let wakeLock=null,wakePending=false,wakeGeneration=0;
@@ -194,9 +245,9 @@ function undoSelection(){
 }
 function updateDock(){
  if(lastSelection&&(lastSelection.owner!==state||lastSelection.zip!==zip))dismissFeedback();
- const n=state.selected.length,t=totals(currentShopping());$('#dockCount').textContent=n?`${n} ${n===1?'meal':'meals'} in your week`:'Your week starts here';
- $('#dockCost').textContent=n?(state.showPrices?(t.known?`${money(t.purchase)} package subtotal`:t.unknown?'Package subtotal unavailable':'$0.00 package subtotal'):''):'Add a recipe to build your plan.';
- document.querySelectorAll('[data-go="shopping"]').forEach(b=>b.disabled=!n);
+ const n=state.selected.length,items=currentShopping(),t=totals(items);$('#dockCount').textContent=n?`${n} ${n===1?'meal':'meals'} in your week`:'Your week starts here';
+ $('#dockCost').textContent=items.length?(state.showPrices?(t.known?`${money(t.purchase)} package subtotal`:t.unknown?'Package subtotal unavailable':'$0.00 package subtotal'):''):'Add a recipe to build your plan.';
+ document.querySelectorAll('[data-go="shopping"]').forEach(b=>b.disabled=!items.length);
 }
 function moveIndicator(){const b=$('#tabs button.active');if(!b)return;const el=$('#navIndicator');el.style.width=b.offsetWidth+'px';el.style.height=b.offsetHeight+'px';el.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;el.classList.add('ready');el.classList.add('flowing');clearTimeout(moveIndicator.timer);moveIndicator.timer=setTimeout(()=>el.classList.remove('flowing'),280);}
 let currentView='browse';const viewScroll=new Map();
@@ -277,7 +328,7 @@ const backdropImage=$('#backgroundImage'),backdropMobile=$('#backgroundMobile'),
 function syncBackground(){
  const animate=(state?.backgroundMotion??true)&&!reducedMotion.matches&&!document.hidden;
  const extension=animate?'gif':'png';
- const season=state?.theme==='winter'?'winter':'autumn';
+ const season=state?.theme==='autumn'?'autumn':'winter';
  const desktop='assets/'+season+'-desktop.'+extension,mobile='assets/'+season+'-iphone.'+extension;
  // Do not reassign unchanged URLs: clicking proceed must not restart the GIF.
  if(backdropMobile.getAttribute('srcset')!==mobile)backdropMobile.setAttribute('srcset',mobile);
@@ -384,7 +435,7 @@ function amountText(quantity,sourceUnit,foodId,decimal=false){
  const a=displayAmount(quantity,sourceUnit,foodId,data.conversions);
  return `${a.quantity===null?'N/A':decimal?a.quantity.toFixed(1):fraction(a.quantity)} ${a.unit}`;
 }
-function shoppingAmount(item){const a=shoppingDisplayAmount(item,personalData(),state),changed=item.quantityEdited||item.recipeQuantityEdited;return personalText(`${a.estimated?'≈ ':''}${a.quantity===null?'N/A':a.quantity.toFixed(1)}`,changed)+' '+esc(a.unit);}
+function shoppingAmount(item){if(item.custom)return personalText(String(item.quantity),true)+' '+esc(item.unit);const a=shoppingDisplayAmount(item,personalData(),state),changed=item.quantityEdited||item.recipeQuantityEdited;return personalText(`${a.estimated?'≈ ':''}${a.quantity===null?'N/A':a.quantity.toFixed(1)}`,changed)+' '+esc(a.unit);}
 function componentMarkup(recipe,rows,renderRow){
  return groupRecipeIngredients(recipe,rows).map(group=>`<li class="ingredient-component"><h4>${esc(group.name)}</h4><ul>${group.items.map(renderRow).join('')}</ul></li>`).join('');
 }
@@ -427,7 +478,7 @@ function renderTreeOverview(){
   const markers=['direct','strong','conditional'].map(k=>`<marker id="${markerId(k)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="tree-arrow ${k}" d="M0 0L10 5L0 10Z"/></marker>`).join('');
   const lines=paths.map(({edge:e,d})=>`<path class="tree-edge ${kind(e)}" data-edge-id="${esc(e.id)}" d="${esc(d)}" marker-end="url(#${markerId(kind(e))})"><title>${esc(e.parent+' → '+e.daughter+': '+e.reused_component+' ('+e.confidence+')')}</title></path>`).join('');
   const cards=nodes.map(n=>{const r=live.get(n.id),name=presetRecipeName(r);return `<div class="tree-graph-node" data-graph-recipe="${esc(n.id)}" data-draft-selected="${selected.has(n.id)}" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px" title="${esc(name)}">${thumbnail(r)}<span>${esc(name)}</span></div>`;}).join('');
-  return `<article class="tree-family"><div class="tree-family-heading"><h3>Family ${index+1}</h3><span>${nodes.length} meals · ${paths.length} paths</span></div><div class="tree-family-viewport" data-family="${id}" tabindex="0" aria-label="Family ${index+1} graph; scroll to see all meals"><div class="tree-graph-size" style="width:${width*treeZoom}px;height:${height*treeZoom}px"><div class="tree-graph-canvas" style="width:${width}px;height:${height}px;transform:scale(${treeZoom})"><svg class="tree-family-paths" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${paths.length} directed meal transformation relationships"><defs>${markers}</defs>${lines}</svg>${cards}</div></div></div></article>`;
+  return `<details class="tree-family" data-disclosure="tree:family:${esc(id)}"><summary class="tree-family-heading"><span class="tree-family-name">Family ${index+1}</span><span>${nodes.length} meals · ${paths.length} paths</span></summary><div class="tree-family-viewport" data-family="${id}" tabindex="0" aria-label="Family ${index+1} graph; scroll to see all meals"><div class="tree-graph-size" style="width:${width*treeZoom}px;height:${height*treeZoom}px"><div class="tree-graph-canvas" style="width:${width}px;height:${height}px;transform:scale(${treeZoom})"><svg class="tree-family-paths" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${paths.length} directed meal transformation relationships"><defs>${markers}</defs>${lines}</svg>${cards}</div></div></div></details>`;
  }).join('');
  const unlinked=isolated.length?`<details class="tree-unlinked" data-disclosure="tree:unlinked"><summary>Recipes without connections (${isolated.length})</summary><ul>${isolated.map(id=>live.get(id)).sort((a,b)=>presetRecipeName(a).localeCompare(presetRecipeName(b))).map(r=>`<li>${esc(presetRecipeName(r))}</li>`).join('')}</ul></details>`:'';
  htmlView('#mealTreeGraph',graphs||unlinked?graphs+unlinked:'<div class="empty">No meal transformation data available.</div>');
@@ -576,7 +627,7 @@ function shoppingPrice(item,field){
 }
 function shoppingRow(item,index,editing){
  const id=shoppingCheckId(item),checked=!!state.checked[id];
- return `<tr class="shopping-item${checked&&!editing?' collected-item':''}" data-shopping-index="${index}"><th scope="row"><div class="shopping-name"><label class="shopping-check"><input type="checkbox" data-check="${esc(id)}" ${checked?'checked':''} ${editing?'disabled':''} aria-label="Collected ${esc(item.name)}"></label><button type="button" class="item-name shopping-product" data-shopping-source aria-haspopup="dialog" aria-expanded="false" aria-controls="shoppingSourcePopover" title="Product source (right-click or tap)">${esc(item.name)}${!state.groupByStore&&item.optional?' <small>(optional)</small>':''}${!state.groupByStore&&item.quantity===0?' <small>(no purchase)</small>':''}</button></div></th><td class="shopping-amount-cell">${editing?shoppingEditField(item,index):shoppingAmount(item)}</td>${state.showPrices?`<td class="shopping-cost">${shoppingPrice(item,'useCost')}</td><td class="shopping-cost">${shoppingPrice(item,'purchaseCost')}</td>`:''}</tr>`;
+ return `<tr class="shopping-item${checked&&!editing?' collected-item':''}" data-shopping-index="${index}"><th scope="row"><div class="shopping-name"><label class="shopping-check"><input type="checkbox" data-check="${esc(id)}" ${checked?'checked':''} ${editing?'disabled':''} aria-label="Collected ${esc(item.name)}"></label><button type="button" class="item-name shopping-product" data-shopping-source aria-haspopup="dialog" aria-expanded="false" aria-controls="shoppingSourcePopover" title="Product source (right-click or tap)">${esc(item.name)}${!state.groupByStore&&item.optional?' <small>(optional)</small>':''}${!state.groupByStore&&item.quantity===0?' <small>(no purchase)</small>':''}</button>${editing?'':`<button type="button" class="remove-shopping" data-remove-shopping="${index}" aria-label="Remove ${esc(item.name)} from shopping list" title="Remove item">×</button>`}</div></th><td class="shopping-amount-cell">${editing&&!item.custom?shoppingEditField(item,index):shoppingAmount(item)}</td>${state.showPrices?`<td class="shopping-cost">${shoppingPrice(item,'useCost')}</td><td class="shopping-cost">${shoppingPrice(item,'purchaseCost')}</td>`:''}</tr>`;
 }
 function summaryCost(total,field){return total.known||!total.unknown?money(total[field]):'N/A';}
 function renderShopping(items){
@@ -584,6 +635,7 @@ function renderShopping(items){
  // A live draft must not be overwritten by an unrelated re-render.
  if(editing&&$('#shoppingList').querySelector('[data-personal-shopping]'))return;
  closeShoppingSource();
+ const removed=removedShopping();const restore=$('#removedShopping');restore.hidden=!removed.length;restore.querySelector('summary').textContent=`Removed items (${removed.length})`;restore.querySelector('[data-removed-list]').innerHTML=removed.map((i,n)=>`<li>${esc(i.name)} <button type="button" class="btn secondary" data-restore-shopping="${n}" ${editing?'disabled':''}>Restore</button></li>`).join('');$('#customShoppingDetails').hidden=editing;
  const total=totals(items),show=state.showPrices;
  $('#shoppingTotal').hidden=!show||!items.length;
  $('#shoppingUseTotal').textContent=show?summaryCost(total,'use'):'';$('#shoppingPurchaseTotal').textContent=show?summaryCost(total,'purchase'):'';
@@ -591,7 +643,7 @@ function renderShopping(items){
  $('#shoppingUseLabel').textContent=total.unknown?'Priced use subtotal':'Week’s use subtotal';$('#shoppingPurchaseLabel').textContent=total.unknown?'Priced store total':'Grocery store total';
  const totalsTitle='Estimated cost of required items with available prices';$('#shoppingTotal').title=totalsTitle;
  $('#shoppingUseTotal').setAttribute('aria-label',totalsTitle+' for weekly use: '+$('#shoppingUseTotal').textContent);$('#shoppingPurchaseTotal').setAttribute('aria-label',totalsTitle+' at checkout: '+$('#shoppingPurchaseTotal').textContent);
- $('#shoppingEditHeader').innerHTML=items.length?editControls('shopping','shopping quantities'):'';
+ $('#shoppingEditHeader').innerHTML=items.some(i=>!i.custom)?editControls('shopping','shopping quantities'):'';
  $('#shoppingEditHint').hidden=!editing;if(editing)$('#shoppingEditHint').textContent=`Editing as ${activeAccount?.name||''}. Shopping changes apply to this meal and portion combination only. Reset restores the quantity calculated from your recipes.`;$('#shoppingEditError').hidden=true;$('#shoppingEditError').textContent='';
  const indices=new Map(items.map((item,index)=>[item.key,index]));
  const headings=`<thead><tr><th scope="col">Product</th><th scope="col">Amount to use</th>${show?'<th scope="col" title="Estimated cost of the amount used this week">Week’s use cost</th><th scope="col" title="Estimated checkout cost for whole packages">Store cost</th>':''}</tr></thead>`;
@@ -663,7 +715,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-reset-search]')
 
 // The login gate runs only after all UI listeners and state declarations are initialized.
 let authMode='',authBusy=false,plannerAuth=null;
-function authMessage(message){$('#authMessage').textContent=message;$('#authMessage').hidden=!message;}
+function authMessage(message,informational=false){const el=$('#authMessage');el.textContent=message;el.hidden=!message;el.dataset.kind=informational?'info':'error';el.setAttribute('role',informational?'status':'alert');}
 function authService(){
  if(!plannerAuth){
   plannerAuth=createPlannerAuth(globalThis.MEAL_PLANNER_SUPABASE);
@@ -675,27 +727,32 @@ function authService(){
  }
  return plannerAuth;
 }
+function setPasswordVisible(visible){
+ const input=$('#authPassword'),button=$('#revealPassword');input.type=visible?'text':'password';button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',visible?'Hide password':'Show password');button.title=visible?'Hide password':'Show password';
+}
+$('#revealPassword').onclick=()=>setPasswordVisible($('#authPassword').type==='password');
 function chooseAuthMode(mode){
  authMode=mode;$('#authChoices').hidden=!!mode;$('#authForm').hidden=!mode;
  $('#authTitle').textContent=mode==='signup'?'Create your profile':mode==='login'?'Welcome back':'Good meals. A simpler week.';
  $('#authUsername').value='';$('#authPassword').value='';$('#authPassword').autocomplete=mode==='signup'?'new-password':'current-password';
  const minimum=plannerAuth?.minimum??Math.max(SUPABASE_MIN_PASSWORD,Number(globalThis.MEAL_PLANNER_SUPABASE?.minPasswordLength)||SUPABASE_MIN_PASSWORD);
  $('#authPassword').minLength=mode==='signup'?minimum:1;$('#authPassword').placeholder=mode==='signup'?`At least ${minimum} characters`:'';
- $('#authRemember').checked=false;$('#authSubmit').textContent=mode==='signup'?'Sign up':'Log in';$('#authLegacy').hidden=true;$('#authLegacySelect').innerHTML='<option value="">Start fresh</option>';authMessage('');
- if(mode)try{
-  const legacy=cloudImportChoices();if(legacy.length){$('#authLegacy').hidden=false;for(const p of legacy){const option=document.createElement('option');option.value=p.value;option.textContent=p.name;$('#authLegacySelect').appendChild(option);}}
- }catch(error){authMessage('Previous local profiles could not be read. You can still log in or sign up.');}
+ $('#authRemember').checked=false;$('#authSubmit').textContent=mode==='signup'?'Sign up':'Log in';setPasswordVisible(false);authMessage('');
  if(mode)$('#authUsername').focus({preventScroll:true});else $('#chooseLogin').focus({preventScroll:true});
 }
 function setAuthBusy(busy){authBusy=busy;for(const el of $('#authScreen').querySelectorAll('button,input,select'))el.disabled=busy;$('#authSubmit').textContent=busy?'Please wait…':authMode==='signup'?'Sign up':'Log in';$('#chooseGuest').textContent=busy?'Please wait…':'Continue as guest';}
 // Synchronization status is independent of the existing recipe-data notices.
 function displaySyncStatus({pending=0,recovery=0,conflicts=0,error='',running=false}={}){
- const text=error?'Cloud sync paused: '+error+(pending?' (local changes queued)':''):pending?'Cloud sync: '+pending+' local change batch(es) pending':running?'Synchronizing…':'Cloud data synchronized';
+ const status=error||conflicts?'attention':pending||running?'pending':'ready';
+ const text=error?'Cloud sync paused: '+error:conflicts?'Concurrent edit: server value retained':pending?'Changes waiting to sync':running?'Synchronizing':'Synced';
  for(const id of ['welcomeSync','plannerSync']){
-  const el=$('#'+id);if(!el)continue;el.hidden=!plannerSync;el.querySelector('[data-sync-message]').textContent=text+(conflicts?' · Concurrent edit(s): server value retained; export recovery data.':recovery?' · Previous browser data available for recovery.':'');
+  const el=$('#'+id);if(!el)continue;el.hidden=!plannerSync;el.dataset.status=status;
+  const button=el.querySelector('[data-sync-toggle]');button.setAttribute('aria-label',text);button.title=text;
+  el.querySelector('[data-sync-message]').textContent=text+(conflicts?' · Recovery data available.':recovery?' · Previous browser data available for recovery.':'');
   el.querySelector('[data-sync-retry]').hidden=!error&&!pending;el.querySelector('[data-sync-recovery]').hidden=!recovery&&!pending;
  }
 }
+for(const button of document.querySelectorAll('[data-sync-toggle]'))button.onclick=()=>{const panel=button.nextElementSibling;panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));};
 function exportSyncRecovery(){
  if(!plannerSync)return;
  const blob=new Blob([JSON.stringify(plannerSync.recover(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meal-planner-sync-recovery.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -717,15 +774,21 @@ function syncHydrate(d,initial=false){
   const ids=new Set(d.recipes.map(r=>r.id));for(const k of ['selected','favorites'])remote[k]=remote[k].filter(id=>ids.has(id));
   syncZipCache.set(z,remote);write(z,activeAccount.id,remote,plannerStorage());plannerSync.showZip(z,remote);
  }
+ if(plannerSync.hasZip(''))sharedPlan=nextZip?sharedFrom(syncZipCache.get('')):clean(syncZipCache.get(''));
+ else if(!sharedPlan){
+  sharedPlan=nextZip?sharedFrom(syncZipCache.get(nextZip)||clean({})):clean(syncZipCache.get(nextZip)||{});
+  plannerSync.initializeShared(sharedPlan);
+ }
+ write('',activeAccount.id,sharedPlan,plannerStorage());plannerStorage().setItem(sharedMarker(),'1');
  const remote=plannerSync.snapshot(nextZip);personalEdits=remote.personal;
  writePersonalEdits(activeAccount.id,personalEdits,plannerStorage());plannerSync.showPersonal(personalEdits);plannerSync.showProfile(profile);
  context={zip:nextZip,household:activeAccount.id};remember(nextZip,activeAccount.id,plannerStorage());
  if(initial)return;
- const next=clean(syncZipCache.get(nextZip));
+ const next=nextZip?withShared(clean(syncZipCache.get(nextZip))):clean(sharedPlan);
  // No needless DOM rebuilds or loss of an in-progress meal-tree draft.
  if(oldZip===nextZip&&syncEqual(oldState,next)&&syncEqual(oldPersonal,personalEdits)){personalEdits=oldPersonal;return;}
  zip=nextZip;$('#zip').value=zip;state=next;
- if(oldZip===nextZip&&treeDraftOwner===oldState)treeDraftOwner=state;
+ if(treeDraftOwner===oldState)treeDraftOwner=state;
  personalMemo={};shoppingMemo={};restoreControls();render();updatePreview();
 }
 function syncRefreshVisible(){if(plannerSync&&!document.hidden)plannerSync.refresh().catch(()=>{});}
@@ -736,18 +799,18 @@ async function activateAccount(account){
  if(account.anonymous)guestPlannerStorage.clear();
  if(plannerSync){await plannerSync.stop();plannerSync=null;}
  syncZipCache.clear();syncUnsaved=false;syncDeferred=false;
- activeAccount=account;household=account.id;context=last(household,plannerStorage());personalEdits=readPersonalEdits(account.id,plannerStorage());personalMemo={};shoppingMemo={};editSession=null;treeZoom=1;viewScroll.clear();viewCache.clear();
+ sharedPlan=null;activeAccount=account;household=account.id;context=last(household,plannerStorage());personalEdits=readPersonalEdits(account.id,plannerStorage());personalMemo={};shoppingMemo={};editSession=null;treeZoom=1;viewScroll.clear();viewCache.clear();
  if(!account.anonymous){
-  const sync=createPlannerSync({db:authService().client,account,initialZip:d.pricing.zipCodes[0]||'',allowedZips:d.pricing.zipCodes,onStatus:displaySyncStatus,onRemote:()=>{if(plannerSync===sync&&state)syncHydrate(d);},confirmImport:()=>confirm('This cloud account has no planner data. Import the existing planner data saved in this browser?')});
+  const sync=createPlannerSync({db:authService().client,account,initialZip:d.pricing.zipCodes[0]||'',allowedZips:d.pricing.zipCodes,onStatus:displaySyncStatus,onRemote:()=>{if(plannerSync===sync&&state)syncHydrate(d);},confirmImport:()=>false});
   plannerSync=sync;
-  try{await sync.start();syncHydrate(d,true);}catch(e){await sync.stop();plannerSync=null;activeAccount=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();displaySyncStatus();throw Error('Could not initialize cloud data. Verify the 12 database tables and permissions, then reload to retry. '+e.message);}
+  try{await sync.start();syncHydrate(d,true);}catch(e){await sync.stop();plannerSync=null;activeAccount=null;sharedPlan=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();displaySyncStatus();throw Error('Could not initialize cloud data. Verify the 12 database tables and permissions, then reload to retry. '+e.message);}
  }else displaySyncStatus();
  $('#accountName').textContent=account.name;$('#welcomeAccountName').textContent=account.name;
  setup(d);plannerSync?.status();goToView('browse');$('#authForm').reset();$('#authPassword').value='';$('#authScreen').hidden=true;$('#authScreen').inert=true;$('#welcome').hidden=false;$('#welcome').inert=false;revealWelcome();$('#welcome').setAttribute('tabindex','-1');$('#welcome').focus({preventScroll:true});window.scrollTo(0,0);
 }
 async function signOut(){
  if(!activeAccount||screenBusy||authBusy||!discardPersonalEdit())return;
- if(syncUnsaved&&!confirm('An edit could not be stored locally. Export preferences first if needed. Log out anyway?'))return;
+ if(syncUnsaved&&!confirm('An edit could not be stored locally. Retry synchronization first if possible. Log out anyway?'))return;
  authBusy=true;$('#logout').disabled=true;$('#welcomeLogout').disabled=true;
  let warning='';
  try{
@@ -758,25 +821,23 @@ async function signOut(){
  revealTimers.forEach(clearTimeout);dismissFeedback();closeFilterDropdown();closeOverflowDropdown();closeShoppingSource();
  if($('#recipePreview').open)$('#recipePreview').close();if($('#plannerSettings').open)$('#plannerSettings').close();
  $('#plannerApp').hidden=true;$('#plannerApp').inert=true;$('#welcome').hidden=true;$('#welcome').inert=true;
- guestPlannerStorage.clear();syncZipCache.clear();syncUnsaved=false;syncDeferred=false;activeAccount=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();personalMemo={};shoppingMemo={};editSession=null;previewId=null;previewOpener=null;treeDraft=newTreeDraft();treeDraftOwner=null;viewCache.clear();viewScroll.clear();
+ guestPlannerStorage.clear();syncZipCache.clear();syncUnsaved=false;syncDeferred=false;activeAccount=null;sharedPlan=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();personalMemo={};shoppingMemo={};editSession=null;previewId=null;previewOpener=null;treeDraft=newTreeDraft();treeDraftOwner=null;viewCache.clear();viewScroll.clear();
  // Remove the previous account's displayed material before revealing the login screen.
  for(const id of ['previewBody','previewTitle','recipeGrid','weeklyGrid','presetGrid','graveyardGrid','shoppingList','shoppingEditHeader','treeGuide','mealTreeGraph','selectedTagChips','stores','accountName','welcomeAccountName','shoppingSourcePopover','shoppingEditHint','weekSummary','status','resultCount','treeDraftSummary','dockCount','dockCost','feedbackText','dialogFeedbackText'])$('#'+id).textContent='';
  for(const id of ['useCost','packageCost','shoppingUseTotal','shoppingPurchaseTotal','available','selectedCount','filterBadge'])$('#'+id).textContent='—';
- $('#search').value='';$('#import').value='';document.querySelectorAll('#plannerSettings details').forEach(el=>el.open=false);document.querySelectorAll('#tag input').forEach(el=>el.checked=false);
- $('#authScreen').hidden=false;$('#authScreen').inert=false;document.documentElement.dataset.theme='autumn';syncBackground();syncWakeLock();chooseAuthMode('');if(warning)authMessage(warning);
+ $('#search').value='';$('#customShoppingForm').reset();$('#customShoppingDetails').open=false;$('#removedShopping').open=false;for(const el of document.querySelectorAll('.sync-popover'))el.hidden=true;for(const el of document.querySelectorAll('[data-sync-toggle]'))el.setAttribute('aria-expanded','false');document.querySelectorAll('#plannerSettings details').forEach(el=>el.open=false);document.querySelectorAll('#tag input').forEach(el=>el.checked=false);
+ $('#authScreen').hidden=false;$('#authScreen').inert=false;document.documentElement.dataset.theme='winter';syncBackground();syncWakeLock();chooseAuthMode('');if(warning)authMessage(warning);
 }
 $('#chooseLogin').onclick=()=>chooseAuthMode('login');$('#chooseSignup').onclick=()=>chooseAuthMode('signup');$('#authBack').onclick=()=>chooseAuthMode('');
 $('#authForm').onsubmit=async e=>{
  e.preventDefault();if(authBusy||!authMode)return;
- const username=$('#authUsername').value,password=$('#authPassword').value,rememberMe=$('#authRemember').checked,legacyProfile=$('#authLegacy').hidden?'':$('#authLegacySelect').value;
+ const username=$('#authUsername').value,password=$('#authPassword').value,rememberMe=$('#authRemember').checked;
  const mode=authMode;authMessage('');setAuthBusy(true);
  try{
   const service=authService();
-  const legacy=await prepareCloudImport(legacyProfile,username,password);
   const account=mode==='signup'?await service.signUp(username,password,rememberMe):await service.signIn(username,password,rememberMe);
-  let migrationWarning='';try{copyCloudImport(legacy,account);}catch{migrationWarning='Signed in, but the previous browser profile could not be fully copied. Its original data was not deleted.';}
-  await activateAccount(account);if(migrationWarning)$('#welcomeStatus').textContent=migrationWarning;
- }catch(error){authMessage(error.message||'Login failed.');}finally{$('#authPassword').value='';setAuthBusy(false);}
+  await activateAccount(account);
+ }catch(error){authMessage(error.message||'Login failed.');}finally{$('#authPassword').value='';setPasswordVisible(false);setAuthBusy(false);}
 };
 $('#chooseGuest').onclick=async()=>{
  if(authBusy)return;authMessage('');setAuthBusy(true);
@@ -793,7 +854,7 @@ function consumePlannerQr(){
  const username=params.get('u'),password=params.get('p');
  try{cloudUsername(username);}catch{return {error:'Invalid username in the QR login link.'};}
  if(!password||[...password].length>256)return {error:'Invalid password in the QR login link.'};
- return {username,password};
+ return {username,password,prefillOnly:params.get('mode')==='fill'};
 }
 async function submitPlannerQr(qr){
  if(authBusy){window.alert('The planner is processing another login. Please scan the QR code again when it is ready.');return;}
@@ -810,7 +871,9 @@ async function submitPlannerQr(qr){
  $('#authPassword').value=qr.password;
  $('#authRemember').checked=true;
  if(!$('#authForm').checkValidity()){$('#authPassword').value='';authMessage('The QR login credentials do not meet the login form requirements.');return;}
- // Use the same sign-in, account activation and cloud-sync path as manual login.
+ // Fill-only QR links wait for an explicit click on Log in.
+ if(qr.prefillOnly){authMessage('Login details filled. Tap Log in to continue.',true);return;}
+ // Legacy QR links still use the normal automatic sign-in path.
  $('#authForm').requestSubmit();
 }
 // On a fresh page, an explicit QR login takes priority over a saved session.

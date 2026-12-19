@@ -1,6 +1,6 @@
 import {normalizeTags} from './food-types.js';
 const key=(zip,household)=>'recipePlanner:v1:'+encodeURIComponent(zip||'unpriced')+':'+encodeURIComponent(household);
-export const empty=()=>({selected:[],graveyard:[],mealSets:[],favorites:[],stores:[],checked:{},portions:{},theme:'autumn',groupByStore:true,showPrices:true,keepAwake:false,checkedToBottom:false,appearance:'16bit',backgroundMotion:true,boxOpacity:75,mealTree:true,starredOnly:false,prepTransfers:[],tags:[],search:''});
+export const empty=()=>({selected:[],graveyard:[],mealSets:[],favorites:[],stores:[],checked:{},portions:{},theme:'winter',groupByStore:true,showPrices:true,keepAwake:false,checkedToBottom:false,appearance:'16bit',backgroundMotion:true,boxOpacity:75,mealTree:true,starredOnly:false,prepTransfers:[],tags:[],search:''});
 export function clean(x){if(!x||typeof x!=='object')throw Error('Invalid preferences');const s=empty();for(const k of ['selected','favorites','stores','graveyard']){if(x[k]!==undefined&&!Array.isArray(x[k]))throw Error('Invalid preferences');s[k]=[...new Set((x[k]||[]).filter(v=>typeof v==='string'))];}if(x.checked&&typeof x.checked==='object'&&!Array.isArray(x.checked))s.checked=Object.fromEntries(Object.entries(x.checked).filter(([k,v])=>typeof v==='boolean'));for(const [id,n] of Object.entries(x.portions||{}))if(typeof n==='number'&&Number.isFinite(n)&&n>0&&n<=1000)s.portions[id]=n;
 if(['autumn','winter'].includes(x.theme))s.theme=x.theme;
 for(const k of ['groupByStore','showPrices','keepAwake','checkedToBottom'])if(typeof x[k]==='boolean')s[k]=x[k];
