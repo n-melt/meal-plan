@@ -84,7 +84,14 @@ function saveActiveZip(){
 function sourceSite(url){try{const h=new URL(url).hostname.replace(/^www\./,'');return ({'budgetbytes.com':'Budget Bytes','halfbakedharvest.com':'Half-Baked Harvest','seriouseats.com':'Serious Eats','nourishedkitchen.com':'Nourished Kitchen','recipes.anovaculinary.com':'Anova Culinary','veggiedesserts.com':'Veggie Desserts'})[h]||h;}catch{return 'Recipe source';}}
 function safeLink(url,label){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?`<a href="${esc(u.href)}" target="_blank" rel="noopener noreferrer">${label}</a>`:'';}catch{return '';}}
 function switchContext(){if(!activeAccount)return;editSession=null;const old=state;const local=plannerSync&&syncZipCache.has(zip)?clean(syncZipCache.get(zip)):read(zip,household,plannerStorage());if(!plannerSync)loadGuestShared(local);state=zip?withShared(local):clean(sharedPlan||local);const ids=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])state[k]=state[k].filter(id=>ids.has(id));remember(zip,household,plannerStorage());if(zip)plannerSync?.ensureZip(zip,local);if(treeDraftOwner===old&&old)treeDraftOwner=state;restoreControls();render();}
-function setup(d){data=d;zip=data.pricing.zipCodes.includes(context.zip)?context.zip:(data.pricing.zipCodes[0]||'');$('#zip').innerHTML=zip?data.pricing.zipCodes.map(z=>`<option value="${z}">${z}</option>`).join(''):'<option value="">No pricing ZIPs loaded</option>';$('#zip').value=zip;$('#zip').disabled=!zip;$('#tag').innerHTML='<legend class="visually-hidden">Recipe tags</legend>'+ [...new Set([...data.recipes.flatMap(r=>r.tags),'Graveyard','Mother','Daughter'])].sort().map(t=>`<label><input type="checkbox" data-tag="${esc(t)}"> ${esc(t)}</label>`).join('');notice('');switchContext();}
+function filterTagMarkup(d){
+ const cuisine=new Set(['american','argentinian','caribbean','chinese','filipino','indian','italian','jamaican','japanese','mediterranean','mexican','middle eastern','nicaraguan','thai','greek','french','korean','vietnamese','spanish','moroccan','turkish','ethiopian','lebanese','brazilian','peruvian']);
+ const style=new Set(['air fryer','one pot','salad','sheet pan','slow cooker','soup','sous vide','pressure cooker','instant pot','grilled','baked','roasted','stir fry','no cook','skillet','steamed']);
+ const groups={'Cuisine':[],'Cooking style':[],'Etc.':[]};
+ for(const t of [...new Set([...d.recipes.flatMap(r=>r.tags),'Graveyard','Mother','Daughter'])].sort((a,b)=>a.localeCompare(b))){const k=t.toLowerCase();groups[cuisine.has(k)?'Cuisine':style.has(k)?'Cooking style':'Etc.'].push(t);}
+ return '<legend class="visually-hidden">Recipe tags</legend>'+Object.entries(groups).map(([name,tags])=>`<div class="filter-category"><h3>${name}</h3><div class="filter-category-tags">${tags.map(t=>`<label><input type="checkbox" data-tag="${esc(t)}"> ${esc(t)}</label>`).join('')}</div></div>`).join('');
+}
+function setup(d){data=d;zip=data.pricing.zipCodes.includes(context.zip)?context.zip:(data.pricing.zipCodes[0]||'');$('#zip').innerHTML=zip?data.pricing.zipCodes.map(z=>`<option value="${z}">${z}</option>`).join(''):'<option value="">No pricing ZIPs loaded</option>';$('#zip').value=zip;$('#zip').disabled=!zip;$('#tag').innerHTML=filterTagMarkup(data);notice('');switchContext();}
 function restoreControls(){
  document.documentElement.dataset.theme=state.theme;applyAppearance();applyBoxOpacity();restoreMealTree();document.querySelectorAll('input[name=theme]').forEach(el=>el.checked=el.value===state.theme);for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).checked=state[id];syncWakeLock();$('#search').value=state.search;$('#starredOnly').checked=state.starredOnly;
  document.querySelectorAll('[data-tag]').forEach(el=>el.checked=state.tags.includes(el.dataset.tag));
@@ -117,7 +124,7 @@ function weeklyCards(){return selectedRecipes(data,state).map(r=>{
 const viewCache=new Map();
 function htmlView(selector,html){
  if(viewCache.get(selector)===html)return;
- const el=$(selector);if(overflowAnchor&&el.contains(overflowAnchor))closeOverflowDropdown();const open=[...el.querySelectorAll('details[open]')].map(d=>d.dataset.disclosure||d.querySelector('summary')?.textContent);
+ const el=$(selector);if(selector==='#shoppingList'){closeQuantityDropdown();closeShoppingSource();clearShoppingSwipe();}if(overflowAnchor&&el.contains(overflowAnchor))closeOverflowDropdown();const open=[...el.querySelectorAll('details[open]')].map(d=>d.dataset.disclosure||d.querySelector('summary')?.textContent);
  el.innerHTML=html;viewCache.set(selector,html);
  for(const d of el.querySelectorAll('details'))if(open.includes(d.dataset.disclosure||d.querySelector('summary')?.textContent))d.open=true;
 }
@@ -141,20 +148,44 @@ function currentShopping(){
   shoppingMemo={data,edits:personalEdits,signature,items};
  }return shoppingMemo.items;
 }
+let shoppingUndo=null;
+const trashIcon='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/></svg>';
+function updateShoppingUndo(){const b=$('#undoShopping');if(b)b.disabled=!shoppingUndo||shoppingUndo.account!==activeAccount?.id||!!editSession;}
+function commitShoppingEdit(next,plan){
+ const before=personalEdits.shopping[plan]||{},after=next.shopping[plan]||{};
+ const changes=[...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>!syncEqual(before[k]??null,after[k]??null)).map(k=>({key:k,before:before[k]??null,after:after[k]??null}));
+ if(!changes.length)return;
+ savePersonal(next);shoppingUndo={account:activeAccount.id,plan,changes};updateShoppingUndo();
+}
+function undoShoppingAction(){
+ const u=shoppingUndo;if(!u||u.account!==activeAccount?.id||editSession)return;
+ if(u.check){if(zip!==u.zip||!!state.checked[u.key]!==u.after){shoppingUndo=null;updateShoppingUndo();return;}state.checked={...state.checked,[u.key]:u.before};save();}
+ else{const next=JSON.parse(JSON.stringify(personalEdits)),entries={...(next.shopping[u.plan]||{})};
+ if(u.changes.some(c=>!syncEqual(entries[c.key]??null,c.after))){shoppingUndo=null;updateShoppingUndo();shoppingFeedback('This item changed on another device. Undo is no longer available.');return;}
+ for(const c of u.changes){if(c.before===null)delete entries[c.key];else entries[c.key]=c.before;}
+ if(Object.keys(entries).length)next.shopping[u.plan]=entries;else delete next.shopping[u.plan];
+ try{savePersonal(next);}catch(e){shoppingFeedback(e.message);return;}}
+ shoppingUndo=null;render();shoppingFeedback('Last shopping change undone.');
+}
+function shoppingFeedback(message){const el=$('#shoppingActionStatus');el.textContent=message;clearTimeout(shoppingFeedback.timer);shoppingFeedback.timer=setTimeout(()=>{el.textContent='';},3500);}
+$('#undoShopping').onclick=undoShoppingAction;
 function changeShopping(item,restore=false){
  if(!state||!item||editSession)return;
  const next=JSON.parse(JSON.stringify(personalEdits)),plan=item.custom?customShoppingPlan:personalPlanKey(data,state),entries={...(next.shopping[plan]||{})};
  if(item.custom)delete entries[item.key];else if(restore)delete entries[removalPrefix+item.key];else entries[removalPrefix+item.key]={quantity:0,unit:'removed'};
  if(Object.keys(entries).length)next.shopping[plan]=entries;else delete next.shopping[plan];
- try{savePersonal(next);render();}catch(e){notice(e.message);}
+ try{commitShoppingEdit(next,plan);render();shoppingFeedback(restore?'Item restored.':'Item removed.');}catch(e){shoppingFeedback(e.message);}
 }
 $('#customShoppingForm').onsubmit=e=>{
  e.preventDefault();if(!state||editSession)return;
  const name=$('#customItemName').value.trim(),quantity=Number($('#customItemQty').value),unit=$('#customItemUnit').value.trim()||'count',raw=$('#customItemCost').value,cost=raw===''?null:Number(raw);
  if(!name||!Number.isFinite(quantity)||quantity<=0||quantity>1e9||cost!==null&&(!Number.isFinite(cost)||cost<0||cost>1e9)){notice('Enter an item, a positive quantity, and a valid optional total cost.');return;}
  const next=JSON.parse(JSON.stringify(personalEdits)),entries={...(next.shopping[customShoppingPlan]||{})},key=customPrefix+JSON.stringify([crypto.randomUUID(),name,cost]);entries[key]={quantity,unit};next.shopping[customShoppingPlan]=entries;
- try{savePersonal(next);e.target.reset();$('#customShoppingDetails').open=false;render();}catch(error){notice(error.message);}
+ try{commitShoppingEdit(next,customShoppingPlan);e.target.reset();closeCustomShopping(true);render();shoppingFeedback('Item added.');}catch(error){shoppingFeedback(error.message);}
 };
+function closeCustomShopping(focus=false){const d=$('#customShoppingDetails');d.open=false;$('#addShopping').setAttribute('aria-expanded','false');if(focus)$('#addShopping').focus({preventScroll:true});}
+$('#addShopping').onclick=()=>{const d=$('#customShoppingDetails');if(d.open){closeCustomShopping();return;}closeQuantityDropdown();d.open=true;$('#addShopping').setAttribute('aria-expanded','true');$('#customItemName').focus({preventScroll:true});};
+$('#cancelCustomShopping').onclick=()=>closeCustomShopping(true);
 $('#shopping').addEventListener('click',e=>{
  const b=e.target.closest('[data-remove-shopping],[data-restore-shopping]');if(!b||!state||editSession)return;
  if(b.hasAttribute('data-remove-shopping'))changeShopping(currentShopping()[Number(b.dataset.removeShopping)]);
@@ -195,13 +226,13 @@ function render(){
  renderShopping(items);
 
 }
-document.addEventListener('change',e=>{if(!state)return;const el=e.target;if(el.dataset.portion){const n=Number(el.value);if(!Number.isFinite(n)||n<0.25||n>1000||!el.validity.valid){notice('Enter a serving or batch count from 0.25 to 1000 in quarter steps.');const r=data.recipes.find(r=>r.id===el.dataset.portion);el.value=state.portions[r.id]??(r.servings>0?r.servings:1);return;}state.portions[el.dataset.portion]=n;notice('');save();render();updatePreview();}else if(el.dataset.tag){state.tags=[...document.querySelectorAll('[data-tag]:checked')].map(x=>x.dataset.tag);save();render();}else if(el.dataset.select){const id=el.dataset.select;state.selected=el.checked?[...new Set([...state.selected,id])]:state.selected.filter(x=>x!==id);save();render();}else if(el.dataset.store){const id=el.dataset.store;state.stores=el.checked?[...state.stores,id]:state.stores.filter(x=>x!==id);save();render();}else if(el.dataset.check){state.checked={...state.checked,[el.dataset.check]:el.checked};save();if(state.checkedToBottom){renderShopping(currentShopping());[...document.querySelectorAll('#shoppingList [data-check]')].find(x=>x.dataset.check===el.dataset.check)?.focus({preventScroll:true});}else{el.closest('.shopping-item')?.classList.toggle('collected-item',el.checked);viewCache.delete('#shoppingList');}} });
+document.addEventListener('change',e=>{if(!state)return;const el=e.target;if(el.dataset.portion){const n=Number(el.value);if(!Number.isFinite(n)||n<0.25||n>1000||!el.validity.valid){notice('Enter a serving or batch count from 0.25 to 1000 in quarter steps.');const r=data.recipes.find(r=>r.id===el.dataset.portion);el.value=state.portions[r.id]??(r.servings>0?r.servings:1);return;}state.portions[el.dataset.portion]=n;notice('');save();render();updatePreview();}else if(el.dataset.tag){state.tags=[...document.querySelectorAll('[data-tag]:checked')].map(x=>x.dataset.tag);save();render();}else if(el.dataset.select){const id=el.dataset.select;state.selected=el.checked?[...new Set([...state.selected,id])]:state.selected.filter(x=>x!==id);save();render();}else if(el.dataset.store){const id=el.dataset.store;state.stores=el.checked?[...state.stores,id]:state.stores.filter(x=>x!==id);save();render();}else if(el.dataset.check){const key=el.dataset.check;shoppingUndo={account:activeAccount.id,check:true,zip,key,before:!!state.checked[key],after:el.checked};state.checked={...state.checked,[key]:el.checked};save();updateShoppingUndo();if(state.checkedToBottom){renderShopping(currentShopping());[...document.querySelectorAll('#shoppingList [data-check]')].find(x=>x.dataset.check===el.dataset.check)?.focus({preventScroll:true});}else{el.closest('.shopping-item')?.classList.toggle('collected-item',el.checked);viewCache.delete('#shoppingList');}} });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b||!state)return;const id=b.dataset.star;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();render();updatePreview();});
 $('#search').oninput=()=>{if(state){state.search=$('#search').value;save();const found=browseResults();$('#resultCount').textContent=`${found.length} recipes`;gridView('#recipeGrid',found);}};
 document.querySelectorAll('input[name=theme]:not(:disabled)').forEach(el=>el.onchange=()=>{if(state&&el.checked){state.theme=el.value;restoreControls();save();}});
 for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).onchange=()=>{if(!state)return;state[id]=$('#'+id).checked;save();if(id==='keepAwake')syncWakeLock();else{closeShoppingSource();render();}};
 $('#resetFilters').onclick=()=>{if(state){state.search='';state.tags=[];state.starredOnly=false;restoreControls();save();render();}};
-$('#zip').onchange=()=>{if(!discardPersonalEdit()){$('#zip').value=zip;return;}zip=$('#zip').value;context.zip=zip;switchContext();saveActiveZip();};
+$('#zip').onchange=()=>{if(!discardPersonalEdit()){$('#zip').value=zip;return;}closeQuantityDropdown();closeShoppingSource();zip=$('#zip').value;context.zip=zip;switchContext();saveActiveZip();};
 $('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)goToView(b.dataset.tab);};
 $('#clear').onclick=()=>{if(state&&confirm('Clear weekly selections and shopping checkmarks?')){dismissFeedback();state.selected=[];state.prepTransfers=[];state.checked={};save();render();}};
 $('#loadFiles').onclick=async()=>{try{const r=$('#recipeFile').files[0],p=$('#priceFile').files[0];if(!r||!p)throw Error('Choose both JSON files.');setup(validate(JSON.parse(await r.text()),JSON.parse(await p.text()),$('#conversionFile').files[0]?JSON.parse(await $('#conversionFile').files[0].text()):data?.conversions,data?.transformations));}catch(e){notice(e.message);}};
@@ -247,13 +278,13 @@ function updateDock(){
  if(lastSelection&&(lastSelection.owner!==state||lastSelection.zip!==zip))dismissFeedback();
  const n=state.selected.length,items=currentShopping(),t=totals(items);$('#dockCount').textContent=n?`${n} ${n===1?'meal':'meals'} in your week`:'Your week starts here';
  $('#dockCost').textContent=items.length?(state.showPrices?(t.known?`${money(t.purchase)} package subtotal`:t.unknown?'Package subtotal unavailable':'$0.00 package subtotal'):''):'Add a recipe to build your plan.';
- document.querySelectorAll('[data-go="shopping"]').forEach(b=>b.disabled=!items.length);
+ document.querySelectorAll('[data-go="shopping"]').forEach(b=>b.disabled=false);
 }
 function moveIndicator(){const b=$('#tabs button.active');if(!b)return;const el=$('#navIndicator');el.style.width=b.offsetWidth+'px';el.style.height=b.offsetHeight+'px';el.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;el.classList.add('ready');el.classList.add('flowing');clearTimeout(moveIndicator.timer);moveIndicator.timer=setTimeout(()=>el.classList.remove('flowing'),280);}
 let currentView='browse';const viewScroll=new Map();
 function goToView(name){
  if(!document.getElementById(name))return;if(name!==currentView&&editSession?.section==='shopping'&&!discardPersonalEdit())return;
- if(name!==currentView){closeShoppingSource();closeFilterDropdown();closeOverflowDropdown();}viewScroll.set(currentView,window.scrollY);currentView=name;
+ if(name!==currentView){closeShoppingSource();closeFilterDropdown();closeOverflowDropdown();closeQuantityDropdown();closeCustomShopping();clearShoppingSwipe();}viewScroll.set(currentView,window.scrollY);currentView=name;
  document.querySelectorAll('main>section').forEach(el=>el.classList.toggle('active',el.id===name));
  const primary=name==='presets'?'weekly':name==='graveyard'?'browse':name;
  document.querySelectorAll('#tabs button').forEach(el=>{const active=el.dataset.tab===primary;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));});
@@ -288,11 +319,11 @@ function closeFilterDropdown(focus=false){
  const position=()=>{if(!panel.hidden)positionDropdown(panel,toggle,Math.max(300,Math.min(460,$('.filters').clientWidth)));};
  toggle.addEventListener('click',()=>{if(!panel.hidden){closeFilterDropdown();return;}closeOverflowDropdown();panel.hidden=false;toggle.setAttribute('aria-expanded','true');position();panel.querySelector('button[aria-pressed=true]')?.focus({preventScroll:true});});
  document.querySelectorAll('[data-filter-pane]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.filterPane;document.querySelectorAll('[data-filter-pane]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-pane]').forEach(x=>{x.hidden=x.dataset.pane!==name;});panel.dataset.mode=name;position();}));
- document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))closeFilterDropdown();});
+ document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!toggle.contains(e.target))closeFilterDropdown();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();closeFilterDropdown(true);}});
  document.addEventListener('click',e=>{const b=e.target.closest('[data-remove-tag]');if(!b||!state)return;state.tags=state.tags.filter(t=>t!==b.dataset.removeTag);restoreControls();save();render();const next=$('#selectedTagChips button');(next||document.querySelector('[data-filter-pane="selected"]')).focus();position();});
  if(window.ResizeObserver)new ResizeObserver(position).observe(inner);window.addEventListener('resize',position);window.visualViewport?.addEventListener('resize',position);
- window.addEventListener('scroll',e=>{if(!panel.hidden&&!panel.contains(e.target))position();},true);
+ // Keep the dropdown fixed while the page scrolls.
 })();
 let overflowAnchor=null,overflowDropdown=null;
 function closeOverflowDropdown(focus=false){
@@ -307,11 +338,11 @@ document.addEventListener('click',e=>{
  for(const original of anchor.closest('details').querySelectorAll(':scope > button')){const button=original.cloneNode(true);button.removeAttribute('id');if(original.id==='clear')button.dataset.clearWeek='true';menu.appendChild(button);}
  document.body.appendChild(menu);overflowDropdown=menu;positionDropdown(menu,anchor,210);menu.querySelector('button')?.focus({preventScroll:true});
 });
-document.addEventListener('pointerdown',e=>{if(overflowDropdown&&!overflowDropdown.contains(e.target)&&!overflowAnchor?.contains(e.target))closeOverflowDropdown();});
+document.addEventListener('click',e=>{if(overflowDropdown&&!overflowDropdown.contains(e.target)&&!overflowAnchor?.contains(e.target))closeOverflowDropdown();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overflowDropdown){e.preventDefault();closeOverflowDropdown(true);}});
 document.addEventListener('click',e=>{if(!overflowDropdown?.contains(e.target))return;if(e.target.closest('[data-clear-week]'))$('#clear').click();closeOverflowDropdown();});
 window.addEventListener('resize',()=>{if(overflowDropdown&&overflowAnchor)positionDropdown(overflowDropdown,overflowAnchor,210);});
-window.addEventListener('scroll',e=>{if(overflowDropdown&&!overflowDropdown.contains(e.target)&&overflowAnchor)positionDropdown(overflowDropdown,overflowAnchor,210);},true);
+// Keep the dropdown fixed while the page scrolls.
 function refreshFilterPanel(){
  $('#filterBadge').textContent=String(state.tags.length);htmlView('#selectedTagChips',state.tags.length?state.tags.map(t=>`<button class="remove-tag" data-remove-tag="${esc(t)}" aria-label="Remove ${esc(t)} filter">${esc(t)} <span aria-hidden="true">×</span></button>`).join(''):'<p class="small">No tags selected. Choose a cuisine or cooking style in All tags.</p>');
 }
@@ -381,13 +412,32 @@ function closeSettings(returnFocus=true){
  settingsClosing=true;returnSettingsFocus=returnFocus;$('#plannerSettings').classList.add('dialog-leaving');
  setTimeout(()=>{$('#plannerSettings').close();$('#plannerSettings').classList.remove('dialog-leaving');settingsClosing=false;},gentleDuration());
 }
-$('#openSettings').onclick=()=>{if(discardPersonalEdit()){closeFilterDropdown();closeOverflowDropdown();$('#plannerSettings').showModal();}};
+$('#openSettings').onclick=()=>{if(discardPersonalEdit()){closeFilterDropdown();closeOverflowDropdown();closeQuantityDropdown();closeCustomShopping();closeShoppingSource();$('#plannerSettings').showModal();}};
 $('#logout').onclick=()=>signOut();
 $('#welcomeLogout').onclick=()=>signOut();
 $('#closeSettings').onclick=()=>closeSettings();
-$('#plannerSettings').addEventListener('pointerdown',e=>{for(const group of $('#plannerSettings').querySelectorAll('.setting-group[open]'))if(!group.contains(e.target))group.open=false;});
+$('#plannerSettings').addEventListener('click',e=>{for(const group of $('#plannerSettings').querySelectorAll('.setting-group[open]'))if(!group.contains(e.target))group.open=false;});
 $('#plannerSettings').addEventListener('cancel',e=>{e.preventDefault();closeSettings();});
-$('#plannerSettings').addEventListener('close',()=>{if(returnSettingsFocus&&!$('#plannerApp').hidden)$('#openSettings').focus();});
+$('#plannerSettings').addEventListener('close',()=>{closeTutorial();if(returnSettingsFocus&&!$('#plannerApp').hidden)$('#openSettings').focus({preventScroll:true});});
+// Lock the background at its current scroll offset while any modal is open.
+let modalScroll=null;
+function updateModalScrollLock(){const open=!!document.querySelector('dialog[open]');if(open&&modalScroll===null){modalScroll=window.scrollY;document.body.style.setProperty('--modal-scroll-y',-modalScroll+'px');document.documentElement.classList.add('modal-scroll-lock');}else if(!open&&modalScroll!==null){const y=modalScroll;modalScroll=null;document.documentElement.classList.remove('modal-scroll-lock');document.body.style.removeProperty('--modal-scroll-y');window.scrollTo({top:y,behavior:'instant'});}}
+for(const dialog of document.querySelectorAll('dialog')){new MutationObserver(updateModalScrollLock).observe(dialog,{attributes:true,attributeFilter:['open']});dialog.addEventListener('close',updateModalScrollLock);}
+const tutorialSteps=[
+ ['Find your meals','Browse recipes, search ingredients, and use the Cuisine, Cooking style and Etc. filters. Tap a recipe to see its ingredients, method and macros; use Add to place it in My Week. Star recipes to find favorites quickly.'],
+ ['Build a meal family','Open Meal Tree. Choose a mother meal, select compatible daughter meals, review preparation and the ingredients that carry over, then add the family to My Week. Open the full graph to explore each family.'],
+ ['Plan the week','My Week holds selected meals. Change servings or batches before shopping; the list recalculates quantities. Save a set as a preset to use again. Your meal selection stays the same when you change the pricing ZIP.'],
+ ['Make the shopping list yours','Tap + to add an item. Tap its quantity to edit it. Swipe right to reveal the trash button, or swipe farther to remove it directly; the trash button is also available without a swipe. Tap Undo to reverse your most recent shopping change. Check items as you collect them.'],
+ ['Personalize a recipe','Open a recipe and tap the pencil next to Ingredients or Method. Edit the amounts or instructions, then choose Done to save. Reset restores the original and Cancel discards unfinished edits. Changes are personal to your account.'],
+ ['Settings and sync','Change the season in Settings. Pricing and store filters are experimental and grouped under Beta testing. The cloud indicator shows synchronization status; tap it for details.']
+];
+let tutorialStep=0;
+function renderTutorial(){const [title,text]=tutorialSteps[tutorialStep];$('#tutorialProgress').textContent=`${tutorialStep+1} / ${tutorialSteps.length}`;$('#tutorialTitle').textContent=title;$('#tutorialText').textContent=text;$('#tutorialPrev').disabled=tutorialStep===0;$('#tutorialNext').textContent=tutorialStep===tutorialSteps.length-1?'Done':'Next';$('#tutorialTitle').focus({preventScroll:true});}
+function closeTutorial(){const d=$('#plannerSettings');d.classList.remove('tutorial-active');$('#tutorialPanel').hidden=true;}
+$('#openTutorial').onclick=()=>{tutorialStep=0;$('#plannerSettings').classList.add('tutorial-active');$('#tutorialPanel').hidden=false;renderTutorial();};
+$('#tutorialBack').onclick=()=>{closeTutorial();$('#openTutorial').focus({preventScroll:true});};
+$('#tutorialPrev').onclick=()=>{if(tutorialStep>0){tutorialStep--;renderTutorial();}};
+$('#tutorialNext').onclick=()=>{if(tutorialStep===tutorialSteps.length-1){closeTutorial();$('#openTutorial').focus({preventScroll:true});}else{tutorialStep++;renderTutorial();}};
 $('#plannerSettings').addEventListener('click',e=>{if(e.target!==e.currentTarget)return;const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSettings();});
 
 $('#saveMealSet').onclick=()=>{
@@ -627,15 +677,50 @@ function shoppingPrice(item,field){
 }
 function shoppingRow(item,index,editing){
  const id=shoppingCheckId(item),checked=!!state.checked[id];
- return `<tr class="shopping-item${checked&&!editing?' collected-item':''}" data-shopping-index="${index}"><th scope="row"><div class="shopping-name"><label class="shopping-check"><input type="checkbox" data-check="${esc(id)}" ${checked?'checked':''} ${editing?'disabled':''} aria-label="Collected ${esc(item.name)}"></label><button type="button" class="item-name shopping-product" data-shopping-source aria-haspopup="dialog" aria-expanded="false" aria-controls="shoppingSourcePopover" title="Product source (right-click or tap)">${esc(item.name)}${!state.groupByStore&&item.optional?' <small>(optional)</small>':''}${!state.groupByStore&&item.quantity===0?' <small>(no purchase)</small>':''}</button>${editing?'':`<button type="button" class="remove-shopping" data-remove-shopping="${index}" aria-label="Remove ${esc(item.name)} from shopping list" title="Remove item">×</button>`}</div></th><td class="shopping-amount-cell">${editing&&!item.custom?shoppingEditField(item,index):shoppingAmount(item)}</td>${state.showPrices?`<td class="shopping-cost">${shoppingPrice(item,'useCost')}</td><td class="shopping-cost">${shoppingPrice(item,'purchaseCost')}</td>`:''}</tr>`;
+ return `<tr class="shopping-item${checked&&!editing?' collected-item':''}" data-shopping-index="${index}"><th scope="row"><div class="shopping-name"><label class="shopping-check"><input type="checkbox" data-check="${esc(id)}" ${checked?'checked':''} ${editing?'disabled':''} aria-label="Collected ${esc(item.name)}"></label><button type="button" class="item-name shopping-product" data-shopping-source aria-haspopup="dialog" aria-expanded="false" aria-controls="shoppingSourcePopover" title="Product source (right-click or tap)">${esc(item.name)}${!state.groupByStore&&item.optional?' <small>(optional)</small>':''}${!state.groupByStore&&item.quantity===0?' <small>(no purchase)</small>':''}</button>${editing?'':`<button type="button" class="remove-shopping" data-remove-shopping="${index}" aria-label="Remove ${esc(item.name)} from shopping list" title="Remove item">${trashIcon}</button>`}</div></th><td class="shopping-amount-cell">${editing&&!item.custom?shoppingEditField(item,index):`<button type="button" class="shopping-quantity-button" data-shopping-quantity="${index}" aria-expanded="false" aria-haspopup="dialog" aria-label="Change quantity of ${esc(item.name)}">${shoppingAmount(item)}<span aria-hidden="true" class="quantity-chevron">⌄</span></button>`}</td>${state.showPrices?`<td class="shopping-cost">${shoppingPrice(item,'useCost')}</td><td class="shopping-cost">${shoppingPrice(item,'purchaseCost')}</td>`:''}</tr>`;
 }
+let quantityAnchor=null,quantityContext=null;
+const quantityPanel=$('#shoppingQuantityDropdown');
+function closeQuantityDropdown(focus=false){if(!quantityAnchor)return;quantityPanel.hidden=true;quantityAnchor.setAttribute('aria-expanded','false');if(focus&&quantityAnchor.isConnected)quantityAnchor.focus({preventScroll:true});quantityAnchor=null;quantityContext=null;}
+function openQuantityDropdown(anchor){
+ if(quantityAnchor===anchor){closeQuantityDropdown(true);return;}closeQuantityDropdown();closeCustomShopping();closeShoppingSource();
+ const item=currentShopping()[Number(anchor.dataset.shoppingQuantity)];if(!item)return;
+ const a=item.custom?{quantity:item.quantity,unit:item.unit}:shoppingDisplayAmount(item,personalData(),state);
+ quantityAnchor=anchor;quantityContext={key:item.key,plan:item.custom?customShoppingPlan:personalPlanKey(data,state),account:activeAccount.id,unit:a.unit,zip};
+ $('#shoppingQuantityName').textContent=item.name;$('#shoppingQuantityUnit').textContent=a.unit||'count';$('#shoppingQuantityValue').value=numberInputText(a.quantity);$('#shoppingQuantityError').textContent='';$('#resetShoppingQuantity').hidden=item.custom;
+ quantityPanel.hidden=false;anchor.setAttribute('aria-expanded','true');positionDropdown(quantityPanel,anchor,260);$('#shoppingQuantityValue').focus({preventScroll:true});
+}
+function applyShoppingQuantity(reset=false){
+ const c=quantityContext;if(!c||c.account!==activeAccount?.id||c.zip!==zip)return;
+ const item=currentShopping().find(i=>i.key===c.key);if(!item||(!item.custom&&personalPlanKey(data,state)!==c.plan)){closeQuantityDropdown();return;}
+ try{const next=JSON.parse(JSON.stringify(personalEdits)),entries={...(next.shopping[c.plan]||{})};
+ if(reset&&!item.custom)delete entries[item.key];else{
+ const {quantity}=parsePersonalRange($('#shoppingQuantityValue').value,{range:false,blank:false});if(quantity===null||item.custom&&quantity<=0)throw Error('Enter a positive quantity.');
+ if(item.custom)entries[item.key]={quantity,unit:item.unit};else{const converted=convertAmount(quantity,c.unit,item.unit,item.foodId,data.conversions);if(!converted||!Number.isFinite(converted.quantity)||converted.quantity>1e9)throw Error('Quantity cannot be converted.');if(sameAmount(converted.quantity,item.baseQuantity))delete entries[item.key];else entries[item.key]={quantity:converted.quantity,unit:item.unit};}}
+ if(Object.keys(entries).length)next.shopping[c.plan]=entries;else delete next.shopping[c.plan];
+ commitShoppingEdit(next,c.plan);closeQuantityDropdown();render();shoppingFeedback('Quantity updated.');
+ }catch(e){$('#shoppingQuantityError').textContent=e.message;}
+}
+$('#shoppingQuantityForm').onsubmit=e=>{e.preventDefault();applyShoppingQuantity();};
+$('#resetShoppingQuantity').onclick=()=>applyShoppingQuantity(true);
+$('#closeShoppingQuantity').onclick=()=>closeQuantityDropdown(true);
+$('#shoppingList').addEventListener('click',e=>{const b=e.target.closest('[data-shopping-quantity]');if(b)openQuantityDropdown(b);});
+// Swipe right: reveal at 48 px, delete past 58% of row width (at least 120 px).
+let swipe=null,swipedRow=null,suppressShoppingClickUntil=0;
+function clearShoppingSwipe(){if(swipedRow){swipedRow.style.removeProperty('--swipe-x');swipedRow.classList.remove('swipe-revealed','swipe-tracking');swipedRow=null;}}
+const shoppingListEl=$('#shoppingList');
+shoppingListEl.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||!e.isPrimary||e.button!==0||e.target.closest('button:not(.shopping-product),input,a,select,textarea,label'))return;const row=e.target.closest('.shopping-item');if(!row||editSession)return;clearShoppingSwipe();swipe={id:e.pointerId,row,x:e.clientX,y:e.clientY,dx:0,dragging:false};});
+shoppingListEl.addEventListener('pointermove',e=>{if(!swipe||swipe.id!==e.pointerId)return;const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;if(!swipe.dragging){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){swipe=null;return;}if(dx<12||dx<Math.abs(dy)*1.35)return;swipe.dragging=true;swipedRow=swipe.row;swipe.row.classList.add('swipe-tracking');try{shoppingListEl.setPointerCapture(e.pointerId);}catch{}}
+ swipe.dx=Math.max(0,Math.min(dx,swipe.row.clientWidth));swipe.row.style.setProperty('--swipe-x',swipe.dx+'px');if(e.cancelable)e.preventDefault();});
+function finishShoppingSwipe(e,cancel=false){if(!swipe||swipe.id!==e.pointerId)return;const g=swipe;swipe=null;if(!g.dragging)return;g.row.classList.remove('swipe-tracking');suppressShoppingClickUntil=performance.now()+450;if(cancel){clearShoppingSwipe();return;}const threshold=Math.max(120,g.row.clientWidth*.58);if(g.dx>=threshold){const item=currentShopping()[Number(g.row.dataset.shoppingIndex)];clearShoppingSwipe();changeShopping(item);return;}if(g.dx>=48){g.row.classList.add('swipe-revealed');g.row.style.setProperty('--swipe-x','56px');}else clearShoppingSwipe();}
+shoppingListEl.addEventListener('pointerup',e=>finishShoppingSwipe(e));shoppingListEl.addEventListener('pointercancel',e=>finishShoppingSwipe(e,true));
+shoppingListEl.addEventListener('click',e=>{if(performance.now()<suppressShoppingClickUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
 function summaryCost(total,field){return total.known||!total.unknown?money(total[field]):'N/A';}
 function renderShopping(items){
  const editing=editSession?.section==='shopping';
  // A live draft must not be overwritten by an unrelated re-render.
  if(editing&&$('#shoppingList').querySelector('[data-personal-shopping]'))return;
- closeShoppingSource();
- const removed=removedShopping();const restore=$('#removedShopping');restore.hidden=!removed.length;restore.querySelector('summary').textContent=`Removed items (${removed.length})`;restore.querySelector('[data-removed-list]').innerHTML=removed.map((i,n)=>`<li>${esc(i.name)} <button type="button" class="btn secondary" data-restore-shopping="${n}" ${editing?'disabled':''}>Restore</button></li>`).join('');$('#customShoppingDetails').hidden=editing;
+ const removed=removedShopping();const restore=$('#removedShopping');restore.hidden=!removed.length;restore.querySelector('summary').textContent=`Removed items (${removed.length})`;restore.querySelector('[data-removed-list]').innerHTML=removed.map((i,n)=>`<li>${esc(i.name)} <button type="button" class="btn secondary" data-restore-shopping="${n}" ${editing?'disabled':''}>Restore</button></li>`).join('');$('#customShoppingDetails').hidden=editing;$('#addShopping').disabled=!!editing;
  const total=totals(items),show=state.showPrices;
  $('#shoppingTotal').hidden=!show||!items.length;
  $('#shoppingUseTotal').textContent=show?summaryCost(total,'use'):'';$('#shoppingPurchaseTotal').textContent=show?summaryCost(total,'purchase'):'';
@@ -643,7 +728,7 @@ function renderShopping(items){
  $('#shoppingUseLabel').textContent=total.unknown?'Priced use subtotal':'Week’s use subtotal';$('#shoppingPurchaseLabel').textContent=total.unknown?'Priced store total':'Grocery store total';
  const totalsTitle='Estimated cost of required items with available prices';$('#shoppingTotal').title=totalsTitle;
  $('#shoppingUseTotal').setAttribute('aria-label',totalsTitle+' for weekly use: '+$('#shoppingUseTotal').textContent);$('#shoppingPurchaseTotal').setAttribute('aria-label',totalsTitle+' at checkout: '+$('#shoppingPurchaseTotal').textContent);
- $('#shoppingEditHeader').innerHTML=items.some(i=>!i.custom)?editControls('shopping','shopping quantities'):'';
+ $('#shoppingEditHeader').innerHTML='';updateShoppingUndo();
  $('#shoppingEditHint').hidden=!editing;if(editing)$('#shoppingEditHint').textContent=`Editing as ${activeAccount?.name||''}. Shopping changes apply to this meal and portion combination only. Reset restores the quantity calculated from your recipes.`;$('#shoppingEditError').hidden=true;$('#shoppingEditError').textContent='';
  const indices=new Map(items.map((item,index)=>[item.key,index]));
  const headings=`<thead><tr><th scope="col">Product</th><th scope="col">Amount to use</th>${show?'<th scope="col" title="Estimated cost of the amount used this week">Week’s use cost</th><th scope="col" title="Estimated checkout cost for whole packages">Store cost</th>':''}</tr></thead>`;
@@ -702,10 +787,12 @@ document.addEventListener('click',e=>{
  if(button===shoppingSourceAnchor){closeShoppingSource(true);return;}
  showShoppingSource(button.closest('.shopping-item'));
 });
-document.addEventListener('pointerdown',e=>{if(!e.target.closest('#shoppingSourcePopover,[data-shopping-source]'))closeShoppingSource();});
+document.addEventListener('click',e=>{if(!e.target.closest('#shoppingSourcePopover,[data-shopping-source]'))closeShoppingSource();if(quantityAnchor&&!quantityPanel.contains(e.target)&&!e.target.closest('[data-shopping-quantity]'))closeQuantityDropdown();if($('#customShoppingDetails').open&&!e.target.closest('#customShoppingDetails,#addShopping'))closeCustomShopping();if(swipedRow&&!swipedRow.contains(e.target))clearShoppingSwipe();for(const p of document.querySelectorAll('.sync-popover:not([hidden])'))if(!p.parentElement.contains(e.target)){p.hidden=true;p.previousElementSibling.setAttribute('aria-expanded','false');}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shoppingSourceAnchor){e.preventDefault();closeShoppingSource(true);}});
-window.addEventListener('resize',()=>closeShoppingSource());
-window.addEventListener('scroll',e=>{if(!(e.target instanceof Node&&$('#shoppingSourcePopover')?.contains(e.target)))closeShoppingSource();},true);
+window.addEventListener('resize',()=>{const p=$('#shoppingSourcePopover');if(p&&!p.hidden){p.style.left=Math.max(8,Math.min(parseFloat(p.style.left)||8,window.innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.max(8,Math.min(parseFloat(p.style.top)||8,window.innerHeight-p.offsetHeight-8))+'px';}});
+// Scrolling is not a dismissal gesture. Fixed popovers remain available until a tap or Escape.
+const repositionQuantity=()=>{if(quantityAnchor)positionDropdown(quantityPanel,quantityAnchor,260);};window.addEventListener('resize',repositionQuantity);window.visualViewport?.addEventListener('resize',repositionQuantity);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(quantityAnchor)closeQuantityDropdown(true);else if($('#customShoppingDetails').open)closeCustomShopping(true);else clearShoppingSwipe();}});
 $('#starredOnly').onchange=()=>{if(!state)return;state.starredOnly=$('#starredOnly').checked;save();render();};
 $('#openGraveyard').onclick=()=>{closeSettings(false);goToView('graveyard');};
 $('#backFromGraveyard').onclick=()=>goToView('browse');
@@ -825,7 +912,7 @@ async function signOut(){
  // Remove the previous account's displayed material before revealing the login screen.
  for(const id of ['previewBody','previewTitle','recipeGrid','weeklyGrid','presetGrid','graveyardGrid','shoppingList','shoppingEditHeader','treeGuide','mealTreeGraph','selectedTagChips','stores','accountName','welcomeAccountName','shoppingSourcePopover','shoppingEditHint','weekSummary','status','resultCount','treeDraftSummary','dockCount','dockCost','feedbackText','dialogFeedbackText'])$('#'+id).textContent='';
  for(const id of ['useCost','packageCost','shoppingUseTotal','shoppingPurchaseTotal','available','selectedCount','filterBadge'])$('#'+id).textContent='—';
- $('#search').value='';$('#customShoppingForm').reset();$('#customShoppingDetails').open=false;$('#removedShopping').open=false;for(const el of document.querySelectorAll('.sync-popover'))el.hidden=true;for(const el of document.querySelectorAll('[data-sync-toggle]'))el.setAttribute('aria-expanded','false');document.querySelectorAll('#plannerSettings details').forEach(el=>el.open=false);document.querySelectorAll('#tag input').forEach(el=>el.checked=false);
+ shoppingUndo=null;updateShoppingUndo();closeQuantityDropdown();clearShoppingSwipe();$('#search').value='';$('#customShoppingForm').reset();closeCustomShopping();$('#removedShopping').open=false;for(const el of document.querySelectorAll('.sync-popover'))el.hidden=true;for(const el of document.querySelectorAll('[data-sync-toggle]'))el.setAttribute('aria-expanded','false');document.querySelectorAll('#plannerSettings details').forEach(el=>el.open=false);document.querySelectorAll('#tag input').forEach(el=>el.checked=false);
  $('#authScreen').hidden=false;$('#authScreen').inert=false;document.documentElement.dataset.theme='winter';syncBackground();syncWakeLock();chooseAuthMode('');if(warning)authMessage(warning);
 }
 $('#chooseLogin').onclick=()=>chooseAuthMode('login');$('#chooseSignup').onclick=()=>chooseAuthMode('signup');$('#authBack').onclick=()=>chooseAuthMode('');
