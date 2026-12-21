@@ -5,7 +5,7 @@ export function validate(recipes, prices, conversions = globalThis.MEAL_PLANNER_
  const ids=new Set(recipes.recipes.map(r=>r.id)), foods=new Set(recipes.foods.map(f=>f.id));
  if(ids.size!==recipes.recipes.length||foods.size!==recipes.foods.length) throw Error('Duplicate database IDs.');
  for(const i of recipes.ingredients) if(!ids.has(i.recipeId)||!foods.has(i.foodId)) throw Error('Ingredient references an unknown ID.');
- for(const x of prices.prices) if(!foods.has(x.foodId)||!prices.zipCodes.includes(x.zip)||!(x.quantity>0)||!(x.price>=0)||!Number.isFinite(x.price)) throw Error('Invalid price or Food ID.');
+ for(const x of prices.prices) if(!(foods.has(x.foodId)||x.foodId==='P_RAW_BACON')||!prices.zipCodes.includes(x.zip)||!(x.quantity>0)||!(x.price>=0)||!Number.isFinite(x.price)) throw Error('Invalid price or Food ID.');
  if(new Set(prices.zipCodes).size!==prices.zipCodes.length||prices.zipCodes.some(z=>!/^\d{5}$/.test(z))) throw Error('ZIP codes must be unique five-digit strings.');
  const water=new Set(recipes.foods.filter(f=>f.name.trim().toLowerCase()==='water').map(f=>f.id));
  if(!conversions||conversions.schemaVersion!==1||!Array.isArray(conversions.conversions))throw Error('Conversion data missing. Rebuild the browser bundle or load food_conversions.json.');

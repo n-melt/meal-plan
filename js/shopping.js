@@ -55,7 +55,7 @@ const purchaseRules=Object.freeze({
  F0067:{id:'F0171',factor:1/2.7,note:'Cook dry long-grain rice (estimated cooked-to-dry mass ratio 2.7)'},
  F0070:{id:'F0171',factor:1/2.7,note:'Cook dry white rice (estimated cooked-to-dry mass ratio 2.7)'},
  F0068:{id:'F0196',factor:1/3.07,note:'Cook dry orzo (USDA Food Buying Guide: about 3.07 lb cooked per lb dry)'},
- F0065:{id:'F0071',note:'Cook fresh corn'},F0062:{id:'P_RAW_BACON',kind:'bacon',note:'One raw slice per cooked slice; raw bacon price unavailable'},
+ F0065:{id:'F0071',note:'Cook fresh corn'},F0062:{id:'P_RAW_BACON',kind:'bacon',note:'One raw slice per cooked slice; regular bacon slice weight estimated'},
  F0228:{id:'F0221',note:'Roast fresh red bell pepper'},F0232:{id:'F0221',note:'Roast fresh red bell pepper'}
 });
 // USDA AMS standard raw bone-in yields: whole legs 54% boneless parts,
@@ -73,12 +73,32 @@ function purchaseConvert(q,from,to,id,table){
  if(g&&b==='count'){const c=convertAmount(q,from,'g',id,table);if(c)return {quantity:c.quantity/g,estimated:true};}
  return null;
 }
+// Shopping-only assumptions, not changes to recipe ingredients or nutrition.
+const unspecifiedPurchaseGrams = Object.freeze({"F0020": 0.2, "F0235": 2, "F0239": 0.75, "F0160": 0.75, "F0105": 20, "F0180": 5, "F0205": 15, "F0171": 60, "F0188": 60, "F0007": 10, "F0154": 60, "F0108": 0.5, "F0166": 25, "F0183": 3, "F0149": 30, "F0079": 0.2, "F0192": 25, "F0201": 15, "F0208": 60, "F0274": 50, "F0111": 2, "F0006": 37.5, "F0109": 3, "F0191": 20, "F0202": 50, "F0207": 30, "F0059": 3, "F0075": 15, "F0169": 17, "F0266": 1, "F0148": 5, "F0219": 25, "F0251": 30, "F0161": 30, "F0211": 40, "F0246": 10, "F0199": 10, "F0045": 20});
+const purchaseUnitGrams = Object.freeze({"F0010": {"count": 150}, "F0030": {"head": 300, "count": 300}, "F0034": {"head": 200, "count": 200}, "F0058": {"count": 20}, "F0079": {"pinch": 0.15}, "F0080": {"can": 396.89332375}, "F0112": {"slice": 2}, "F0121": {"head": 200, "count": 200}, "F0123": {"can": 396.89332375}, "F0135": {"count": 15}, "F0160": {"pinch": 0.5}, "F0234": {"head": 400, "count": 400}, "F0276": {"can": 425.242846875}, "F0286": {"can": 439.4176084375}, "F0293": {"package": 340}, "P_RAW_BACON": {"slice": 28.349523125}});
+function purchasePriceConversion(p,item,conversions){
+ const g=purchaseUnitGrams[item.foodId]?.[normalizeUnit(item.unit)];
+ // Prefer product-specific pack mass over count-to-count conversion: a bunch is not a stalk.
+ if(p.purchaseGrams>0){
+  if(g)return {quantity:p.purchaseGrams/g,estimated:true};
+  const c=convertAmount(p.purchaseGrams,'g',item.unit,item.foodId,conversions);
+  if(c)return {...c,estimated:!!(c.estimated||p.packageEstimated)};
+  if(item.unit===p.unit)return {quantity:p.quantity,estimated:!!p.packageEstimated};
+ }
+ const exact=purchaseConvert(p.quantity,p.unit,item.unit,item.foodId,conversions);if(exact)return exact;
+ if(g){const c=convertAmount(p.quantity,p.unit,'g',item.foodId,conversions);if(c)return {quantity:c.quantity/g,estimated:true};}
+ return null;
+}
 function purchaseIngredient(i,recipe,portions,data,foodNames){
  const sourceId=i.foodId,rule=purchaseRules[sourceId],foodId=purchaseIdentity(sourceId),sourceName=foodNames.get(sourceId),name=foodId==='F0027'?'Chicken breast':foodId==='F0029'?'Chicken thighs':foodId==='P_RAW_BACON'?'Raw bacon':foodNames.get(foodId)||sourceName;
  const optional=/optional/i.test(i.use||''),known=numeric(i.quantity)||(i.quantity===0&&numeric(i.quantityMax));
  const q=known?Math.max(i.quantity,numeric(i.quantityMax)?i.quantityMax:0)*scaleFor(recipe||{id:i.recipeId},portions):null;
  const base={foodId,name,optional,sourceFoodIds:[sourceId],notes:[i.sourceIngredient||i.note||''],purchaseNotes:rule?.note?[rule.note]:[],recipes:new Set([i.recipeId]),estimatedConversion:false};
- if(q===null)return {...base,dimension:'unknown',unit:'',quantity:null};
+ if(q===null){
+  const per=unspecifiedPurchaseGrams[foodId];
+  if(!optional&&per>0){const servings=portions[recipe?.id]??(recipe?.servings>0?recipe.servings:4);return {...base,dimension:'mass',unit:'g',quantity:per*servings,estimatedConversion:true,estimatedUnspecified:true,purchaseNotes:[...base.purchaseNotes,'Recipe quantity unspecified; shopping estimate '+per+' g per serving (4-serving default for recipes without serving count)']};}
+  return {...base,dimension:'unknown',unit:'',quantity:null};
+ }
  const [dimension,factor]=unit(i.unit);let amount=null,estimated=false;
  if(rule?.kind==='bacon'&&normalizeUnit(i.unit)==='slice')return {...base,dimension:'unit:slice',unit:'slice',quantity:q,estimatedConversion:true};
  if(rule?.kind==='juice'){
@@ -122,17 +142,16 @@ export function aggregate(data,ids,portions={}){
   const key=JSON.stringify([item.foodId,item.quantity===null?(changed?'unknown':unit(i.unit)[0]):item.dimension,item.optional,item.quantity===null?(changed?'purchase-v1:unspecified':rawKey):(changed?'purchase-v1:known':'known')]);
   if(!groups.has(key))groups.set(key,{...item,key,notes:[],purchaseNotes:[],sourceFoodIds:[],recipes:new Set(),quantity:item.quantity===null?null:0});
   const g=groups.get(key);if(item.quantity!==null)g.quantity+=item.quantity;
-  g.estimatedConversion=!!(g.estimatedConversion||item.estimatedConversion);g.notes.push(...item.notes);g.purchaseNotes.push(...item.purchaseNotes);g.sourceFoodIds.push(...item.sourceFoodIds);item.recipes.forEach(id=>g.recipes.add(id));
+  g.estimatedConversion=!!(g.estimatedConversion||item.estimatedConversion);g.estimatedUnspecified=!!(g.estimatedUnspecified||item.estimatedUnspecified);g.notes.push(...item.notes);g.purchaseNotes.push(...item.purchaseNotes);g.sourceFoodIds.push(...item.sourceFoodIds);item.recipes.forEach(id=>g.recipes.add(id));
  }
  return [...groups.values()].map(i=>({...i,sourceFoodIds:[...new Set(i.sourceFoodIds)],purchaseNotes:[...new Set(i.purchaseNotes)]})).sort((a,b)=>a.name.localeCompare(b.name));
 }
 export function priceItem(item,prices,stores=[],conversions){
  if(!conversions)return priceItemLegacy(item,prices,stores);
  if(item.optional)return {...item,offer:null,reason:'Optional ingredient excluded'};
- if(item.foodId==='P_RAW_BACON')return {...item,offer:null,reason:'Raw bacon price unavailable'};
  if(item.quantity===null)return {...item,offer:null,reason:'Recipe quantity is unspecified'};
  const candidates=prices.filter(p=>p.foodId===item.foodId&&(!stores.length||stores.includes(p.storeId))&&numeric(p.quantity)&&Number.isFinite(p.price)&&p.price>=0);
- const offers=candidates.flatMap(p=>{const c=purchaseConvert(p.quantity,p.unit,item.unit,item.foodId,conversions);if(!c||!(c.quantity>0))return [];const packages=Math.ceil(item.quantity/c.quantity-1e-10);return [{...p,packages,purchaseCost:packages*p.price,useCost:item.quantity/c.quantity*p.price,estimatedConversion:!!(c.estimated||item.estimatedConversion)}];}).sort((a,b)=>a.purchaseCost-b.purchaseCost||a.useCost-b.useCost||String(b.checkedAt).localeCompare(String(a.checkedAt)));
+ const offers=candidates.flatMap(p=>{const c=purchasePriceConversion(p,item,conversions);if(!c||!(c.quantity>0))return [];const packages=Math.ceil(item.quantity/c.quantity-1e-10);return [{...p,packages,purchaseCost:packages*p.price,useCost:item.quantity/c.quantity*p.price,estimatedConversion:!!(c.estimated||item.estimatedConversion),priceEstimated:!!(p.priceEstimated||p.packageEstimated||!/^(ONLINE_SAME_CHAIN)/.test(p.source||''))}];}).sort((a,b)=>a.purchaseCost-b.purchaseCost||a.useCost-b.useCost||String(b.checkedAt).localeCompare(String(a.checkedAt)));
  return {...item,offer:offers[0]||null,reason:offers.length?'':candidates.length?'Package size or ingredient conversion needed':'No price for the selected stores'};
 }
 

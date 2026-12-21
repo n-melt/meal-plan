@@ -337,7 +337,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -381,7 +384,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -392,7 +398,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -403,7 +412,10 @@
       "unit": "count",
       "price": 2.15,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069",
+      "purchaseGrams": 900.0,
+      "packageBasis": "Approximate usable mass of one medium cabbage",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -634,7 +646,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -656,7 +671,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -700,7 +718,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -766,7 +787,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -898,7 +922,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -920,7 +947,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1217,7 +1247,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1228,7 +1261,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "31088",
@@ -1250,7 +1286,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1261,7 +1300,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1272,7 +1314,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1283,7 +1328,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1294,7 +1342,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1305,7 +1356,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1327,7 +1381,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1338,7 +1395,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1415,7 +1475,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -1492,7 +1555,10 @@
       "unit": "count",
       "price": 1.29,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068",
+      "purchaseGrams": 100.0,
+      "packageBasis": "Approximate bunch of green onions; a recipe count means one stalk, not a bunch",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2009,7 +2075,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2020,7 +2089,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2031,7 +2103,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2042,7 +2117,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2108,7 +2186,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2416,7 +2497,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2581,7 +2665,10 @@
       "unit": "count",
       "price": 2.79,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640",
+      "purchaseGrams": 400.0,
+      "packageBasis": "Approximate usable romaine head",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2592,7 +2679,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2790,7 +2880,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -2801,7 +2894,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -3230,7 +3326,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -3637,7 +3736,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -3681,7 +3783,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -3692,7 +3797,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -3934,7 +4042,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -3956,7 +4067,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Cilantro Bunch, each. https://www.aldi.us/store/aldi/products/3177720-cilantro-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Cilantro Bunch, each. https://www.aldi.us/store/aldi/products/3177720-cilantro-each",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4000,7 +4114,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4066,7 +4183,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4198,7 +4318,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4220,7 +4343,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4517,7 +4643,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4528,7 +4657,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "31088",
@@ -4550,7 +4682,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4561,7 +4696,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4572,7 +4710,10 @@
       "unit": "count",
       "price": 1.05,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Parsley, each. https://www.aldi.us/store/aldi/products/25403512-parsley-2-oz"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Parsley, each. https://www.aldi.us/store/aldi/products/25403512-parsley-2-oz",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4583,7 +4724,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4594,7 +4738,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4605,7 +4752,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4627,7 +4777,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4638,7 +4791,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -4715,7 +4871,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -5309,7 +5468,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -5320,7 +5482,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -5331,7 +5496,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -5342,7 +5510,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -5408,7 +5579,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -5716,7 +5890,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -5881,7 +6058,10 @@
       "unit": "count",
       "price": 2.79,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640",
+      "purchaseGrams": 400.0,
+      "packageBasis": "Approximate usable romaine head",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -5892,7 +6072,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -6090,7 +6273,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -6101,7 +6287,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -6530,7 +6719,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "31088",
@@ -6937,7 +7129,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -6981,7 +7176,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -6992,7 +7190,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7003,7 +7204,10 @@
       "unit": "count",
       "price": 2.15,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069",
+      "purchaseGrams": 900.0,
+      "packageBasis": "Approximate usable mass of one medium cabbage",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7234,7 +7438,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7256,7 +7463,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7300,7 +7510,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7366,7 +7579,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7498,7 +7714,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7520,7 +7739,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7817,7 +8039,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7828,7 +8053,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "37174",
@@ -7850,7 +8078,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7861,7 +8092,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7872,7 +8106,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7883,7 +8120,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7894,7 +8134,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7905,7 +8148,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7927,7 +8173,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -7938,7 +8187,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -8015,7 +8267,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -8092,7 +8347,10 @@
       "unit": "count",
       "price": 1.29,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068",
+      "purchaseGrams": 100.0,
+      "packageBasis": "Approximate bunch of green onions; a recipe count means one stalk, not a bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -8609,7 +8867,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -8620,7 +8881,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -8631,7 +8895,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -8642,7 +8909,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -8708,7 +8978,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -9016,7 +9289,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -9181,7 +9457,10 @@
       "unit": "count",
       "price": 2.79,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640",
+      "purchaseGrams": 400.0,
+      "packageBasis": "Approximate usable romaine head",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -9192,7 +9471,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -9390,7 +9672,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -9401,7 +9686,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -9830,7 +10118,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10237,7 +10528,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10281,7 +10575,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10292,7 +10589,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10534,7 +10834,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10556,7 +10859,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Cilantro Bunch, each. https://www.aldi.us/store/aldi/products/3177720-cilantro-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Cilantro Bunch, each. https://www.aldi.us/store/aldi/products/3177720-cilantro-each",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10600,7 +10906,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10666,7 +10975,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10798,7 +11110,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -10820,7 +11135,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11117,7 +11435,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11128,7 +11449,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "37174",
@@ -11150,7 +11474,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11161,7 +11488,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11172,7 +11502,10 @@
       "unit": "count",
       "price": 1.05,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Parsley, each. https://www.aldi.us/store/aldi/products/25403512-parsley-2-oz"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Parsley, each. https://www.aldi.us/store/aldi/products/25403512-parsley-2-oz",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11183,7 +11516,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11194,7 +11530,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11205,7 +11544,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11227,7 +11569,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11238,7 +11583,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11315,7 +11663,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11909,7 +12260,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11920,7 +12274,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11931,7 +12288,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -11942,7 +12302,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -12008,7 +12371,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -12316,7 +12682,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -12481,7 +12850,10 @@
       "unit": "count",
       "price": 2.79,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640",
+      "purchaseGrams": 400.0,
+      "packageBasis": "Approximate usable romaine head",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -12492,7 +12864,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -12690,7 +13065,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -12701,7 +13079,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13130,7 +13511,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13537,7 +13921,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13581,7 +13968,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13592,7 +13982,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13603,7 +13996,10 @@
       "unit": "count",
       "price": 2.15,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069",
+      "purchaseGrams": 900.0,
+      "packageBasis": "Approximate usable mass of one medium cabbage",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13834,7 +14230,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13856,7 +14255,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13900,7 +14302,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -13966,7 +14371,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14098,7 +14506,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14120,7 +14531,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14417,7 +14831,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14428,7 +14845,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "37174",
@@ -14450,7 +14870,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14461,7 +14884,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14472,7 +14898,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14483,7 +14912,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14494,7 +14926,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14505,7 +14940,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14527,7 +14965,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14538,7 +14979,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14615,7 +15059,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -14692,7 +15139,10 @@
       "unit": "count",
       "price": 1.29,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068",
+      "purchaseGrams": 100.0,
+      "packageBasis": "Approximate bunch of green onions; a recipe count means one stalk, not a bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -15209,7 +15659,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -15220,7 +15673,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -15231,7 +15687,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -15242,7 +15701,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -15308,7 +15770,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -15616,7 +16081,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -15792,7 +16260,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -15990,7 +16461,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -16001,7 +16475,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -16430,7 +16907,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "37174",
@@ -16573,7 +17053,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16584,7 +17067,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16617,7 +17103,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16628,7 +17117,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16661,7 +17153,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16672,7 +17167,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16683,7 +17181,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16694,7 +17195,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16705,7 +17209,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16760,7 +17267,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16771,7 +17281,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16782,7 +17295,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16793,7 +17309,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16804,7 +17323,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16848,7 +17370,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16881,7 +17406,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16892,7 +17420,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16914,7 +17445,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16980,7 +17514,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -16991,7 +17528,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17024,7 +17564,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17035,7 +17578,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17068,7 +17614,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17079,7 +17628,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17090,7 +17642,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17101,7 +17656,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17112,7 +17670,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17167,7 +17728,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17178,7 +17742,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17189,7 +17756,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17200,7 +17770,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17211,7 +17784,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17255,7 +17831,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17288,7 +17867,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17299,7 +17881,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17321,7 +17906,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17387,7 +17975,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17398,7 +17989,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17431,7 +18025,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17442,7 +18039,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17475,7 +18075,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17486,7 +18089,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17497,7 +18103,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17508,7 +18117,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17519,7 +18131,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17574,7 +18189,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17585,7 +18203,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17596,7 +18217,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17607,7 +18231,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17618,7 +18245,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17662,7 +18292,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17695,7 +18328,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17706,7 +18342,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -17728,7 +18367,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18058,7 +18700,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18091,7 +18736,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Cilantro Bunch, each. https://www.aldi.us/store/aldi/products/3177720-cilantro-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Cilantro Bunch, each. https://www.aldi.us/store/aldi/products/3177720-cilantro-each",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18124,7 +18772,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18234,7 +18885,10 @@
       "unit": "count",
       "price": 1.05,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Parsley, each. https://www.aldi.us/store/aldi/products/25403512-parsley-2-oz"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Parsley, each. https://www.aldi.us/store/aldi/products/25403512-parsley-2-oz",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18465,7 +19119,10 @@
       "unit": "count",
       "price": 1.29,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068",
+      "purchaseGrams": 100.0,
+      "packageBasis": "Approximate bunch of green onions; a recipe count means one stalk, not a bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18520,7 +19177,10 @@
       "unit": "count",
       "price": 1.29,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068",
+      "purchaseGrams": 100.0,
+      "packageBasis": "Approximate bunch of green onions; a recipe count means one stalk, not a bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18652,7 +19312,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18663,7 +19326,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "37205",
@@ -18674,7 +19340,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18751,7 +19420,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18762,7 +19434,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "37205",
@@ -18828,7 +19503,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -18839,7 +19517,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "37205",
@@ -18850,7 +19531,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -19642,7 +20326,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -19653,7 +20340,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -19664,7 +20354,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -19675,7 +20368,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -19686,7 +20382,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -19697,7 +20396,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -20027,7 +20729,10 @@
       "unit": "count",
       "price": 2.15,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069",
+      "purchaseGrams": 900.0,
+      "packageBasis": "Approximate usable mass of one medium cabbage",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -20093,7 +20798,10 @@
       "unit": "count",
       "price": 2.15,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069",
+      "purchaseGrams": 900.0,
+      "packageBasis": "Approximate usable mass of one medium cabbage",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -20830,7 +21538,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -20841,7 +21552,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -20852,7 +21566,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -21072,7 +21789,10 @@
       "unit": "count",
       "price": 2.79,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640",
+      "purchaseGrams": 400.0,
+      "packageBasis": "Approximate usable romaine head",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -21083,7 +21803,10 @@
       "unit": "count",
       "price": 2.79,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640",
+      "purchaseGrams": 400.0,
+      "packageBasis": "Approximate usable romaine head",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -21105,7 +21828,10 @@
       "unit": "count",
       "price": 2.79,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640",
+      "purchaseGrams": 400.0,
+      "packageBasis": "Approximate usable romaine head",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -21677,7 +22403,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -21721,7 +22450,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -21765,7 +22497,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -21996,7 +22731,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -22051,7 +22789,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -22095,7 +22836,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -22282,7 +23026,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -22304,7 +23051,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_SAME_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -22315,7 +23065,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -22744,7 +23497,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -22942,7 +23698,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -23151,7 +23910,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -23316,7 +24078,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_SAME_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -23327,7 +24092,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -23338,7 +24106,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "37205",
@@ -26737,7 +27508,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -26781,7 +27555,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -26792,7 +27569,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -26803,7 +27583,10 @@
       "unit": "count",
       "price": 2.15,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069",
+      "purchaseGrams": 900.0,
+      "packageBasis": "Approximate usable mass of one medium cabbage",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27034,7 +27817,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27056,7 +27842,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27100,7 +27889,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27166,7 +27958,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27298,7 +28093,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27320,7 +28118,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27617,7 +28418,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27628,7 +28432,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "91101",
@@ -27650,7 +28457,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27661,7 +28471,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27672,7 +28485,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27683,7 +28499,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27694,7 +28513,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27705,7 +28527,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27727,7 +28552,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27738,7 +28566,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27815,7 +28646,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -27892,7 +28726,10 @@
       "unit": "count",
       "price": 1.29,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068",
+      "purchaseGrams": 100.0,
+      "packageBasis": "Approximate bunch of green onions; a recipe count means one stalk, not a bunch",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -28409,7 +29246,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -28420,7 +29260,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -28431,7 +29274,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -28442,7 +29288,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -28508,7 +29357,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -28816,7 +29668,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -28992,7 +29847,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -29190,7 +30048,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -29201,7 +30062,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -29630,7 +30494,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30037,7 +30904,10 @@
       "unit": "count",
       "price": 3.65,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Organic Broccoli. https://www.aldi.us/store/aldi/products/16345572-organic-broccoli-each",
+      "purchaseGrams": 300.0,
+      "packageBasis": "Approximate usable mass of one head/retail broccoli unit",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30081,7 +30951,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Simple Truth Organic® Butter Lettuce, 1 ct. https://www.kroger.com/p/simple-truth-organic-living-butter-lettuce/0001111080470?fulfillment=PICKUP",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate head of butter lettuce",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30092,7 +30965,10 @@
       "unit": "count",
       "price": 4.17,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Butternut Squash, 1 ct. https://www.kroger.com/p/item/0000005404759",
+      "purchaseGrams": 650.0,
+      "packageBasis": "Approximate peeled/seeded yield of a medium whole squash",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30103,7 +30979,10 @@
       "unit": "count",
       "price": 2.15,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Cabbage, 1 ct. https://www.kroger.com/p/green-cabbage/0000005404069",
+      "purchaseGrams": 900.0,
+      "packageBasis": "Approximate usable mass of one medium cabbage",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30334,7 +31213,10 @@
       "unit": "count",
       "price": 4.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 550.0,
+      "packageBasis": "Approximate 550 mL bottle, using near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30356,7 +31238,10 @@
       "unit": "count",
       "price": 0.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Cilantro, 1 ct. https://www.kroger.com/p/cilantro/0000000004889?fulfillment=PICKUP",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30400,7 +31285,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 255.0,
+      "packageBasis": "Approximate drained mass of a 15 oz can of cooked black beans",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30466,7 +31354,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 250.0,
+      "packageBasis": "Approximate cooked quinoa pouch",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30598,7 +31489,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 450.0,
+      "packageBasis": "Loaf mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30620,7 +31514,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Culantro, 1 ct. https://www.kroger.com/p/culantro/0000000004921",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30917,7 +31814,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Chives. https://www.heb.com/product-detail/fresh-chives/319506 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30928,7 +31828,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each"
+      "source": "ONLINE_OTHER_CHAIN. ALDI indexed online reference; listed branch price and stock unverified. Assorted Herbs, Dill, 0.5oz. https://www.aldi.us/store/aldi/products/34120106-fresh-cut-dill-1-each",
+      "purchaseGrams": 14.174762,
+      "packageBasis": "Recorded product description specifies 0.5 oz",
+      "packageEstimated": false
     },
     {
       "zip": "91101",
@@ -30950,7 +31853,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh mint package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30961,7 +31867,10 @@
       "unit": "count",
       "price": 1.98,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Oregano. https://www.heb.com/product-detail/fresh-oregano/319462 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30972,7 +31881,10 @@
       "unit": "count",
       "price": 1.49,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Parsley, 1 ct. https://www.kroger.com/p/parsley/0000000004899?cid=dis.api.tpi_products-api_20240521_b%3Aall_c%3Ap_t%3Arecipe-reelscom-bbch",
+      "purchaseGrams": 30.0,
+      "packageBasis": "Bunch mass from existing ingredient conversion table",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30983,7 +31895,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 1000.0,
+      "packageBasis": "Approximate edible yield of one small cooking pumpkin",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -30994,7 +31909,10 @@
       "unit": "count",
       "price": 3.19,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Soli Organic™ Living Rosemary, 1 ct. https://www.kroger.com/p/soli-organic-living-rosemary/0076857381007",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate harvestable mass of one living herb unit",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31005,7 +31923,10 @@
       "unit": "count",
       "price": 2.68,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified."
+      "source": "ONLINE_OTHER_CHAIN. Other retailer indexed online reference; listed branch price and stock unverified. Fresh Thai Basil. https://www.heb.com/product-detail/fresh-thai-basil/1943755 One retail herb unit; weight unspecified.",
+      "purchaseGrams": 28.0,
+      "packageBasis": "Approximate fresh Thai basil package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31027,7 +31948,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 14.175,
+      "packageBasis": "Approximate 0.5 oz fresh herb package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31038,7 +31962,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 200.0,
+      "packageBasis": "Approximate usable mass of one frisee head",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31115,7 +32042,10 @@
       "unit": "count",
       "price": 5.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz garlic tahini jar",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31192,7 +32122,10 @@
       "unit": "count",
       "price": 1.29,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Green Onions, 1 each. https://www.kroger.com/p/green-onions/0000000004068",
+      "purchaseGrams": 100.0,
+      "packageBasis": "Approximate bunch of green onions; a recipe count means one stalk, not a bunch",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31709,7 +32642,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate combined two herb bunches",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31720,7 +32656,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 60.0,
+      "packageBasis": "Approximate mixed herb bundle",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31731,7 +32670,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 600.0,
+      "packageBasis": "Planning bundle of mixed pickling vegetables; quantity matches source recipe",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31742,7 +32684,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 227.0,
+      "packageBasis": "Approximate 8 oz seed mixture",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -31808,7 +32753,10 @@
       "unit": "count",
       "price": 2.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 170.0,
+      "packageBasis": "Approximate drained olive jar",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -32116,7 +33064,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Radishes, 1 ct. https://www.kroger.com/p/radishes/0000000004739",
+      "purchaseGrams": 150.0,
+      "packageBasis": "Approximate usable radish bunch",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -32281,7 +33232,10 @@
       "unit": "count",
       "price": 2.79,
       "checkedAt": "2026-11-12",
-      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640"
+      "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Romaine Lettuce, 1 ct. https://www.kroger.com/p/romaine-lettuce/0000000004640",
+      "purchaseGrams": 400.0,
+      "packageBasis": "Approximate usable romaine head",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -32292,7 +33246,10 @@
       "unit": "count",
       "price": 7.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 142.0,
+      "packageBasis": "Approximate 5 oz seasoning jar",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -32490,7 +33447,10 @@
       "unit": "count",
       "price": 3.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 350.0,
+      "packageBasis": "Approximate bottled sour orange juice volume in mL; near-water density",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -32501,7 +33461,10 @@
       "unit": "count",
       "price": 4.99,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 114.0,
+      "packageBasis": "Approximate 4 oz curry paste container",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -32930,7 +33893,10 @@
       "unit": "count",
       "price": 3.49,
       "checkedAt": "2026-11-12",
-      "source": "Estimate only"
+      "source": "Estimate only",
+      "purchaseGrams": 340.0,
+      "packageBasis": "Approximate 12 oz wonton-wrapper package",
+      "packageEstimated": true
     },
     {
       "zip": "91101",
@@ -33008,6 +33974,140 @@
       "price": 0.89,
       "checkedAt": "2026-11-12",
       "source": "ONLINE_OTHER_CHAIN. Kroger indexed online reference; listed branch price and stock unverified. Zucchini, 1 ct. https://www.kroger.com/p/zucchini/0000005404067"
+    },
+    {
+      "zip": "31088",
+      "storeId": "01100419",
+      "chain": "Kroger",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.99,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_SAME_CHAIN. Kroger online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.kroger.com/p/kroger-naturally-hardwood-smoked-bacon/0001111097191",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "31088",
+      "storeId": "ALDI-L929",
+      "chain": "ALDI",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.35,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_SAME_CHAIN. ALDI online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.aldi.us/store/aldi/products/18647763-appleton-farms-premium-sliced-bacon-16-oz",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "37174",
+      "storeId": "02600594",
+      "chain": "Kroger",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.99,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_SAME_CHAIN. Kroger online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.kroger.com/p/kroger-naturally-hardwood-smoked-bacon/0001111097191",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "37174",
+      "storeId": "ALDI-L281",
+      "chain": "ALDI",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.35,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_SAME_CHAIN. ALDI online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.aldi.us/store/aldi/products/18647763-appleton-farms-premium-sliced-bacon-16-oz",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "37174",
+      "storeId": "PUBLIX-2036",
+      "chain": "Publix",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.99,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_OTHER_CHAIN. Kroger online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.kroger.com/p/kroger-naturally-hardwood-smoked-bacon/0001111097191",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "37205",
+      "storeId": "02600547",
+      "chain": "Kroger",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.99,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_SAME_CHAIN. Kroger online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.kroger.com/p/kroger-naturally-hardwood-smoked-bacon/0001111097191",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "37205",
+      "storeId": "ALDI-L274",
+      "chain": "ALDI",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.35,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_SAME_CHAIN. ALDI online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.aldi.us/store/aldi/products/18647763-appleton-farms-premium-sliced-bacon-16-oz",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "37205",
+      "storeId": "TJ-739",
+      "chain": "Trader Joe's",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.99,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_OTHER_CHAIN. Kroger online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.kroger.com/p/kroger-naturally-hardwood-smoked-bacon/0001111097191",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "91101",
+      "storeId": "70300096",
+      "chain": "Ralphs",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.99,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_OTHER_CHAIN. Kroger online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.kroger.com/p/kroger-naturally-hardwood-smoked-bacon/0001111097191",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
+    },
+    {
+      "zip": "91101",
+      "storeId": "TJ-179",
+      "chain": "Trader Joe's",
+      "foodId": "P_RAW_BACON",
+      "quantity": 16,
+      "unit": "oz",
+      "price": 4.99,
+      "checkedAt": "2026-12-21",
+      "source": "ONLINE_OTHER_CHAIN. Kroger online retail reference, 16 oz raw sliced bacon; branch price and stock unverified. https://www.kroger.com/p/kroger-naturally-hardwood-smoked-bacon/0001111097191",
+      "priceEstimated": true,
+      "packageBasis": "Approx. 16 regular slices per 16 oz package for slice-based costing"
     }
-  ]
+  ],
+  "pricingAudit": {
+    "date": "2026-12-21",
+    "method": "Original numeric prices preserved. Retail package masses supplemented by labeled estimates where missing; raw bacon added from ALDI and Kroger online references (other chain proxies). All other prices are historical records, not refreshed local quotes."
+  }
 }
