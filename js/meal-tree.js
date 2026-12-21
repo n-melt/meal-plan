@@ -1,6 +1,5 @@
 import {convertAmount,unit} from './shopping.js';
 import {scaleFor} from './recipes.js';
-
 export function displayAmount(quantity,sourceUnit,foodId,table){
  if(!Number.isFinite(quantity))return {quantity:null,unit:sourceUnit,estimated:false};
  const dimension=unit(sourceUnit)[0];let target=sourceUnit;
@@ -61,12 +60,14 @@ export function preparationRows(data,state,recipe){
 }
 
 export function shoppingDisplayAmount(item,data,state){
+ if(item.quantity===null)return {quantity:null,unit:item.unit||'',estimated:!!item.estimatedConversion};
  const originals=data.ingredients.filter(i=>i.foodId===item.foodId&&state.selected.includes(i.recipeId)&&/optional/i.test(i.use||'')===item.optional);
  const dimensions=new Set(originals.map(i=>unit(i.unit)[0]));
- const source=dimensions.size===1&&originals.length?originals[0].unit:item.unit;
+ const consolidated=item.sourceFoodIds?.some(id=>id!==item.foodId)||item.purchaseNotes?.length;
+ const source=!consolidated&&dimensions.size===1&&originals.length?originals[0].unit:item.unit;
  const converted=convertAmount(item.quantity,item.unit,source,item.foodId,data.conversions);
  const result=displayAmount(converted?converted.quantity:item.quantity,converted?source:item.unit,item.foodId,data.conversions);
- return {...result,estimated:result.estimated||!!(item.estimatedConversion&&dimensions.size!==1)};
+ return {...result,estimated:result.estimated||!!item.estimatedConversion};
 }
 
 export function newTreeDraft(){return {motherId:null,daughters:[],portions:{},prepTransfers:[],step:1,search:''};}
@@ -85,7 +86,9 @@ export function commitTreeDraft(data,state,draft){
  for(const id of ids){const recipe=live.get(id),existing=state.selected.includes(id)?state.portions[id]??(recipe.servings>0?recipe.servings:1):0;state.portions[id]=Math.max(existing,planned[id]);}
  state.selected=[...new Set([...state.selected,...ids])];
  const daughterIngredients=new Set(data.ingredients.filter(i=>daughters.includes(i.recipeId)).map(i=>i.id));
- state.prepTransfers=[...(state.prepTransfers||[]).filter(t=>!daughterIngredients.has(t.ingredientId)),...transfers];
+ const markers=data.transformations.edges.filter(e=>e.parent_id===draft.motherId&&daughters.includes(e.daughter_id)).map(e=>({edgeId:e.id,ingredientId:'@tree-edge:'+e.id}));
+ const replaced=new Set(markers.map(m=>m.ingredientId));
+ state.prepTransfers=[...(state.prepTransfers||[]).filter(t=>!daughterIngredients.has(t.ingredientId)&&!replaced.has(t.ingredientId)),...transfers,...markers];
  return ids.length;
 }
 
@@ -123,3 +126,4 @@ export function layoutMealFamilies(graph,liveIds,compact=false){
  families.sort((a,b)=>b.nodes.length-a.nodes.length||a.id.localeCompare(b.id));
  return {families,isolated};
 }
+

@@ -605,6 +605,37 @@ html.modal-scroll-lock{overflow:hidden;overscroll-behavior:none}html.modal-scrol
 @media(max-width:650px){.week-slot{grid-template-columns:32px minmax(0,1fr);gap:5px}.week-position{min-width:32px}.week-row{flex-wrap:wrap}.week-row .recipe-open{flex:1 1 100%;}.week-row>.portion{margin-left:72px;order:2}.week-row .recipe-thumbnail{width:54px;height:54px}.week-schedule{padding-left:12px}}@media(prefers-reduced-motion:reduce){.week-row,.shopping-item{transition:none!important}}
 
 .ingredient-warning{padding:8px 10px;border-left:2px solid var(--accent);background:var(--card);border-radius:4px;margin:8px 0;line-height:1.4}.ingredient-warning[hidden]{display:none}
+
+/* v4.5.12: compact mobile actions, visible toolbar surfaces, and direct manipulation. */
+.browse-card-actions,.preview-primary-actions{display:flex;align-items:center;gap:6px;flex:none;white-space:nowrap}
+.card-star{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0 7px;font-size:1.25rem;line-height:1;color:var(--ink)}
+.card-star[aria-pressed=true]{color:var(--accent);background:var(--accent2);border-color:var(--accent)}
+#recipeGrid .meal-card{flex-direction:row;align-items:center;gap:8px}
+#recipeGrid .recipe-open{width:auto;flex:1;min-width:0}
+#recipeGrid .recipe-open>span{min-width:0;overflow-wrap:anywhere}
+#recipeGrid .browse-card-actions .add-meal{min-width:58px;padding-inline:9px}
+.dialog-actions .preview-primary-actions{gap:6px}.dialog-actions>.portion{margin-left:auto}
+.portion select{max-width:100%;min-height:44px;min-width:75px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:6px 8px;font-variant-numeric:tabular-nums}
+#undoShopping,#addShopping,#undoWeek{background:var(--card);border:1px solid var(--line);color:var(--ink);box-shadow:0 1px 3px #0001}
+#undoShopping:disabled,#undoWeek:disabled{background:var(--card);opacity:.55}
+#undoShopping:not(:disabled):hover,#addShopping:hover,#undoWeek:not(:disabled):hover{background:var(--accent2)}
+#removedShopping{margin-top:18px;margin-bottom:12px}#removedShopping summary{color:var(--muted)}
+.shopping-source-popover{max-height:min(68dvh,460px);overflow:auto;overscroll-behavior:contain;max-width:min(340px,calc(100vw - 16px))}
+.shopping-source-popover h4{font-size:.75rem;color:var(--muted);font-weight:600;margin:12px 0 5px}
+.shopping-recipe-sources ul,.shopping-purchase-notes ul{list-style:none;padding:0;margin:0}
+.shopping-recipe-sources li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.shopping-recipe-link{border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:4px 0;cursor:pointer;min-height:32px}
+.shopping-recipe-sources a,.shopping-product-source a{color:var(--accent);white-space:nowrap;font-size:.8rem}
+.shopping-purchase-notes li{color:var(--muted);font-size:.8rem;line-height:1.4;margin:4px 0}
+.week-position{gap:2px;cursor:grab}.week-grip{display:grid;place-items:center}.week-position:active{cursor:grabbing}
+.week-slot.week-dragging>.week-row,.week-slot.week-dragging>.week-position{opacity:.16;box-shadow:none}
+.week-slot.week-dragging{border-radius:10px;outline:1px dashed var(--line);outline-offset:-1px}
+.week-drag-ghost{position:fixed!important;z-index:1000;pointer-events:none;opacity:.97;filter:drop-shadow(0 8px 16px #0003);transform:scale(1.015);transform-origin:center;will-change:top}
+.week-drag-ghost .week-row{background:var(--card);border-color:var(--accent)}
+.week-slot.week-drop-before::before,.week-slot.week-drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;border-radius:2px;background:var(--accent);z-index:3;pointer-events:none}
+.week-slot.week-drop-before::before{top:-5px}.week-slot.week-drop-after::after{bottom:-5px}
+@media(max-width:650px){#recipeGrid .meal-card{padding:10px!important;gap:6px;align-items:center}#recipeGrid .recipe-open{gap:8px}#recipeGrid .recipe-thumbnail{width:48px;height:48px;flex:none}#recipeGrid .meal-title{font-size:.88rem;line-height:1.3}.browse-card-actions{gap:3px}.browse-card-actions .add-meal{font-size:.77rem;padding-inline:7px!important;min-width:48px!important}.browse-card-actions .card-star{min-width:36px;min-height:44px;border-color:transparent;background:transparent;padding:0;font-size:1.25rem}.browse-card-actions .card-star[aria-pressed=true]{color:var(--accent);background:var(--accent2)}.dialog-actions{gap:8px;flex-wrap:wrap}.dialog-actions .portion{margin-left:auto}.week-row>.portion select{min-width:70px}}
+@media(prefers-reduced-motion:reduce){.week-drag-ghost{transform:none}}
 </style></head>
 <body><div class="scene" aria-hidden="true"><picture id="backgroundPicture"><source id="backgroundMobile" media="(max-width: 767px), (hover: none) and (pointer: coarse)" srcset="assets/winter-iphone.gif"><img id="backgroundImage" src="assets/winter-desktop.gif" alt="" decoding="async" fetchpriority="high"></picture></div><div id="authScreen" class="auth-screen" aria-labelledby="authTitle"><div class="auth-card"><h2 id="authTitle">Good meals. A simpler week.</h2><div id="authChoices" class="auth-choices"><button type="button" class="btn" id="chooseLogin">Log in</button><button type="button" class="btn secondary" id="chooseSignup">Sign up</button><button type="button" class="btn secondary" id="chooseGuest">Continue as guest</button></div><form id="authForm" class="auth-form" hidden><label>Username<input id="authUsername" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="40"></label><label>Password<span class="password-wrap"><input id="authPassword" type="password" autocomplete="current-password" required maxlength="256"><button type="button" id="revealPassword" class="reveal-password" aria-label="Show password" aria-pressed="false" title="Show password"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16"/></svg></button></span></label><label class="auth-remember"><input id="authRemember" type="checkbox"> Remember me</label><button type="submit" class="btn" id="authSubmit">Log in</button><button type="button" id="authBack" class="auth-back">Back</button></form><p id="authMessage" class="auth-error" role="alert" hidden></p></div></div><div id="welcome" class="welcome" hidden inert><div class="welcome-account"><span id="welcomeAccountName"></span><button type="button" id="welcomeLogout">Log out</button></div><div id="welcomeSync" class="small" hidden><button type="button" class="sync-cloud-button" data-sync-toggle aria-label="Cloud synchronization" aria-expanded="false"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path class="cloud-shape" d="M8 21a6.5 6.5 0 0 1-1-12.9 9 9 0 0 1 17.1 2.2A5.4 5.4 0 0 1 24 21Z"/><path class="cloud-warning" d="M16 10v4m0 3v.2"/></svg></button><div class="sync-popover" hidden><span data-sync-message role="status" aria-live="polite"></span> <button type="button" class="btn secondary" data-sync-retry hidden>Retry sync</button> <button type="button" class="btn secondary" data-sync-recovery hidden>Export recovery data</button></div></div><div class="welcome-actions" aria-label="Start planning"><button class="welcome-choice" id="startBrowse" disabled>Browse</button><button class="welcome-choice" id="startMealTree" disabled aria-pressed="false">Meal Tree</button><button class="welcome-choice" id="startPreset" disabled>Presets</button><p id="welcomeStatus" role="status" aria-live="polite"></p></div></div><div id="plannerApp" hidden inert><div class="layout"><dialog id="plannerSettings" class="settings-dialog" aria-labelledby="settingsTitle"><div class="settings-heading"><h2 id="settingsTitle">Settings</h2><button id="closeSettings" class="btn secondary" aria-label="Close settings">Close</button></div><button id="goHome" class="btn secondary home-button">Home</button><input id="mealTree" type="checkbox" hidden><button class="btn secondary" id="openGraveyard">Recipe graveyard</button><button type="button" id="openTutorial" class="tutorial-link">Tutorial <span aria-hidden="true">›</span></button><details class="setting-group"><summary>Account</summary><div class="auth-account"><strong id="accountName"></strong><button type="button" class="btn secondary" id="logout">Log out</button></div></details><details class="setting-group beta-options"><summary>Pricing and stores <span class="beta-badge">Beta testing</span></summary><div class="general-options"><label class="zipLabel">Pricing area<select id="zip" aria-label="ZIP code"></select></label><fieldset id="stores"><legend>Compare stores</legend></fieldset><p class="small">No selection compares all available stores.</p><label><input type="checkbox" id="groupByStore"> Group shopping by store</label><label><input type="checkbox" id="showPrices"> Show prices</label></div></details><details class="setting-group" id="generalOptions"><summary>General options</summary><div class="general-options"><label><input type="checkbox" id="checkedToBottom"> Move checked items to bottom</label><label><input type="checkbox" id="keepAwake"> Keep screen awake</label><p class="small" id="wakeStatus" role="status" hidden></p></div></details><details class="setting-group"><summary>Season</summary><fieldset class="season-options" aria-label="Color palette"><div class="season-grid"><label><input type="radio" name="theme" value="autumn"><span>Autumn</span></label><label><input type="radio" name="theme" value="winter"><span>Winter</span></label></div><div class="season-soon"><span class="season-banner">Coming soon</span><div class="season-grid"><label><input type="radio" name="theme" value="spring" disabled><span>Spring</span></label><label><input type="radio" name="theme" value="summer" disabled><span>Summer</span></label></div></div></fieldset></details><section id="tutorialPanel" hidden aria-label="Planner tutorial"><div class="tutorial-top"><button type="button" id="tutorialBack" class="btn secondary">Settings</button><span id="tutorialProgress" class="small"></span></div><h3 id="tutorialTitle" tabindex="-1"></h3><progress id="tutorialMeter" value="1" max="8" aria-label="Tutorial progress"></progress><p id="tutorialText"></p><div class="tutorial-example"><h4 id="tutorialExampleTitle"></h4><div id="tutorialExample"></div></div><p id="tutorialTip" class="small"></p><div class="tutorial-actions"><button type="button" id="tutorialPrev" class="btn secondary">Back</button><button type="button" id="tutorialNext" class="btn">Next</button></div></section></dialog><main class="shell"><header><div><h1 tabindex="-1">Good meals.<br>A simpler week.</h1></div><button id="openSettings" class="gear-button" aria-label="Open settings" aria-haspopup="dialog"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 3-.7 2.2-2 .9-2.1-.5-2 3.4 1.5 1.7v2.6L2.7 15l2 3.4 2.1-.5 2 .9.7 2.2h5l.7-2.2 2-.9 2.1.5 2-3.4-1.5-1.7v-2.6L21.3 9l-2-3.4-2.1.5-2-.9L14.5 3z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header>
 <div id="status" role="status" class="notice">Loading recipe data…</div><div id="plannerSync" class="small" hidden><button type="button" class="sync-cloud-button" data-sync-toggle aria-label="Cloud synchronization" aria-expanded="false"><svg viewBox="0 0 32 24" width="32" height="24" aria-hidden="true"><path class="cloud-shape" d="M8 21a6.5 6.5 0 0 1-1-12.9 9 9 0 0 1 17.1 2.2A5.4 5.4 0 0 1 24 21Z"/><path class="cloud-warning" d="M16 10v4m0 3v.2"/></svg></button><div class="sync-popover" hidden><span data-sync-message role="status" aria-live="polite"></span> <button type="button" class="btn secondary" data-sync-retry hidden>Retry sync</button> <button type="button" class="btn secondary" data-sync-recovery hidden>Export recovery data</button></div></div>
@@ -614,7 +645,7 @@ html.modal-scroll-lock{overflow:hidden;overscroll-behavior:none}html.modal-scrol
 <nav id="tabs" aria-label="Planner views"><span id="navIndicator" aria-hidden="true"></span><button data-tab="browse" class="active" aria-label="Recipes" title="Recipes"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v9H4zM2 11h2m16 0h2M3 7h18M9 4h6v3"/></svg><span class="visually-hidden">Recipes</span></button><button data-tab="meal-tree" id="treeTab" aria-label="Meal Tree" title="Meal Tree"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="8.5" width="6.2" height="7" rx="1.2"/><rect x="16.5" y="2" width="6" height="7" rx="1.2"/><rect x="16.5" y="15" width="6" height="7" rx="1.2"/><path d="M7.7 12h4V5.5h2.7M11.7 12v6.5h2.7" stroke-width="1.5"/><path d="m13 3.8 2.8 1.7L13 7.2zm0 13 2.8 1.7L13 20.2z" fill="currentColor" stroke="none"/></svg><span class="visually-hidden">Meal Tree</span></button><button data-tab="weekly" aria-label="Week's Meals" title="Week's Meals"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h13c6 0 0 14-1 16M6 3C1 3 1 8 5 8h2M6 3c5 3-3 12-3 16 0 4 5 4 5 0H5m3 3h11c4 0 4-5 0-5H6M9 7h8m-9 4h8m-9 4h8"/></svg><span class="visually-hidden">Week's Meals</span></button><button data-tab="shopping" aria-label="Shopping" title="Shopping"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l3 13h11l3-10H6M9 20h1m7 0h1"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="visually-hidden">Shopping</span></button></nav>
 <section id="browse" class="active"><div class="filters"><label class="search-label">Find your next meal <input type="search" id="search" placeholder="Recipe or ingredient"></label><button class="btn secondary" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">Filters <span id="filterBadge">0</span></button><div id="filterPanel" class="morph-panel" hidden><div class="morph-inner" id="filterInner"><div class="filter-switch" role="group" aria-label="Filter options"><button type="button" data-filter-pane="all" aria-pressed="true">All tags</button><button type="button" data-filter-pane="selected" aria-pressed="false">Selected</button></div><div data-pane="all"><fieldset id="tag"><legend class="visually-hidden">Recipe tags</legend></fieldset></div><div data-pane="selected" hidden><p class="filter-hint">Tap a selected tag to remove it.</p><div id="selectedTagChips"></div></div></div></div><label class="starred-filter"><input type="checkbox" id="starredOnly"> Starred</label><button id="resetFilters" class="btn secondary">Clear filters</button></div><p class="small" id="resultCount" role="status"></p><div class="grid" id="recipeGrid"></div></section>
 <section id="meal-tree"><div class="section-intro tree-intro"><h2>Meal Tree</h2><p>Build a meal family. Nothing is added to your week until you finish.</p><ol class="tree-steps" aria-label="Meal planning progress"><li data-tree-step="1"><span class="tree-step-number" aria-hidden="true">1</span><span class="tree-step-name">Mother</span></li><li data-tree-step="2"><span class="tree-step-number" aria-hidden="true">2</span><span class="tree-step-name">Daughters</span></li><li data-tree-step="3"><span class="tree-step-number" aria-hidden="true">3</span><span class="tree-step-name">Preparation</span></li><li data-tree-step="4"><span class="tree-step-number" aria-hidden="true">4</span><span class="tree-step-name">Review</span></li></ol></div><div id="treeGuide"></div><div class="tree-draft-bar"><p id="treeDraftSummary" role="status"></p><div class="tree-draft-actions"><button class="btn secondary" id="treeClear">Clear</button><button class="btn secondary" id="treeBack">Back</button><button class="btn" id="treeNext">Continue</button><button class="btn" id="treeCommit" hidden>Add to week</button></div></div><details id="treeOverview"><summary>View full graph</summary><div class="tree-overview-header"><p>Arrows point from mother to daughter. Scroll diagrams to follow every branch.</p><div class="tree-controls" aria-label="Graph zoom"><button class="btn secondary" id="treeZoomOut" aria-label="Zoom out meal tree">−</button><button class="btn secondary" id="treeZoomReset" aria-label="Reset meal tree zoom">100%</button><button class="btn secondary" id="treeZoomIn" aria-label="Zoom in meal tree">+</button></div></div><div class="tree-legend" aria-label="Relationship types"><span><i class="tree-legend-line direct"></i>Direct</span><span><i class="tree-legend-line strong"></i>Strong</span><span><i class="tree-legend-line conditional"></i>Conditional</span></div><div id="mealTreeGraph" class="tree-families"></div></details></section><section id="presets"><button class="btn secondary" data-go="weekly">Back to My Week</button><div class="section-intro"><h2>Your presets</h2></div><div class="grid" id="presetGrid"></div></section><section id="weekly"><div class="toolbar"><div><h2>My Week</h2><p id="weekSummary" class="small"></p></div><button class="btn" data-go="shopping">Open shopping list</button></div><div class="weekly-actions"><button class="btn secondary" data-go="presets">Load preset</button><button class="btn secondary" id="saveMealSet">Save as preset</button><button class="btn secondary" id="generateWeek">Surprise Me</button><button class="btn secondary" id="clear">Clear week</button><button type="button" class="shopping-icon-button" id="undoWeek" aria-label="Undo week change" title="Undo" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button></div><p class="week-hint">Drag numbers to reorder · Swipe left to remove</p><p id="weekActionStatus" role="status" aria-live="polite"></p><div id="weeklyGrid"></div></section>
-<section id="shopping"><div class="personal-shopping-heading"><h2>Shopping</h2><div class="shopping-actions"><div id="shoppingEditHeader" hidden></div><button type="button" id="undoShopping" class="shopping-icon-button" aria-label="Undo last shopping change" title="Undo" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button><button type="button" id="addShopping" class="shopping-icon-button" aria-expanded="false" aria-controls="customShoppingDetails" aria-label="Add shopping item" title="Add item"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div><p id="shoppingIngredientWarning" class="small ingredient-warning" role="status" hidden></p><p id="shoppingActionStatus" role="status" aria-live="polite"></p><div id="shoppingTotal" class="shopping-totals" hidden><div class="shopping-total-box"><span id="shoppingUseLabel">Week’s use subtotal</span><strong id="shoppingUseTotal">—</strong></div><div class="shopping-total-box"><span id="shoppingPurchaseLabel">Grocery store total</span><strong id="shoppingPurchaseTotal">—</strong></div></div><p class="personal-edit-hint" id="shoppingEditHint" hidden>Shopping changes apply to this meal and portion combination only. Reset restores the quantity calculated from your recipes.</p><p class="personal-edit-error" id="shoppingEditError" role="alert" hidden></p><details id="customShoppingDetails" class="custom-shopping-details"><summary class="visually-hidden">Add custom item</summary><form id="customShoppingForm"><label>Item<input id="customItemName" required maxlength="80" placeholder="e.g. Paper towels"></label><label>Quantity<input id="customItemQty" type="number" min="0.01" max="1000000000" step="any" value="1" required></label><label>Unit<input id="customItemUnit" maxlength="30" placeholder="each"></label><label>Total cost (optional)<input id="customItemCost" type="number" min="0" max="1000000000" step="0.01" placeholder="Unknown"></label><div class="custom-form-actions"><button type="button" id="cancelCustomShopping" class="btn secondary">Cancel</button><button type="submit" class="btn">Add item</button></div></form></details><details id="removedShopping" class="removed-shopping" hidden><summary>Removed items</summary><ul data-removed-list></ul></details><div id="shoppingList"></div></section>
+<section id="shopping"><div class="personal-shopping-heading"><h2>Shopping</h2><div class="shopping-actions"><div id="shoppingEditHeader" hidden></div><button type="button" id="undoShopping" class="shopping-icon-button" aria-label="Undo last shopping change" title="Undo" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg></button><button type="button" id="addShopping" class="shopping-icon-button" aria-expanded="false" aria-controls="customShoppingDetails" aria-label="Add shopping item" title="Add item"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div><p id="shoppingIngredientWarning" class="small ingredient-warning" role="status" hidden></p><p id="shoppingActionStatus" role="status" aria-live="polite"></p><div id="shoppingTotal" class="shopping-totals" hidden><div class="shopping-total-box"><span id="shoppingUseLabel">Week’s use subtotal</span><strong id="shoppingUseTotal">—</strong></div><div class="shopping-total-box"><span id="shoppingPurchaseLabel">Grocery store total</span><strong id="shoppingPurchaseTotal">—</strong></div></div><p class="personal-edit-hint" id="shoppingEditHint" hidden>Shopping changes apply to this meal and portion combination only. Reset restores the quantity calculated from your recipes.</p><p class="personal-edit-error" id="shoppingEditError" role="alert" hidden></p><details id="customShoppingDetails" class="custom-shopping-details"><summary class="visually-hidden">Add custom item</summary><form id="customShoppingForm"><label>Item<input id="customItemName" required maxlength="80" placeholder="e.g. Paper towels"></label><label>Quantity<input id="customItemQty" type="number" min="0.01" max="1000000000" step="any" value="1" required></label><label>Unit<input id="customItemUnit" maxlength="30" placeholder="each"></label><label>Total cost (optional)<input id="customItemCost" type="number" min="0" max="1000000000" step="0.01" placeholder="Unknown"></label><div class="custom-form-actions"><button type="button" id="cancelCustomShopping" class="btn secondary">Cancel</button><button type="submit" class="btn">Add item</button></div></form></details><div id="shoppingList"></div><details id="removedShopping" class="removed-shopping" hidden><summary>Removed items</summary><ul data-removed-list></ul></details></section>
 <section id="graveyard"><button class="btn secondary" id="backFromGraveyard">Back to recipes</button><div class="section-intro"><h2>Recipe graveyard</h2></div><div class="grid" id="graveyardGrid"></div></section>
 <details class="settings" hidden><summary>Load updated JSON files</summary><p>For a downloaded copy opened directly, choose both generated JSON files here. On GitHub Pages, files load automatically.</p><label>Recipes JSON <input type="file" id="recipeFile" accept=".json"></label><br><label>Prices JSON <input type="file" id="priceFile" accept=".json"></label><br><label>Conversion JSON (optional replacement) <input type="file" id="conversionFile" accept=".json"></label><button class="btn" id="loadFiles">Load data</button></details>
 </main></div><div class="plan-dock" aria-label="Your weekly plan"><div class="plan-dock-inner"><div class="plan-dock-copy"><strong id="dockCount">Your week starts here</strong><p id="dockCost">Add a recipe to build your plan.</p></div><div class="dock-actions"><button class="btn secondary" data-go="weekly">View plan</button><button class="btn" data-go="shopping">Shop</button></div></div></div><div id="selectionFeedback" class="feedback" hidden><span id="feedbackText" role="status" aria-live="polite"></span><button data-undo>Undo</button><button data-dismiss-feedback aria-label="Dismiss confirmation">Close</button></div>
@@ -765,24 +796,113 @@ function convertAmount(quantity,from,to,foodId,table){
  }
  return result?{quantity:quantity*result.factor,estimated:result.estimated}:null;
 }
+// v4.5.12: recipe Food IDs remain immutable. Canonical purchase IDs are the
+// existing retail-priced food IDs, except P_RAW_BACON (no raw price is recorded).
+// Do not use these purchase substitutions for nutrition or preparation transfers.
+const purchaseRules=Object.freeze({
+ F0022:{id:'F0027',factor:.70,note:'Bone-in breast to boneless breast (estimated edible yield)'},
+ F0023:{id:'F0029',factor:.57,note:'Drumstick to boneless thigh (estimated edible yield)'},
+ F0024:{id:'F0027',factor:.60,note:'Mixed bone-in chicken to boneless breast (estimated edible yield)'},
+ F0025:{id:'F0029',factor:.50,note:'Bone-in thigh to boneless thigh (estimated edible yield)'},
+ F0026:{id:'F0027'},F0028:{id:'F0027'},F0048:{id:'F0027'},F0052:{id:'F0027',note:'Cut breast into tenders'},
+ F0050:{id:'F0029',factor:.54,note:'Leg to boneless thigh (estimated edible yield)'},
+ F0051:{id:'F0027',note:'Mixed chicken to boneless breast; unspecified cuts estimated',factor:.60},
+ F0053:{id:'F0029',note:'Generic thigh to boneless thigh; assumed boneless unless recipe specifies bone-in'},
+ F0064:{id:'F0027',factor:1/.75,note:'Cooked chicken to raw breast (estimated cooking yield)'},
+ F0137:{id:'F0027',note:'Grind or mince breast for ground chicken'},
+ F0292:{id:'F0027',factor:.60,note:'Whole chicken to boneless breast (estimated edible yield; no carcass for stock)'},
+ F0263:{id:'F0198'},F0031:{id:'F0167'},F0042:{id:'F0220'},F0060:{id:'F0123'},F0283:{id:'F0061'},
+ F0210:{id:'F0124'},F0212:{id:'F0211'},F0037:{id:'F0089'},F0290:{id:'F0171'},F0190:{id:'F0103'},
+ F0038:{id:'F0189'},F0281:{id:'F0189'},F0204:{id:'F0205'},F0215:{id:'F0299'},F0285:{id:'F0299'},F0132:{id:'F0156',note:'Use Kalamata olives when suitable'},
+ F0162:{id:'F0161',kind:'juice',yieldMl:45,wholeGrams:120,note:'Juice fresh lemons; assumed 45 mL juice per lemon'},
+ F0164:{id:'F0161',note:'Cut lemon into wedges; unspecified quantity remains unspecified'},
+ F0170:{id:'F0169',kind:'juice',yieldMl:30,wholeGrams:67,note:'Juice fresh limes; assumed 30 mL juice per lime'},
+ F0195:{id:'F0194',kind:'zest',note:'Zest fresh orange; assumed 1 tbsp per orange, at least one per stated whole-orange requirement'},
+ F0019:{id:'F0020',note:'Grind peppercorns'},F0136:{id:'F0002',note:'Grind allspice berries'},
+ F0039:{id:'F0040',factor:1/.75,note:'Shell and grind cardamom pods (estimated 75% seed yield)'},
+ F0229:{id:'F0220',note:'Roast raw cashews'},
+ F0066:{id:'F0154',factor:1/2.7,note:'Cook dry jasmine rice (estimated cooked-to-dry mass ratio 2.7)'},
+ F0067:{id:'F0171',factor:1/2.7,note:'Cook dry long-grain rice (estimated cooked-to-dry mass ratio 2.7)'},
+ F0070:{id:'F0171',factor:1/2.7,note:'Cook dry white rice (estimated cooked-to-dry mass ratio 2.7)'},
+ F0068:{id:'F0196',factor:1/3.07,note:'Cook dry orzo (USDA Food Buying Guide: about 3.07 lb cooked per lb dry)'},
+ F0065:{id:'F0071',note:'Cook fresh corn'},F0062:{id:'P_RAW_BACON',kind:'bacon',note:'One raw slice per cooked slice; raw bacon price unavailable'},
+ F0228:{id:'F0221',note:'Roast fresh red bell pepper'},F0232:{id:'F0221',note:'Roast fresh red bell pepper'}
+});
+// USDA AMS standard raw bone-in yields: whole legs 54% boneless parts,
+// thighs 50%, drums 57%. Other factors are editable household estimates.
+// https://www.ams.usda.gov/sites/default/files/media/QAD%20635%20-%20Standard%20Yield.pdf
+// https://foodbuyingguide.fns.usda.gov/files/Reports/USDA_FBG_Section4_GrainsYieldTable.pdf
+// Explicit fallback for items without an existing per-count conversion; values
+// are approximate household planning weights, not measured package weights.
+const purchaseCountGrams=Object.freeze({F0002:.15,F0040:.20,F0071:90,F0228:150,F0232:150,F0292:1800});
+function purchaseIdentity(foodId){return purchaseRules[foodId]?.id||foodId;}
+function purchaseConvert(q,from,to,id,table){
+ const actual=convertAmount(q,from,to,id,table);if(actual)return actual;
+ const g=purchaseCountGrams[id],a=normalizeUnit(from),b=normalizeUnit(to);
+ if(g&&a==='count'){const c=convertAmount(q*g,'g',to,id,table);if(c)return {...c,estimated:true};}
+ if(g&&b==='count'){const c=convertAmount(q,from,'g',id,table);if(c)return {quantity:c.quantity/g,estimated:true};}
+ return null;
+}
+function purchaseIngredient(i,recipe,portions,data,foodNames){
+ const sourceId=i.foodId,rule=purchaseRules[sourceId],foodId=purchaseIdentity(sourceId),sourceName=foodNames.get(sourceId),name=foodId==='F0027'?'Chicken breast':foodId==='F0029'?'Chicken thighs':foodId==='P_RAW_BACON'?'Raw bacon':foodNames.get(foodId)||sourceName;
+ const optional=/optional/i.test(i.use||''),known=numeric(i.quantity)||(i.quantity===0&&numeric(i.quantityMax));
+ const q=known?Math.max(i.quantity,numeric(i.quantityMax)?i.quantityMax:0)*scaleFor(recipe||{id:i.recipeId},portions):null;
+ const base={foodId,name,optional,sourceFoodIds:[sourceId],notes:[i.sourceIngredient||i.note||''],purchaseNotes:rule?.note?[rule.note]:[],recipes:new Set([i.recipeId]),estimatedConversion:false};
+ if(q===null)return {...base,dimension:'unknown',unit:'',quantity:null};
+ const [dimension,factor]=unit(i.unit);let amount=null,estimated=false;
+ if(rule?.kind==='bacon'&&normalizeUnit(i.unit)==='slice')return {...base,dimension:'unit:slice',unit:'slice',quantity:q,estimatedConversion:true};
+ if(rule?.kind==='juice'){
+  const ml=convertAmount(q,i.unit,'ml',sourceId,data.conversions);if(ml){amount=ml.quantity/rule.yieldMl*rule.wholeGrams;estimated=true;}
+ }else if(rule?.kind==='zest'){
+  const tbsp=convertAmount(q,i.unit,'tbsp',sourceId,data.conversions);if(tbsp){const statedWhole=/from\s+1\s+orange/i.test(i.sourceIngredient||'');amount=Math.max(tbsp.quantity,statedWhole?scaleFor(recipe,portions):0)*140;estimated=true;}
+ }else{
+  // Existing recipe-specific density/count estimates are preferable to the canonical product's density.
+  const mass=purchaseConvert(q,i.unit,'g',sourceId,data.conversions);
+  if(mass){amount=mass.quantity;estimated=mass.estimated;
+   // If the original source gives a package weight for a counted chicken cut,
+   // use that weight rather than the generic per-piece database estimate.
+   if(dimension==='count'&&/^F00(?:22|25|48|51|53)$/.test(sourceId)){
+    const text=i.sourceIngredient||'',m=text.match(/(?:about\s+)?(\d+(?:\.\d+)?)\s*(?:pounds?|lbs?\.?|[- ]pound)\b/i);
+    if(m&&i.quantity>0&&!(/thighs/i.test(text)&&/drumsticks/i.test(text))){amount=Number(m[1])*453.59237*q/i.quantity;estimated=/about/i.test(text);}
+   }
+  }else if(sourceId==='F0051'&&dimension==='count'){amount=q*1800;estimated=true;}
+  else if(rule&&dimension==='count'){
+   const fallback=purchaseConvert(q,i.unit,'g',foodId,data.conversions);if(fallback){amount=fallback.quantity;estimated=true;}
+  }
+  if(amount!==null&&rule?.factor){amount*=rule.factor;estimated=true;}
+  if(amount!==null&&sourceId==='F0053'){if(/bone[- ]in/i.test(i.sourceIngredient||'')){amount*=.50;estimated=true;}else if(dimension==='count'&&!/\d+(?:\.\d+)?\s*(?:pounds?|lbs?\.?)\b/i.test(i.sourceIngredient||'')){amount=q*120;estimated=true;}}
+  if(amount!==null&&sourceId==='F0194'&&dimension==='volume'){amount/=.73;estimated=true;base.purchaseNotes.push('Orange slices converted to whole fruit using estimated 73% edible yield');}
+ }
+ if(amount!==null&&Number.isFinite(amount))return {...base,dimension:'mass',unit:'g',quantity:amount,estimatedConversion:estimated};
+ // Never silently compare incompatible units or invent a yield. Keep that quantity
+ // visible, with no price when a compatible retail package cannot be converted.
+ if(rule&&rule.factor&&dimension!=='mass')base.purchaseNotes.push('A compatible yield conversion is unavailable; review this amount manually');
+ return {...base,dimension,unit:dimension==='mass'?'g':dimension==='volume'?'ml':dimension==='count'?'count':i.unit,quantity:q*factor,estimatedConversion:!!rule};
+}
 function aggregate(data,ids,portions={}){
  if(!data.conversions)return aggregateLegacy(data,ids,portions);
- const groups=new Map();
- for(const item of aggregateLegacy(data,ids,portions)){
-  const converted=item.quantity===null?null:convertAmount(item.quantity,item.unit,'g',item.foodId,data.conversions);
-  const mapped=converted?{...item,quantity:converted.quantity,dimension:'mass',unit:'g',estimatedConversion:converted.estimated}:item;
-  const key=JSON.stringify([mapped.foodId,mapped.dimension,mapped.optional,mapped.quantity===null?mapped.key:'known']);
-  if(!groups.has(key))groups.set(key,{...mapped,key,notes:[],recipes:new Set(),quantity:mapped.quantity===null?null:0});
-  const g=groups.get(key);if(mapped.quantity!==null)g.quantity+=mapped.quantity;g.estimatedConversion=!!(g.estimatedConversion||mapped.estimatedConversion);g.notes.push(...mapped.notes);mapped.recipes.forEach(id=>g.recipes.add(id));
+ const groups=new Map(),selected=new Set(ids),foodNames=new Map(data.foods.map(f=>[f.id,f.name])),recipes=new Map(data.recipes.map(r=>[r.id,r]));
+ for(const i of data.ingredients){
+  if(!selected.has(i.recipeId)||foodNames.get(i.foodId)?.trim().toLowerCase()==='water'||i.quantity===0&&!(i.quantityMax>0))continue;
+  const item=purchaseIngredient(i,recipes.get(i.recipeId),portions,data,foodNames);
+  // Retain the original key for unchanged foods, including legacy unspecified rows.
+  // Mapped unspecified ingredients share a separate row rather than being priced as zero.
+  const changed=item.foodId!==i.foodId||Object.values(purchaseRules).some(r=>r.id===item.foodId);
+  const rawKey=JSON.stringify([i.foodId,unit(i.unit)[0],item.optional,i.id]);
+  const key=JSON.stringify([item.foodId,item.quantity===null?(changed?'unknown':unit(i.unit)[0]):item.dimension,item.optional,item.quantity===null?(changed?'purchase-v1:unspecified':rawKey):(changed?'purchase-v1:known':'known')]);
+  if(!groups.has(key))groups.set(key,{...item,key,notes:[],purchaseNotes:[],sourceFoodIds:[],recipes:new Set(),quantity:item.quantity===null?null:0});
+  const g=groups.get(key);if(item.quantity!==null)g.quantity+=item.quantity;
+  g.estimatedConversion=!!(g.estimatedConversion||item.estimatedConversion);g.notes.push(...item.notes);g.purchaseNotes.push(...item.purchaseNotes);g.sourceFoodIds.push(...item.sourceFoodIds);item.recipes.forEach(id=>g.recipes.add(id));
  }
- return [...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));
+ return [...groups.values()].map(i=>({...i,sourceFoodIds:[...new Set(i.sourceFoodIds)],purchaseNotes:[...new Set(i.purchaseNotes)]})).sort((a,b)=>a.name.localeCompare(b.name));
 }
 function priceItem(item,prices,stores=[],conversions){
  if(!conversions)return priceItemLegacy(item,prices,stores);
  if(item.optional)return {...item,offer:null,reason:'Optional ingredient excluded'};
+ if(item.foodId==='P_RAW_BACON')return {...item,offer:null,reason:'Raw bacon price unavailable'};
  if(item.quantity===null)return {...item,offer:null,reason:'Recipe quantity is unspecified'};
  const candidates=prices.filter(p=>p.foodId===item.foodId&&(!stores.length||stores.includes(p.storeId))&&numeric(p.quantity)&&Number.isFinite(p.price)&&p.price>=0);
- const offers=candidates.flatMap(p=>{const c=convertAmount(p.quantity,p.unit,item.unit,item.foodId,conversions);if(!c||!(c.quantity>0))return [];const packages=Math.ceil(item.quantity/c.quantity-1e-10);return [{...p,packages,purchaseCost:packages*p.price,useCost:item.quantity/c.quantity*p.price,estimatedConversion:!!(c.estimated||item.estimatedConversion)}];}).sort((a,b)=>a.purchaseCost-b.purchaseCost||a.useCost-b.useCost||String(b.checkedAt).localeCompare(String(a.checkedAt)));
+ const offers=candidates.flatMap(p=>{const c=purchaseConvert(p.quantity,p.unit,item.unit,item.foodId,conversions);if(!c||!(c.quantity>0))return [];const packages=Math.ceil(item.quantity/c.quantity-1e-10);return [{...p,packages,purchaseCost:packages*p.price,useCost:item.quantity/c.quantity*p.price,estimatedConversion:!!(c.estimated||item.estimatedConversion)}];}).sort((a,b)=>a.purchaseCost-b.purchaseCost||a.useCost-b.useCost||String(b.checkedAt).localeCompare(String(a.checkedAt)));
  return {...item,offer:offers[0]||null,reason:offers.length?'':candidates.length?'Package size or ingredient conversion needed':'No price for the selected stores'};
 }
 
@@ -794,7 +914,7 @@ function shoppingGroups(items,foods,state){
  const categoryOrder=['fruit','vegetable','grain','protein','spice','misc'];
  const labels={fruit:'Fruit',vegetable:'Vegetables',grain:'Grains',protein:'Protein',spice:'Spices',misc:'Miscellaneous'};
  for(const item of items){
-  const category=foodCategory(byId.get(item.foodId));
+  const category=item.foodId==='P_RAW_BACON'?'protein':foodCategory(byId.get(item.foodId));
   const key=byStore?(item.optional?'Optional':item.quantity===0?'No purchase needed':item.offer?.chain||'Unassigned store'):category;
   if(!groups.has(key))groups.set(key,{key,name:byStore?key:labels[key],category:byStore?null:category,rows:[]});
   groups.get(key).rows.push(item);
@@ -869,12 +989,14 @@ function preparationRows(data,state,recipe){
 }
 
 function shoppingDisplayAmount(item,data,state){
+ if(item.quantity===null)return {quantity:null,unit:item.unit||'',estimated:!!item.estimatedConversion};
  const originals=data.ingredients.filter(i=>i.foodId===item.foodId&&state.selected.includes(i.recipeId)&&/optional/i.test(i.use||'')===item.optional);
  const dimensions=new Set(originals.map(i=>unit(i.unit)[0]));
- const source=dimensions.size===1&&originals.length?originals[0].unit:item.unit;
+ const consolidated=item.sourceFoodIds?.some(id=>id!==item.foodId)||item.purchaseNotes?.length;
+ const source=!consolidated&&dimensions.size===1&&originals.length?originals[0].unit:item.unit;
  const converted=convertAmount(item.quantity,item.unit,source,item.foodId,data.conversions);
  const result=displayAmount(converted?converted.quantity:item.quantity,converted?source:item.unit,item.foodId,data.conversions);
- return {...result,estimated:result.estimated||!!(item.estimatedConversion&&dimensions.size!==1)};
+ return {...result,estimated:result.estimated||!!item.estimatedConversion};
 }
 
 function newTreeDraft(){return {motherId:null,daughters:[],portions:{},prepTransfers:[],step:1,search:''};}
@@ -893,7 +1015,9 @@ function commitTreeDraft(data,state,draft){
  for(const id of ids){const recipe=live.get(id),existing=state.selected.includes(id)?state.portions[id]??(recipe.servings>0?recipe.servings:1):0;state.portions[id]=Math.max(existing,planned[id]);}
  state.selected=[...new Set([...state.selected,...ids])];
  const daughterIngredients=new Set(data.ingredients.filter(i=>daughters.includes(i.recipeId)).map(i=>i.id));
- state.prepTransfers=[...(state.prepTransfers||[]).filter(t=>!daughterIngredients.has(t.ingredientId)),...transfers];
+ const markers=data.transformations.edges.filter(e=>e.parent_id===draft.motherId&&daughters.includes(e.daughter_id)).map(e=>({edgeId:e.id,ingredientId:'@tree-edge:'+e.id}));
+ const replaced=new Set(markers.map(m=>m.ingredientId));
+ state.prepTransfers=[...(state.prepTransfers||[]).filter(t=>!daughterIngredients.has(t.ingredientId)&&!replaced.has(t.ingredientId)),...transfers,...markers];
  return ids.length;
 }
 
@@ -2531,13 +2655,19 @@ function restoreMealTree(){
  const enabled=state?.mealTree??false;
  $('#mealTree').checked=enabled;$('#treeTab').hidden=false;$('#startMealTree').setAttribute('aria-pressed',String(enabled));
 }
-function portionControl(r){return `<label class="portion">${r.servings>0?'Servings':'Batches'} <input type="number" min="0.25" max="1000" step="0.25" data-portion="${esc(r.id)}" aria-label="${r.servings>0?'Servings':'Batches'} for ${esc(r.name)}" value="${state.portions[r.id]??(r.servings>0?r.servings:1)}"></label>`;}
+function portionOptions(recipe,value){
+ const base=recipe.servings>0?recipe.servings:1,limit=Math.min(30,Math.floor(1000/base)),choices=Array.from({length:limit},(_,i)=>base*(i+1));
+ if(Number.isFinite(value)&&value>0&&!choices.includes(value))choices.push(value);
+ return choices.sort((a,b)=>a-b).map(n=>`<option value="${esc(n)}" ${n===value?'selected':''}>${esc(n)}${Number.isInteger(n/base)?' ('+n/base+'×)':' (saved)'}</option>`).join('');
+}
+function portionControl(r){const value=state.portions[r.id]??(r.servings>0?r.servings:1);return `<label class="portion">${r.servings>0?'Servings':'Batches'} <select data-portion="${esc(r.id)}" aria-label="${r.servings>0?'Servings':'Batches'} for ${esc(r.name)}">${portionOptions(r,value)}</select></label>`;}
+function starButton(r){const starred=state.favorites.includes(r.id);return `<button type="button" class="btn secondary card-star" data-star="${esc(r.id)}" aria-pressed="${starred}" aria-label="${starred?'Unstar':'Star'} ${esc(r.name)}" title="${starred?'Unstar':'Star'}">${starred?'★':'☆'}</button>`;}
 function thumbnail(r){return `<img class="recipe-thumbnail" src="images/${encodeURIComponent(r.id)}.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">`;}
-function cards(list){return list.length?list.map(r=>`<article data-recipe="${esc(r.id)}" class="card meal-card ${state.selected.includes(r.id)?'selected':''}"><button class="recipe-open" data-preview="${esc(r.id)}">${thumbnail(r)}<span><span class="meal-title">${esc(presetRecipeName(r))}</span><span class="meta">${r.prepMinutes==null?'':`Prep ${esc(r.prepMinutes)} min`}</span></span></button>${state.graveyard.includes(r.id)?`<button class="btn secondary" data-resurrect="${esc(r.id)}">Resurrect</button>`:`<button class="btn secondary add-meal" data-add="${esc(r.id)}" aria-pressed="${state.selected.includes(r.id)}" aria-label="${state.selected.includes(r.id)?'Remove':'Add'} ${esc(r.name)}">${state.selected.includes(r.id)?'Remove':'Add'}</button>`}</article>`).join(''):'<div class="empty">No matching recipes. <button class="btn secondary" data-reset-search>Clear filters</button></div>';}
+function cards(list){return list.length?list.map(r=>`<article data-recipe="${esc(r.id)}" class="card meal-card ${state.selected.includes(r.id)?'selected':''}"><button class="recipe-open" data-preview="${esc(r.id)}">${thumbnail(r)}<span><span class="meal-title">${esc(presetRecipeName(r))}</span><span class="meta">${r.prepMinutes==null?'':`Prep ${esc(r.prepMinutes)} min`}</span></span></button><div class="browse-card-actions">${state.graveyard.includes(r.id)?`<button class="btn secondary" data-resurrect="${esc(r.id)}">Resurrect</button>`:`<button class="btn secondary add-meal" data-add="${esc(r.id)}" aria-pressed="${state.selected.includes(r.id)}" aria-label="${state.selected.includes(r.id)?'Remove':'Add'} ${esc(r.name)}">${state.selected.includes(r.id)?'Remove':'Add'}</button>`}${state.graveyard.includes(r.id)?'':starButton(r)}</div></article>`).join(''):'<div class="empty">No matching recipes. <button class="btn secondary" data-reset-search>Clear filters</button></div>';}
 function browseResults(){return filterRecipes(data,state.search,state.tags,state).filter(r=>!state.starredOnly||state.favorites.includes(r.id));}
 function weekEdges(){
- const selected=new Set(state.selected),active=new Set(activeTransfers(personalData(),state).map(t=>t.edge.id));
- return (data.transformations?.edges||[]).filter(e=>selected.has(e.parent_id)&&selected.has(e.daughter_id)&&!state.graveyard.includes(e.parent_id)&&!state.graveyard.includes(e.daughter_id)).map(e=>({...e,required:active.has(e.id)}));
+ const selected=new Set(state.selected),active=new Set(activeTransfers(personalData(),state).map(t=>t.edge.id)),treeLinks=new Set((state.prepTransfers||[]).filter(t=>t.ingredientId==='@tree-edge:'+t.edgeId).map(t=>t.edgeId));
+ return (data.transformations?.edges||[]).filter(e=>(treeLinks.has(e.id)||active.has(e.id))&&selected.has(e.parent_id)&&selected.has(e.daughter_id)&&!state.graveyard.includes(e.parent_id)&&!state.graveyard.includes(e.daughter_id)).map(e=>({...e,required:active.has(e.id)}));
 }
 function cookingOrder(ids,edges){
  const result=[],remaining=[...ids];
@@ -2547,8 +2677,8 @@ function weekOrder(){return cookingOrder(state.selected.filter(id=>!state.gravey
 function missingIngredients(){const known=new Set(data.ingredients.map(i=>i.recipeId));return state.selected.filter(id=>!known.has(id)).map(id=>data.recipes.find(r=>r.id===id)).filter(Boolean);}
 function weeklyCards(){const order=weekOrder(),edges=weekEdges();if(!order.length)return '<div class="empty">Your week is empty. <button class="btn" data-go="browse">Choose meals</button></div>';
  return '<div class="week-schedule"><svg class="week-connections" aria-hidden="true"></svg>'+order.map((id,index)=>{
- const r=data.recipes.find(r=>r.id===id),incoming=edges.filter(e=>e.daughter_id===id),names=incoming.map(e=>`${e.required?'Prepared with':'Possible reuse from'} ${presetRecipeName(data.recipes.find(r=>r.id===e.parent_id))}`);
- return `<div class="week-slot" data-week-id="${esc(id)}"><button type="button" class="week-position" data-week-handle="${esc(id)}" aria-label="Meal ${index+1}: ${esc(r.name)}. Drag to reorder, or use up and down arrow keys. Delete removes meal." title="Drag to reorder; arrow keys move; Delete removes">${index+1}<span aria-hidden="true">⠿</span></button><article class="card week-row" data-week-swipe="${esc(id)}" tabindex="0" aria-label="${esc(r.name)}; swipe left or press Delete to remove"><button class="recipe-open" data-preview="${esc(r.id)}">${thumbnail(r)}<span><span class="meal-title">${esc(presetRecipeName(r))}</span>${names.length?`<span class="small week-relation">${esc(names.join(' · '))}</span>`:''}${!data.ingredients.some(i=>i.recipeId===id)?'<span class="small week-relation">Ingredients unavailable</span>':''}</span></button>${portionControl(r)}</article></div>`;
+ const r=data.recipes.find(r=>r.id===id),incoming=edges.filter(e=>e.daughter_id===id),names=incoming.map(e=>`${e.required?'Prepared with':'Meal tree: from'} ${presetRecipeName(data.recipes.find(r=>r.id===e.parent_id))}`);
+ return `<div class="week-slot" data-week-id="${esc(id)}"><button type="button" class="week-position" data-week-handle="${esc(id)}" aria-label="Meal ${index+1}: ${esc(r.name)}. Drag to reorder, or use up and down arrow keys. Delete removes meal." title="Drag to reorder; arrow keys move; Delete removes">${index+1}<span class="week-grip" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><circle cx="4" cy="2" r="1"/><circle cx="8" cy="2" r="1"/><circle cx="4" cy="6" r="1"/><circle cx="8" cy="6" r="1"/><circle cx="4" cy="10" r="1"/><circle cx="8" cy="10" r="1"/></svg></span></button><article class="card week-row" data-week-swipe="${esc(id)}" tabindex="0" aria-label="${esc(r.name)}; swipe left or press Delete to remove"><button class="recipe-open" data-preview="${esc(r.id)}">${thumbnail(r)}<span><span class="meal-title">${esc(presetRecipeName(r))}</span>${names.length?`<span class="small week-relation">${esc(names.join(' · '))}</span>`:''}${!data.ingredients.some(i=>i.recipeId===id)?'<span class="small week-relation">Ingredients unavailable</span>':''}</span></button>${portionControl(r)}</article></div>`;
  }).join('')+'</div>';
 }
 function drawWeekConnections(){
@@ -2583,11 +2713,12 @@ function customItems(){
  });
 }
 function allRecipeShopping(){const original=new Map(aggregate(data,state.selected,state.portions).map(i=>[i.key,i]));return shopping(personalData(),state,zip,shoppingOverrides()).map(i=>({...i,recipeQuantityEdited:!original.has(i.key)||!sameAmount(i.baseQuantity,original.get(i.key).quantity)}));}
-function removedShopping(){const overrides=shoppingOverrides();return allRecipeShopping().filter(i=>Object.hasOwn(overrides,removalPrefix+i.key));}
+function customIsRemoved(i){return Object.hasOwn(personalEdits.shopping[customShoppingPlan]||{},removalPrefix+i.key);}
+function removedShopping(){const overrides=shoppingOverrides();return allRecipeShopping().filter(i=>Object.hasOwn(overrides,removalPrefix+i.key)).concat(customItems().filter(customIsRemoved));}
 function currentShopping(){
  const signature=JSON.stringify([state.selected,state.portions,state.stores,zip]);
  if(shoppingMemo.data!==data||shoppingMemo.edits!==personalEdits||shoppingMemo.signature!==signature){
-  const overrides=shoppingOverrides(),items=allRecipeShopping().filter(i=>!Object.hasOwn(overrides,removalPrefix+i.key)).concat(customItems());
+  const overrides=shoppingOverrides(),items=allRecipeShopping().filter(i=>!Object.hasOwn(overrides,removalPrefix+i.key)).concat(customItems().filter(i=>!customIsRemoved(i)));
   shoppingMemo={data,edits:personalEdits,signature,items};
  }return shoppingMemo.items;
 }
@@ -2615,7 +2746,7 @@ function undoShoppingAction(){
  try{savePersonal(next);}catch(e){shoppingFeedback(e.message);return;}}
  dropUndo('shopping');render();shoppingFeedback('Shopping change undone.');
 }
-function undoWeekAction(){const u=historyFor('week').at(-1);if(!u||editSession)return;if(!syncEqual(state.selected,u.after)||u.beforeTransfers&&!syncEqual(state.prepTransfers,u.afterTransfers)||u.beforeChecked&&(zip!==u.zip||!syncEqual(state.checked,u.afterChecked))){dropUndo('week');weekFeedback('Week changed elsewhere; skipped that undo.');return;}state.selected=[...u.before];if(u.beforeTransfers)state.prepTransfers=u.beforeTransfers.map(t=>({...t}));if(u.beforeChecked)state.checked={...u.beforeChecked};save();dropUndo('week');dismissFeedback();render();updatePreview();weekFeedback('Week change undone.');}
+function undoWeekAction(){const u=historyFor('week').at(-1);if(!u||editSession)return;if(!syncEqual(state.selected,u.after)||u.beforeTransfers&&!syncEqual(state.prepTransfers,u.afterTransfers)||u.beforePortions&&!syncEqual(state.portions,u.afterPortions)||u.beforeChecked&&(zip!==u.zip||!syncEqual(state.checked,u.afterChecked))){dropUndo('week');weekFeedback('Week changed elsewhere; skipped that undo.');return;}state.selected=[...u.before];if(u.beforeTransfers)state.prepTransfers=u.beforeTransfers.map(t=>({...t}));if(u.beforeChecked)state.checked={...u.beforeChecked};if(u.beforePortions)state.portions={...u.beforePortions};save();dropUndo('week');dismissFeedback();render();updatePreview();weekFeedback('Week change undone.');}
 $('#undoWeek').onclick=undoWeekAction;
 
 function shoppingFeedback(message){const el=$('#shoppingActionStatus');el.textContent=message;clearTimeout(shoppingFeedback.timer);shoppingFeedback.timer=setTimeout(()=>{el.textContent='';},3500);}
@@ -2623,7 +2754,7 @@ $('#undoShopping').onclick=undoShoppingAction;
 function changeShopping(item,restore=false){
  if(!state||!item||editSession)return;
  const next=JSON.parse(JSON.stringify(personalEdits)),plan=item.custom?customShoppingPlan:personalPlanKey(data,state),entries={...(next.shopping[plan]||{})};
- if(item.custom)delete entries[item.key];else if(restore)delete entries[removalPrefix+item.key];else entries[removalPrefix+item.key]={quantity:0,unit:'removed'};
+ if(restore)delete entries[removalPrefix+item.key];else entries[removalPrefix+item.key]={quantity:0,unit:'removed'};
  if(Object.keys(entries).length)next.shopping[plan]=entries;else delete next.shopping[plan];
  try{commitShoppingEdit(next,plan);render();shoppingFeedback(restore?'Item restored.':'Item removed.');}catch(e){shoppingFeedback(e.message);}
 }
@@ -2646,7 +2777,7 @@ let previewId=null,previewOpener=null;
 function openPreview(id,opener){
  if(!activeAccount||!state)return;const r=data.recipes.find(r=>r.id===id);if(!r)return;previewId=id;previewOpener=opener;
  $('#previewTitle').textContent=r.name;const foods=new Map(data.foods.map(f=>[f.id,f.name]));
- $('#previewBody').innerHTML=`${thumbnail(r)}<p class="preview-note">${r.prepMinutes==null?'':`Prep ${esc(r.prepMinutes)} min · `}${r.cookMinutes==null?'':`Cook ${esc(r.cookMinutes)} min`}</p><div class="dialog-actions"><button id="previewSelect" class="btn"></button>${portionControl(r)}<button id="previewStar" class="btn secondary" data-star="${esc(r.id)}"></button></div><div class="tags">${recipeTags(data,r,state).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${editableRecipeSection(r,'ingredients','Ingredients','<ul id="previewIngredients"></ul>')}${editableRecipeSection(r,'method','Method',methodMarkup(r))}${macroSection(r)}<p class="small">${esc(r.notes||'')}</p><div class="preview-footer"><span class="preview-source">${safeLink(r.sourceUrl,sourceSite(r.sourceUrl))}</span><button class="btn secondary grave-button" data-bury="${esc(r.id)}" title="Send recipe to graveyard" aria-label="Send ${esc(r.name)} to the recipe graveyard"><svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h6v1h2v2h1v10h1v2H1v-2h1V4h1V2h2z"/><path fill="var(--card)" d="M7 4h2v2h2v2H9v4H7V8H5V6h2z"/></svg></button></div>`;
+ $('#previewBody').innerHTML=`${thumbnail(r)}<p class="preview-note">${r.prepMinutes==null?'':`Prep ${esc(r.prepMinutes)} min · `}${r.cookMinutes==null?'':`Cook ${esc(r.cookMinutes)} min`}</p><div class="dialog-actions"><div class="preview-primary-actions"><button id="previewSelect" class="btn"></button><button id="previewStar" class="btn secondary card-star" data-star="${esc(r.id)}" aria-label="Star recipe"></button></div>${portionControl(r)}</div><div class="tags">${recipeTags(data,r,state).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${editableRecipeSection(r,'ingredients','Ingredients','<ul id="previewIngredients"></ul>')}${editableRecipeSection(r,'method','Method',methodMarkup(r))}${macroSection(r)}<p class="small">${esc(r.notes||'')}</p><div class="preview-footer"><span class="preview-source">${safeLink(r.sourceUrl,sourceSite(r.sourceUrl))}</span><button class="btn secondary grave-button" data-bury="${esc(r.id)}" title="Send recipe to graveyard" aria-label="Send ${esc(r.name)} to the recipe graveyard"><svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h6v1h2v2h1v10h1v2H1v-2h1V4h1V2h2z"/><path fill="var(--card)" d="M7 4h2v2h2v2H9v4H7V8H5V6h2z"/></svg></button></div>`;
  updatePreview();$('#recipePreview').showModal();$('#selectionFeedback').hidden=true;$('#dialogFeedback').hidden=true;$('#previewTitle').focus();
 }
 function updatePreview(){if(!previewId)return;const r=data.recipes.find(r=>r.id===previewId),foods=new Map(data.foods.map(f=>[f.id,f.name]));
@@ -2655,7 +2786,7 @@ function updatePreview(){if(!previewId)return;const r=data.recipes.find(r=>r.id=
  $('#previewBody .macros').open=macrosOpen;
  const buried=state.graveyard.includes(r.id);$('#previewSelect').textContent=buried?'Resurrect recipe':state.selected.includes(previewId)?'Remove':'Add';$('#previewSelect').disabled=!!editSession;$('#previewBody .tags').innerHTML=recipeTags(data,r,state).map(t=>`<span class="tag">${esc(t)}</span>`).join('');$('#previewBody [data-bury]').hidden=buried;
  $('#previewSelect').setAttribute('aria-pressed',String(state.selected.includes(previewId)));
- if(editSession?.section!=='ingredients')$('#previewIngredients').innerHTML=ingredientMarkup(r);if(editSession?.section!=='method')$('#previewMethod').outerHTML=methodMarkup(r);$('#previewStar').textContent=state.favorites.includes(r.id)?'★ Starred':'☆ Star';$('#previewStar').setAttribute('aria-pressed',String(state.favorites.includes(r.id)));
+ if(editSession?.section!=='ingredients')$('#previewIngredients').innerHTML=ingredientMarkup(r);if(editSession?.section!=='method')$('#previewMethod').outerHTML=methodMarkup(r);$('#previewStar').textContent=state.favorites.includes(r.id)?'★':'☆';$('#previewStar').setAttribute('aria-pressed',String(state.favorites.includes(r.id)));$('#previewStar').setAttribute('aria-label',state.favorites.includes(r.id)?'Unstar recipe':'Star recipe');const portion=$('#previewBody [data-portion]');if(portion)portion.innerHTML=portionOptions(r,state.portions[r.id]??(r.servings>0?r.servings:1));
 }
 $('#closePreview').onclick=()=>{if(discardPersonalEdit())$('#recipePreview').close();};
 $('#recipePreview').addEventListener('cancel',e=>{if(!discardPersonalEdit())e.preventDefault();});
@@ -2677,7 +2808,7 @@ function render(){
  renderShopping(items);
 
 }
-document.addEventListener('change',e=>{if(!state)return;const el=e.target;if(el.dataset.portion){const n=Number(el.value);if(!Number.isFinite(n)||n<0.25||n>1000||!el.validity.valid){notice('Enter a serving or batch count from 0.25 to 1000 in quarter steps.');const r=data.recipes.find(r=>r.id===el.dataset.portion);el.value=state.portions[r.id]??(r.servings>0?r.servings:1);return;}state.portions[el.dataset.portion]=n;notice('');save();render();updatePreview();}else if(el.dataset.tag){state.tags=[...document.querySelectorAll('[data-tag]:checked')].map(x=>x.dataset.tag);save();render();}else if(el.dataset.select){const id=el.dataset.select;state.selected=el.checked?[...new Set([...state.selected,id])]:state.selected.filter(x=>x!==id);save();render();}else if(el.dataset.store){const id=el.dataset.store;state.stores=el.checked?[...state.stores,id]:state.stores.filter(x=>x!==id);save();render();}else if(el.dataset.check){const key=el.dataset.check;recordUndo('shopping',{check:true,zip,key,before:!!state.checked[key],after:el.checked});state.checked={...state.checked,[key]:el.checked};save();updateShoppingUndo();if(state.checkedToBottom){renderShopping(currentShopping());[...document.querySelectorAll('#shoppingList [data-check]')].find(x=>x.dataset.check===el.dataset.check)?.focus({preventScroll:true});}else{el.closest('.shopping-item')?.classList.toggle('collected-item',el.checked);viewCache.delete('#shoppingList');}} });
+document.addEventListener('change',e=>{if(!state)return;const el=e.target;if(el.dataset.portion){const n=Number(el.value);if(!Number.isFinite(n)||n<0.25||n>1000||!el.validity.valid){notice('Choose a valid serving or batch multiple.');const r=data.recipes.find(r=>r.id===el.dataset.portion);el.value=state.portions[r.id]??(r.servings>0?r.servings:1);return;}state.portions[el.dataset.portion]=n;notice('');save();render();updatePreview();}else if(el.dataset.tag){state.tags=[...document.querySelectorAll('[data-tag]:checked')].map(x=>x.dataset.tag);save();render();}else if(el.dataset.select){const id=el.dataset.select;state.selected=el.checked?[...new Set([...state.selected,id])]:state.selected.filter(x=>x!==id);save();render();}else if(el.dataset.store){const id=el.dataset.store;state.stores=el.checked?[...state.stores,id]:state.stores.filter(x=>x!==id);save();render();}else if(el.dataset.check){const key=el.dataset.check;recordUndo('shopping',{check:true,zip,key,before:!!state.checked[key],after:el.checked});state.checked={...state.checked,[key]:el.checked};save();updateShoppingUndo();if(state.checkedToBottom){renderShopping(currentShopping());[...document.querySelectorAll('#shoppingList [data-check]')].find(x=>x.dataset.check===el.dataset.check)?.focus({preventScroll:true});}else{el.closest('.shopping-item')?.classList.toggle('collected-item',el.checked);viewCache.delete('#shoppingList');}} });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-star]');if(!b||!state)return;const id=b.dataset.star;state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];save();render();updatePreview();});
 $('#search').oninput=()=>{if(state){state.search=$('#search').value;save();const found=browseResults();$('#resultCount').textContent=`${found.length} recipes`;gridView('#recipeGrid',found);}};
 document.querySelectorAll('input[name=theme]:not(:disabled)').forEach(el=>el.onchange=()=>{if(state&&el.checked){state.theme=el.value;restoreControls();save();}});
@@ -2712,10 +2843,11 @@ window.addEventListener('pagehide',()=>{wakeGeneration++;const old=wakeLock;wake
 let lastSelection=null,feedbackTimer;
 function dismissFeedback(){clearTimeout(feedbackTimer);lastSelection=null;$('#selectionFeedback').hidden=true;$('#dialogFeedback').hidden=true;}
 function selectionMessage(message){clearTimeout(feedbackTimer);feedbackTimer=setTimeout(dismissFeedback,1750);$('#feedbackText').textContent=message;$('#dialogFeedbackText').textContent=message;$('#selectionFeedback').hidden=$('#recipePreview').open;$('#dialogFeedback').hidden=!$('#recipePreview').open;}
+function pruneMealLinks(id){const links=new Set((data.transformations?.edges||[]).filter(e=>e.parent_id===id||e.daughter_id===id).map(e=>e.id));state.prepTransfers=(state.prepTransfers||[]).filter(t=>!links.has(t.edgeId));}
 function toggleMeal(id){
  if(!state||editSession||state.graveyard.includes(id))return;const r=data.recipes.find(r=>r.id===id);if(!r)return;
  const wasSelected=state.selected.includes(id);lastSelection={id,wasSelected,owner:state,zip};
- const before=[...state.selected];state.selected=wasSelected?state.selected.filter(x=>x!==id):[...state.selected,id];save();recordUndo('week',{before,after:[...state.selected]});render();updatePreview();
+ const before=[...state.selected],beforeTransfers=state.prepTransfers.map(t=>({...t}));state.selected=wasSelected?state.selected.filter(x=>x!==id):[...state.selected,id];if(wasSelected)pruneMealLinks(id);save();recordUndo('week',{before,after:[...state.selected],beforeTransfers,afterTransfers:state.prepTransfers.map(t=>({...t}))});render();updatePreview();
  selectionMessage(wasSelected?'Removed':'Added');
  if(!wasSelected)document.querySelectorAll('[data-add]').forEach(b=>{if(b.dataset.add===id){b.classList.remove('just-added');requestAnimationFrame(()=>b.classList.add('just-added'));}});
 }
@@ -2900,7 +3032,7 @@ $('#generateWeek').onclick=()=>{if(!state)return;if(state.selected.length&&!conf
 document.addEventListener('click',e=>{const button=e.target.closest('[data-load-preset]');if(!button||!state)return;const set=state.mealSets[Number(button.dataset.loadPreset)];if(!set)return;if(state.selected.length&&!confirm('Replace this week with '+set.name+'?'))return;dismissFeedback();loadMealSet(data,state,set);save();render();goToView('weekly');notice('Loaded '+set.name+'.'+(state.selected.length<set.selected.length?' Unavailable or buried recipes were skipped.':''));});
 document.addEventListener('click',e=>{
  const bury=e.target.closest('[data-bury]'),resurrect=e.target.closest('[data-resurrect]');if(!state)return;
- if(bury){if(!discardPersonalEdit())return;const id=bury.dataset.bury;dismissFeedback();buryRecipe(state,id);previewId=null;$('#recipePreview').close();save();render();goToView('graveyard');notice('Recipe moved to the graveyard. You can resurrect it here.');}
+ if(bury){if(!discardPersonalEdit())return;const id=bury.dataset.bury;dismissFeedback();pruneMealLinks(id);buryRecipe(state,id);previewId=null;$('#recipePreview').close();save();render();goToView('graveyard');notice('Recipe moved to the graveyard. You can resurrect it here.');}
  if(resurrect){state.graveyard=state.graveyard.filter(id=>id!==resurrect.dataset.resurrect);save();render();notice('Recipe resurrected.');}
 });
 
@@ -2935,7 +3067,7 @@ function amountText(quantity,sourceUnit,foodId,decimal=false){
  const a=displayAmount(quantity,sourceUnit,foodId,data.conversions);
  return `${a.quantity===null?'N/A':decimal?a.quantity.toFixed(1):fraction(a.quantity)} ${a.unit}`;
 }
-function shoppingAmount(item){if(item.custom)return personalText(shoppingQuantity(item.quantity),true)+' '+esc(item.unit);const a=shoppingDisplayAmount(item,personalData(),state),changed=item.quantityEdited||item.recipeQuantityEdited;return personalText(`${a.estimated?'≈ ':''}${shoppingQuantity(a.quantity)}`,changed)+' '+esc(a.unit);}
+function shoppingAmount(item){if(item.quantity===null)return 'Unspecified';if(item.custom)return personalText(shoppingQuantity(item.quantity),true)+' '+esc(item.unit);const a=shoppingDisplayAmount(item,personalData(),state),changed=item.quantityEdited||item.recipeQuantityEdited;return personalText(`${a.estimated?'≈ ':''}${shoppingQuantity(a.quantity)}`,changed)+' '+esc(a.unit);}
 function componentMarkup(recipe,rows,renderRow){
  return groupRecipeIngredients(recipe,rows).map(group=>`<li class="ingredient-component"><h4>${esc(group.name)}</h4><ul>${group.items.map(renderRow).join('')}</ul></li>`).join('');
 }
@@ -2987,7 +3119,7 @@ function renderTreeOverview(){
 }
 compactTree.addEventListener('change',()=>{if($('#treeOverview').open)renderTreeOverview();});
 let treeDraft=newTreeDraft(),treeDraftOwner=null;
-function treePortion(recipe){return `<label class="portion">${recipe.servings>0?'Servings':'Batches'} <input type="number" min="0.25" max="1000" step="0.25" data-tree-portion="${esc(recipe.id)}" aria-label="Planned portions for ${esc(presetRecipeName(recipe))}" value="${treeDraft.portions[recipe.id]??(recipe.servings>0?recipe.servings:1)}"></label>`;}
+function treePortion(recipe){const value=treeDraft.portions[recipe.id]??(recipe.servings>0?recipe.servings:1);return `<label class="portion">${recipe.servings>0?'Servings':'Batches'} <select data-tree-portion="${esc(recipe.id)}" aria-label="Planned portions for ${esc(presetRecipeName(recipe))}">${portionOptions(recipe,value)}</select></label>`;}
 function treeRecipeCard(recipe,kind){
  const selected=kind==='mother'?treeDraft.motherId===recipe.id:treeDraft.daughters.includes(recipe.id);
  return `<article class="card tree-choice ${selected?'chosen':''}"><button class="tree-recipe-button" data-tree-${kind}="${esc(recipe.id)}" aria-pressed="${selected}">${thumbnail(recipe)}<span>${esc(presetRecipeName(recipe))}</span></button>${selected?treePortion(recipe):''}</article>`;
@@ -3040,7 +3172,7 @@ $('#treeNext').onclick=()=>{if($('#treeNext').disabled)return;treeDraft.step=Mat
 $('#treeClear').onclick=()=>{treeDraft=newTreeDraft();renderMealTree();focusTreeGuide();};
 $('#treeCommit').onclick=()=>{
  if(treeDraft.step!==4)return;
- try{const count=commitTreeDraft(personalData(),state,treeDraft);dismissFeedback();save();treeDraft=newTreeDraft();render();updatePreview();goToView('weekly');notice(`${count} meals merged into your week. Duplicate meals kept the higher portion count.`);}catch(error){notice(error.message);}
+ try{const before=[...state.selected],beforeTransfers=state.prepTransfers.map(t=>({...t})),beforePortions={...state.portions};const count=commitTreeDraft(personalData(),state,treeDraft);dismissFeedback();save();recordUndo('week',{before,after:[...state.selected],beforeTransfers,afterTransfers:state.prepTransfers.map(t=>({...t})),beforePortions,afterPortions:{...state.portions}});treeDraft=newTreeDraft();render();updatePreview();goToView('weekly');notice(`${count} meals merged into your week. Duplicate meals kept the higher portion count.`);}catch(error){notice(error.message);}
 };
 document.addEventListener('click',e=>{
  const mother=e.target.closest('[data-tree-mother]'),daughter=e.target.closest('[data-tree-daughter]');if(!state)return;
@@ -3185,11 +3317,22 @@ window.addEventListener('scroll',()=>{if(!swipe?.dragging)clearShoppingSwipe();}
 // Drag numbered handle with mouse, or press-and-drag on touch. Keyboard arrows are equivalent.
 let weekDrag=null;
 const weekGrid=$('#weeklyGrid');
-weekGrid.addEventListener('pointerdown',e=>{const handle=e.target.closest('[data-week-handle]');if(!handle||e.button!==0||!e.isPrimary||editSession)return;clearShoppingSwipe();const slot=handle.closest('.week-slot');weekDrag={id:e.pointerId,recipe:handle.dataset.weekHandle,slot,handle,start:e.clientY,y:e.clientY,active:false,target:weekOrder().indexOf(handle.dataset.weekHandle)};try{handle.setPointerCapture(e.pointerId);}catch{}if(e.pointerType!=='mouse'){weekDrag.timer=setTimeout(()=>{if(weekDrag?.handle===handle){weekDrag.active=true;slot.classList.add('week-dragging');navigator.vibrate?.(12);}},220);}});
-function locateWeekTarget(y){const slots=[...weekGrid.querySelectorAll('.week-slot')];let target=slots.findIndex(el=>y<el.getBoundingClientRect().top+el.offsetHeight/2);return target<0?slots.length-1:Math.max(0,target-(weekDrag&&target>weekOrder().indexOf(weekDrag.recipe)?1:0));}
-weekGrid.addEventListener('pointermove',e=>{const g=weekDrag;if(!g||g.id!==e.pointerId)return;g.y=e.clientY;if(!g.active&&Math.abs(g.y-g.start)<7)return;g.active=true;clearTimeout(g.timer);g.slot.classList.add('week-dragging');g.target=locateWeekTarget(g.y);const slots=[...weekGrid.querySelectorAll('.week-slot')];slots.forEach((el,i)=>el.classList.toggle('week-drop-target',i===g.target&&el!==g.slot));if(g.y>innerHeight-70)window.scrollBy(0,12);else if(g.y<80)window.scrollBy(0,-12);if(e.cancelable)e.preventDefault();});
-function endWeekDrag(e,cancel=false){const g=weekDrag;if(!g||g.id!==e.pointerId)return;clearTimeout(g.timer);weekDrag=null;g.slot.classList.remove('week-dragging');weekGrid.querySelectorAll('.week-drop-target').forEach(el=>el.classList.remove('week-drop-target'));if(g.active&&!cancel){reorderWeek(g.recipe,g.target);[...weekGrid.querySelectorAll('[data-week-handle]')].find(el=>el.dataset.weekHandle===g.recipe)?.focus({preventScroll:true});}}
-weekGrid.addEventListener('pointerup',e=>endWeekDrag(e));weekGrid.addEventListener('pointercancel',e=>endWeekDrag(e,true));
+function beginWeekDrag(g){
+ if(g.active)return;g.active=true;clearTimeout(g.timer);g.slot.classList.add('week-dragging');g.slot.setAttribute('aria-grabbed','true');
+ const rect=g.slot.getBoundingClientRect(),ghost=g.slot.cloneNode(true);ghost.className='week-slot week-drag-ghost';ghost.inert=true;ghost.setAttribute('aria-hidden','true');ghost.removeAttribute('data-week-id');ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ ghost.style.width=rect.width+'px';ghost.style.left=rect.left+'px';ghost.style.top=rect.top+'px';g.offset=g.start-rect.top;g.ghost=ghost;document.body.appendChild(ghost);navigator.vibrate?.(10);updateWeekDrag(g);
+}
+function updateWeekDrag(g){
+ if(!g.active)return;g.ghost.style.top=(g.y-g.offset)+'px';
+ const slots=[...weekGrid.querySelectorAll('.week-slot')].filter(el=>el!==g.slot);let index=slots.findIndex(el=>{const r=el.getBoundingClientRect();return g.y<r.top+r.height/2;});if(index<0)index=slots.length;g.target=index;
+ weekGrid.querySelectorAll('.week-drop-before,.week-drop-after').forEach(el=>el.classList.remove('week-drop-before','week-drop-after'));
+ if(slots[index])slots[index].classList.add('week-drop-before');else slots.at(-1)?.classList.add('week-drop-after');
+}
+function weekDragScroll(){const g=weekDrag;if(!g?.active)return;const v=g.y>innerHeight-70?Math.min(18,(g.y-innerHeight+70)/3):g.y<70?-Math.min(18,(70-g.y)/3):0;if(v){window.scrollBy(0,v);updateWeekDrag(g);}g.raf=requestAnimationFrame(weekDragScroll);}
+weekGrid.addEventListener('pointerdown',e=>{const handle=e.target.closest('[data-week-handle]');if(!handle||e.button!==0||!e.isPrimary||editSession)return;clearShoppingSwipe();const slot=handle.closest('.week-slot');const g=weekDrag={id:e.pointerId,recipe:handle.dataset.weekHandle,slot,handle,start:e.clientY,y:e.clientY,active:false,target:weekOrder().indexOf(handle.dataset.weekHandle)};try{handle.setPointerCapture(e.pointerId);}catch{}if(e.pointerType!=='mouse')g.timer=setTimeout(()=>{if(weekDrag===g){beginWeekDrag(g);g.raf=requestAnimationFrame(weekDragScroll);}},180);});
+weekGrid.addEventListener('pointermove',e=>{const g=weekDrag;if(!g||g.id!==e.pointerId)return;g.y=e.clientY;if(!g.active&&Math.abs(g.y-g.start)<7)return;if(!g.active){beginWeekDrag(g);g.raf=requestAnimationFrame(weekDragScroll);}updateWeekDrag(g);if(e.cancelable)e.preventDefault();});
+function endWeekDrag(e,cancel=false){const g=weekDrag;if(!g||g.id!==e.pointerId)return;clearTimeout(g.timer);cancelAnimationFrame(g.raf||0);weekDrag=null;g.ghost?.remove();g.slot.classList.remove('week-dragging');g.slot.removeAttribute('aria-grabbed');weekGrid.querySelectorAll('.week-drop-before,.week-drop-after').forEach(el=>el.classList.remove('week-drop-before','week-drop-after'));if(g.active&&!cancel){reorderWeek(g.recipe,g.target);[...weekGrid.querySelectorAll('[data-week-handle]')].find(el=>el.dataset.weekHandle===g.recipe)?.focus({preventScroll:true});}}
+weekGrid.addEventListener('pointerup',e=>endWeekDrag(e));weekGrid.addEventListener('pointercancel',e=>endWeekDrag(e,true));weekGrid.addEventListener('lostpointercapture',e=>endWeekDrag(e,true));
 weekGrid.addEventListener('keydown',e=>{const h=e.target.closest('[data-week-handle]');if(!h||!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const ids=weekOrder(),id=h.dataset.weekHandle,index=ids.indexOf(id),next=e.key==='Home'?0:e.key==='End'?ids.length-1:index+(e.key==='ArrowUp'?-1:1);if(next>=0&&next<ids.length&&reorderWeek(id,next))[...weekGrid.querySelectorAll('[data-week-handle]')].find(el=>el.dataset.weekHandle===id)?.focus({preventScroll:true});});
 if(window.ResizeObserver)new ResizeObserver(drawWeekConnections).observe(weekGrid);window.addEventListener('resize',drawWeekConnections);
 
@@ -3223,12 +3366,12 @@ function shoppingSourceMarkup(source){
  return String(source).split(/(https?:\/\/[^\s<>"']+)/gi).map((part,index)=>{
   if(index%2===0)return esc(part);
   const url=part.replace(/[.,;]+$/,''),suffix=part.slice(url.length);
-  return (safeLink(url,'Open product source')||esc(url))+esc(suffix);
+  return (safeLink(url,'source')||esc(url))+esc(suffix);
  }).join('');
 }
 function shoppingSourceWithoutPrice(source){
  const links=String(source||'').match(/https?:\/\/[^\s<>"']+/gi)||[];
- return links.length?links.map(url=>safeLink(url.replace(/[.,;]+$/,''),'Open product source')).filter(Boolean).join(' · '):'No product link recorded.';
+ return links.length?links.map(url=>safeLink(url.replace(/[.,;]+$/,''),'source')).filter(Boolean).join(' · '):'No product link recorded.';
 }
 let shoppingSourceAnchor=null;
 function closeShoppingSource(restoreFocus=false){
@@ -3244,7 +3387,10 @@ function showShoppingSource(row,x,y){
  let popup=$('#shoppingSourcePopover');
  if(!popup){popup=document.createElement('div');popup.id='shoppingSourcePopover';popup.className='shopping-source-popover';popup.setAttribute('role','dialog');popup.setAttribute('aria-labelledby','shoppingSourceTitle');popup.hidden=true;document.body.appendChild(popup);}
  const p=item.offer;
- popup.innerHTML=`<div class="shopping-source-heading"><strong id="shoppingSourceTitle">${esc(item.name)}</strong><button type="button" data-close-shopping-source aria-label="Close product source">×</button></div>${p?`<p class="shopping-source-package">${state.groupByStore&&p.chain?esc(p.chain)+' · ':''}${esc(p.packages)} × ${esc(p.quantity)} ${esc(p.unit)}</p><p>${state.showPrices?shoppingSourceMarkup(p.source):shoppingSourceWithoutPrice(p.source)}</p>`:`<p>${esc(state.showPrices?item.reason||'No product source recorded.':'No product source recorded.')}</p>`}`;
+ const required=[...(item.recipes||[])].map(id=>data.recipes.find(r=>r.id===id)).filter(Boolean);
+ const links=required.length?`<div class="shopping-recipe-sources"><h4>Used in</h4><ul>${required.map(r=>`<li><button type="button" class="shopping-recipe-link" data-source-recipe="${esc(r.id)}">${esc(presetRecipeName(r))}</button>${safeLink(r.sourceUrl,'source')}</li>`).join('')}</ul></div>`:'<p class="small">Manually added item.</p>';
+ const notes=(item.purchaseNotes||[]).length?`<div class="shopping-purchase-notes"><h4>Purchase substitutions</h4><ul>${item.purchaseNotes.map(note=>`<li>${esc(note)}</li>`).join('')}</ul></div>`:'';
+ popup.innerHTML=`<div class="shopping-source-heading"><strong id="shoppingSourceTitle">${esc(item.name)}</strong><button type="button" data-close-shopping-source aria-label="Close product source">×</button></div>${links}${notes}<div class="shopping-product-source"><h4>Product</h4>${p?`<p class="shopping-source-package">${state.groupByStore&&p.chain?esc(p.chain)+' · ':''}${esc(p.packages)} × ${esc(p.quantity)} ${esc(p.unit)}</p><p>${state.showPrices?shoppingSourceMarkup(p.source):shoppingSourceWithoutPrice(p.source)}</p>`:`<p>${esc(state.showPrices?item.reason||'No product source recorded.':'No product source recorded.')}</p>`}</div>`;
  shoppingSourceAnchor=row.querySelector('[data-shopping-source]');shoppingSourceAnchor?.setAttribute('aria-expanded','true');
  const anchor=shoppingSourceAnchor?.getBoundingClientRect()||row.getBoundingClientRect();
  const left=Number.isFinite(x)?x:anchor.left,top=Number.isFinite(y)?y:anchor.bottom;
@@ -3261,6 +3407,7 @@ document.addEventListener('contextmenu',e=>{
  e.preventDefault();showShoppingSource(row,e.clientX||e.clientY?e.clientX:undefined,e.clientX||e.clientY?e.clientY:undefined);
 });
 document.addEventListener('click',e=>{
+ const sourceRecipe=e.target.closest('[data-source-recipe]');if(sourceRecipe){const opener=shoppingSourceAnchor;closeShoppingSource();openPreview(sourceRecipe.dataset.sourceRecipe,opener);return;}
  const close=e.target.closest('[data-close-shopping-source]');if(close){closeShoppingSource(true);return;}
  const button=e.target.closest('[data-shopping-source]');if(!button)return;
  if(button===shoppingSourceAnchor){closeShoppingSource(true);return;}
