@@ -16,6 +16,12 @@ export function displayAmount(quantity,sourceUnit,foodId,table){
 export function transferCandidates(data,edge){
  const foods=new Map(data.foods.map(f=>[f.id,f]));
  const parents=data.ingredients.filter(i=>i.recipeId===edge.parent_id),parentFood=new Set(parents.map(i=>i.foodId));
+ // New catalog relationships declare reviewed target rows explicitly. Legacy
+ // edges retain the historical heuristics, but new edges do not infer transfers.
+ if(Array.isArray(edge.transferIngredientIds)){
+  const allowed=new Set(edge.transferIngredientIds);
+  return data.ingredients.filter(i=>i.recipeId===edge.daughter_id&&allowed.has(i.id)).map(i=>({...i,name:foods.get(i.foodId)?.name||i.foodId,available:Number.isFinite(i.quantity)&&Math.max(i.quantity,i.quantityMax||0)>0,cookedTarget:/^cooked /.test(foods.get(i.foodId)?.name||'')}));
+ }
  const component=edge.reused_component.toLowerCase();
  const chicken=name=>/chicken/.test(name)&&!/(broth|stock)/.test(name);
  const hasChicken=parents.some(i=>chicken(foods.get(i.foodId)?.name||''));

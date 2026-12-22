@@ -1,0 +1,3 @@
+# Optional adapters. The core JSON-LD importer needs only Python and Node.js.
+recipe-scrapers>=15,<16
+Pillow>=10

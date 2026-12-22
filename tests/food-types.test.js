@@ -5,7 +5,7 @@ import {foodCategory,normalizeTags,sortFoodItems,foodIcon,presetRecipeName} from
 import {clean,serializePreferences,parsePreferences} from '../js/preferences.js';
 const data=JSON.parse(fs.readFileSync(new URL('../data/recipes.json',import.meta.url)));
 test('every food has a supported category and accessible monochrome icon',()=>{
- assert.equal(data.foods.length,300);
+ assert.ok(data.foods.length>=300);
  for(const food of data.foods){assert.equal(foodCategory(food),food.category);const icon=foodIcon(food);assert(icon.includes('fill="currentColor"'));assert(icon.includes('aria-label='));}
  const byName=new Map(data.foods.map(f=>[f.name,f.category]));
  for(const [name,category] of [['lemon','fruit'],['carrot','vegetable'],['chicken breast','protein'],['paprika','spice'],['white rice','grain'],['olive oil','misc']])assert.equal(byName.get(name),category);

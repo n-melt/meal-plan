@@ -4,7 +4,7 @@ const read=n=>JSON.parse(fs.readFileSync(new URL('../data/'+n+'.json',import.met
 test('draft choices and portions do not mutate the week before commit',()=>{
  const state=clean({selected:['R006'],portions:{R006:10}}),before=JSON.stringify(state),draft=newTreeDraft();
  chooseTreeMother(draft,'R006');toggleTreeDaughter(draft,'R020');draft.portions.R006=2;draft.portions.R020=8;draft.prepTransfers=[{edgeId:'R006>R020',ingredientId:'I00248'}];assert.equal(JSON.stringify(state),before);assert.deepEqual(treeDraftIds(draft),['R006','R020']);
- commitTreeDraft(data,state,draft);assert.deepEqual(state.selected,['R006','R020']);assert.equal(state.portions.R006,10);assert.equal(state.portions.R020,8);assert.equal(state.prepTransfers.length,1);
+ commitTreeDraft(data,state,draft);assert.deepEqual(state.selected,['R006','R020']);assert.equal(state.portions.R006,10);assert.equal(state.portions.R020,8);assert.equal(state.prepTransfers.filter(t=>!t.ingredientId.startsWith('@tree-edge:')).length,1);assert.ok(state.prepTransfers.some(t=>t.ingredientId==='@tree-edge:R006>R020'));
  commitTreeDraft(data,state,draft);assert.equal(state.selected.length,2);assert.equal(state.portions.R006,10);
 });
 test('duplicate meals use the higher explicit or default portion count, never add them',()=>{

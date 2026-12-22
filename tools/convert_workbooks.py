@@ -41,6 +41,8 @@ def simplify_tags(tags):
 
 def main():
     a=argparse.ArgumentParser(description=__doc__);a.add_argument('--recipes',required=True,type=Path);a.add_argument('--prices',type=Path);a.add_argument('--out',type=Path,default=Path(__file__).resolve().parents[1]/'data');args=a.parse_args()
+    if args.out.resolve()==(Path(__file__).resolve().parents[1]/'data').resolve() and (args.out/'recipes.json').exists():
+        a.error('The JSON catalog is authoritative. Convert Excel into a separate --out directory and review changes with the ingestion pipeline; never replace the live catalog.')
     b=openpyxl.load_workbook(args.recipes,data_only=True,read_only=True)
     timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
     recipes=[];ingredients=[];foods=[]

@@ -1,3 +1,4 @@
+import {purchaseRules,purchaseCountGrams,unspecifiedPurchaseGrams,purchaseUnitGrams,purchaseItems} from './catalog-policy.js';
 import {scaleFor} from './recipes.js';
 import {foodCategory,sortFoodItems} from './food-types.js';
 const aliases={g:['mass',1],gram:['mass',1],grams:['mass',1],kg:['mass',1000],kilogram:['mass',1000],oz:['mass',28.349523125],ounce:['mass',28.349523125],ounces:['mass',28.349523125],lb:['mass',453.59237],lbs:['mass',453.59237],pound:['mass',453.59237],pounds:['mass',453.59237],ml:['volume',1],l:['volume',1000],tsp:['volume',4.92892159375],teaspoon:['volume',4.92892159375],teaspoons:['volume',4.92892159375],tbsp:['volume',14.78676478125],tablespoon:['volume',14.78676478125],tablespoons:['volume',14.78676478125],cup:['volume',236.5882365],cups:['volume',236.5882365],'fl oz':['volume',29.5735295625],count:['count',1],each:['count',1],whole:['count',1]};
@@ -29,42 +30,12 @@ export function convertAmount(quantity,from,to,foodId,table){
 // v4.5.12: recipe Food IDs remain immutable. Canonical purchase IDs are the
 // existing retail-priced food IDs, except P_RAW_BACON (no raw price is recorded).
 // Do not use these purchase substitutions for nutrition or preparation transfers.
-const purchaseRules=Object.freeze({
- F0022:{id:'F0027',factor:.70,note:'Bone-in breast to boneless breast (estimated edible yield)'},
- F0023:{id:'F0029',factor:.57,note:'Drumstick to boneless thigh (estimated edible yield)'},
- F0024:{id:'F0027',factor:.60,note:'Mixed bone-in chicken to boneless breast (estimated edible yield)'},
- F0025:{id:'F0029',factor:.50,note:'Bone-in thigh to boneless thigh (estimated edible yield)'},
- F0026:{id:'F0027'},F0028:{id:'F0027'},F0048:{id:'F0027'},F0052:{id:'F0027',note:'Cut breast into tenders'},
- F0050:{id:'F0029',factor:.54,note:'Leg to boneless thigh (estimated edible yield)'},
- F0051:{id:'F0027',note:'Mixed chicken to boneless breast; unspecified cuts estimated',factor:.60},
- F0053:{id:'F0029',note:'Generic thigh to boneless thigh; assumed boneless unless recipe specifies bone-in'},
- F0064:{id:'F0027',factor:1/.75,note:'Cooked chicken to raw breast (estimated cooking yield)'},
- F0137:{id:'F0027',note:'Grind or mince breast for ground chicken'},
- F0292:{id:'F0027',factor:.60,note:'Whole chicken to boneless breast (estimated edible yield; no carcass for stock)'},
- F0263:{id:'F0198'},F0031:{id:'F0167'},F0042:{id:'F0220'},F0060:{id:'F0123'},F0283:{id:'F0061'},
- F0210:{id:'F0124'},F0212:{id:'F0211'},F0037:{id:'F0089'},F0290:{id:'F0171'},F0190:{id:'F0103'},
- F0038:{id:'F0189'},F0281:{id:'F0189'},F0204:{id:'F0205'},F0215:{id:'F0299'},F0285:{id:'F0299'},F0132:{id:'F0156',note:'Use Kalamata olives when suitable'},
- F0162:{id:'F0161',kind:'juice',yieldMl:45,wholeGrams:120,note:'Juice fresh lemons; assumed 45 mL juice per lemon'},
- F0164:{id:'F0161',note:'Cut lemon into wedges; unspecified quantity remains unspecified'},
- F0170:{id:'F0169',kind:'juice',yieldMl:30,wholeGrams:67,note:'Juice fresh limes; assumed 30 mL juice per lime'},
- F0195:{id:'F0194',kind:'zest',note:'Zest fresh orange; assumed 1 tbsp per orange, at least one per stated whole-orange requirement'},
- F0019:{id:'F0020',note:'Grind peppercorns'},F0136:{id:'F0002',note:'Grind allspice berries'},
- F0039:{id:'F0040',factor:1/.75,note:'Shell and grind cardamom pods (estimated 75% seed yield)'},
- F0229:{id:'F0220',note:'Roast raw cashews'},
- F0066:{id:'F0154',factor:1/2.7,note:'Cook dry jasmine rice (estimated cooked-to-dry mass ratio 2.7)'},
- F0067:{id:'F0171',factor:1/2.7,note:'Cook dry long-grain rice (estimated cooked-to-dry mass ratio 2.7)'},
- F0070:{id:'F0171',factor:1/2.7,note:'Cook dry white rice (estimated cooked-to-dry mass ratio 2.7)'},
- F0068:{id:'F0196',factor:1/3.07,note:'Cook dry orzo (USDA Food Buying Guide: about 3.07 lb cooked per lb dry)'},
- F0065:{id:'F0071',note:'Cook fresh corn'},F0062:{id:'P_RAW_BACON',kind:'bacon',note:'One raw slice per cooked slice; regular bacon slice weight estimated'},
- F0228:{id:'F0221',note:'Roast fresh red bell pepper'},F0232:{id:'F0221',note:'Roast fresh red bell pepper'}
-});
 // USDA AMS standard raw bone-in yields: whole legs 54% boneless parts,
 // thighs 50%, drums 57%. Other factors are editable household estimates.
 // https://www.ams.usda.gov/sites/default/files/media/QAD%20635%20-%20Standard%20Yield.pdf
 // https://foodbuyingguide.fns.usda.gov/files/Reports/USDA_FBG_Section4_GrainsYieldTable.pdf
 // Explicit fallback for items without an existing per-count conversion; values
 // are approximate household planning weights, not measured package weights.
-const purchaseCountGrams=Object.freeze({F0002:.15,F0040:.20,F0071:90,F0228:150,F0232:150,F0292:1800});
 export function purchaseIdentity(foodId){return purchaseRules[foodId]?.id||foodId;}
 function purchaseConvert(q,from,to,id,table){
  const actual=convertAmount(q,from,to,id,table);if(actual)return actual;
@@ -74,8 +45,6 @@ function purchaseConvert(q,from,to,id,table){
  return null;
 }
 // Shopping-only assumptions, not changes to recipe ingredients or nutrition.
-const unspecifiedPurchaseGrams = Object.freeze({"F0020": 0.2, "F0235": 2, "F0239": 0.75, "F0160": 0.75, "F0105": 20, "F0180": 5, "F0205": 15, "F0171": 60, "F0188": 60, "F0007": 10, "F0154": 60, "F0108": 0.5, "F0166": 25, "F0183": 3, "F0149": 30, "F0079": 0.2, "F0192": 25, "F0201": 15, "F0208": 60, "F0274": 50, "F0111": 2, "F0006": 37.5, "F0109": 3, "F0191": 20, "F0202": 50, "F0207": 30, "F0059": 3, "F0075": 15, "F0169": 17, "F0266": 1, "F0148": 5, "F0219": 25, "F0251": 30, "F0161": 30, "F0211": 40, "F0246": 10, "F0199": 10, "F0045": 20});
-const purchaseUnitGrams = Object.freeze({"F0010": {"count": 150}, "F0030": {"head": 300, "count": 300}, "F0034": {"head": 200, "count": 200}, "F0058": {"count": 20}, "F0079": {"pinch": 0.15}, "F0080": {"can": 396.89332375}, "F0112": {"slice": 2}, "F0121": {"head": 200, "count": 200}, "F0123": {"can": 396.89332375}, "F0135": {"count": 15}, "F0160": {"pinch": 0.5}, "F0234": {"head": 400, "count": 400}, "F0276": {"can": 425.242846875}, "F0286": {"can": 439.4176084375}, "F0293": {"package": 340}, "P_RAW_BACON": {"slice": 28.349523125}});
 function purchasePriceConversion(p,item,conversions){
  const g=purchaseUnitGrams[item.foodId]?.[normalizeUnit(item.unit)];
  // Prefer product-specific pack mass over count-to-count conversion: a bunch is not a stalk.
@@ -90,7 +59,7 @@ function purchasePriceConversion(p,item,conversions){
  return null;
 }
 function purchaseIngredient(i,recipe,portions,data,foodNames){
- const sourceId=i.foodId,rule=purchaseRules[sourceId],foodId=purchaseIdentity(sourceId),sourceName=foodNames.get(sourceId),name=foodId==='F0027'?'Chicken breast':foodId==='F0029'?'Chicken thighs':foodId==='P_RAW_BACON'?'Raw bacon':foodNames.get(foodId)||sourceName;
+ const sourceId=i.foodId,rule=purchaseRules[sourceId],foodId=purchaseIdentity(sourceId),sourceName=foodNames.get(sourceId),name=purchaseItems[foodId]?.name||foodNames.get(foodId)||sourceName;
  const optional=/optional/i.test(i.use||''),known=numeric(i.quantity)||(i.quantity===0&&numeric(i.quantityMax));
  const q=known?Math.max(i.quantity,numeric(i.quantityMax)?i.quantityMax:0)*scaleFor(recipe||{id:i.recipeId},portions):null;
  const base={foodId,name,optional,sourceFoodIds:[sourceId],notes:[i.sourceIngredient||i.note||''],purchaseNotes:rule?.note?[rule.note]:[],recipes:new Set([i.recipeId]),estimatedConversion:false};
@@ -137,7 +106,7 @@ export function aggregate(data,ids,portions={}){
   const item=purchaseIngredient(i,recipes.get(i.recipeId),portions,data,foodNames);
   // Retain the original key for unchanged foods, including legacy unspecified rows.
   // Mapped unspecified ingredients share a separate row rather than being priced as zero.
-  const changed=item.foodId!==i.foodId||Object.values(purchaseRules).some(r=>r.id===item.foodId);
+  const changed=purchaseItems[item.foodId]?.keyMode==='purchase-v1';
   const rawKey=JSON.stringify([i.foodId,unit(i.unit)[0],item.optional,i.id]);
   const key=JSON.stringify([item.foodId,item.quantity===null?(changed?'unknown':unit(i.unit)[0]):item.dimension,item.optional,item.quantity===null?(changed?'purchase-v1:unspecified':rawKey):(changed?'purchase-v1:known':'known')]);
   if(!groups.has(key))groups.set(key,{...item,key,notes:[],purchaseNotes:[],sourceFoodIds:[],recipes:new Set(),quantity:item.quantity===null?null:0});
