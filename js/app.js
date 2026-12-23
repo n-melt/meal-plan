@@ -415,11 +415,35 @@ const emptyPersonalEdits=()=>({ingredients:{},methods:{},shopping:{}});
 const personalObject=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
 const validAmount=x=>x===null||(typeof x==='number'&&Number.isFinite(x)&&x>=0&&x<=1e9);
 function sameAmount(a,b){return a===b||(typeof a==='number'&&typeof b==='number'&&Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(a),Math.abs(b)));}
+// Account-local recipes use an independent ID namespace; never renumber catalog IDs.
+const customRecipeId=/^C-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const customFoodId=/^F[0-9]+$/;
+function cleanCustomRecipe(id,value){
+ if(!customRecipeId.test(id)||!value||typeof value!=='object'||typeof value.name!=='string'||!value.name.trim()||value.name.length>160||!Number.isInteger(value.servings)||value.servings<1||value.servings>1000||typeof value.instructions!=='string'||!value.instructions.trim()||value.instructions.length>20000||!Array.isArray(value.ingredients)||!value.ingredients.length||value.ingredients.length>200)return null;
+ const name=value.name.trim(),instructions=value.instructions.trim(),sourceName=typeof value.sourceName==='string'?value.sourceName.trim():'';let sourceUrl=typeof value.sourceUrl==='string'?value.sourceUrl.trim():'';
+ if(sourceName.length>100||sourceUrl.length>2048)return null;
+ if(sourceUrl){try{const url=new URL(sourceUrl);if(!/^https?:$/.test(url.protocol)||url.username||url.password)return null;sourceUrl=url.href;}catch{return null;}}
+ if(sourceName&&!sourceUrl)return null;
+ const tags=[],seen=new Set();for(const tag of Array.isArray(value.tags)?value.tags:[]){if(typeof tag!=='string')continue;const t=tag.trim(),key=t.toLowerCase();if(t&&t.length<=60&&!seen.has(key)&&!['mother','daughter','graveyard'].includes(key)){seen.add(key);tags.push(t);}}
+ if(tags.length>40)return null;
+ const ingredients=[],rowIds=new Set();for(const row of value.ingredients){if(!row||typeof row.id!=='string'||!row.id.startsWith(id+':')||!/^\d{1,6}$/.test(row.id.slice(id.length+1))||rowIds.has(row.id)||!customFoodId.test(row.foodId)||!Number.isFinite(row.quantity)||row.quantity<=0||row.quantity>1e9||typeof row.unit!=='string'||!row.unit.trim()||row.unit.length>40)return null;rowIds.add(row.id);ingredients.push({id:row.id,foodId:row.foodId,quantity:row.quantity,unit:row.unit.trim()});}
+ return {name,servings:value.servings,instructions,sourceName,sourceUrl,tags,ingredients};
+}
+function customRecipeCatalog(catalog,edits){
+ const known=new Set(catalog.recipes.map(r=>r.id)),foods=new Map(catalog.foods.map(f=>[f.id,f.name]));const recipes=[],ingredients=[];
+ for(const [id,raw] of Object.entries(edits.customRecipes||{})){const v=cleanCustomRecipe(id,raw);if(!v||known.has(id))continue;known.add(id);
+  recipes.push({id,name:v.name,servings:v.servings,instructions:v.instructions,sourceUrl:v.sourceUrl,sourceName:v.sourceName,tags:v.tags,prepMinutes:null,cookMinutes:null,notes:'',imageStatus:'placeholder',customRecipe:true});
+  for(const row of v.ingredients)ingredients.push({...row,recipeId:id,quantityMax:null,sourceIngredient:foods.get(row.foodId)||row.foodId,use:'Recipe ingredient',note:'',component:'Main ingredients'});
+ }
+ return recipes.length?{...catalog,recipes:[...catalog.recipes,...recipes],ingredients:[...catalog.ingredients,...ingredients]}:catalog;
+}
 function cleanPersonalEdits(raw){
  const out=emptyPersonalEdits(),x=personalObject(raw);
  for(const [id,v] of Object.entries(personalObject(x.ingredients)))if(v&&typeof v.unit==='string'&&validAmount(v.quantity)&&validAmount(v.quantityMax)&&(v.quantityMax===null||(v.quantity!==null&&v.quantityMax>=v.quantity)))Object.defineProperty(out.ingredients,id,{value:{quantity:v.quantity,quantityMax:v.quantityMax,unit:v.unit},writable:true,enumerable:true,configurable:true});
  for(const [id,v] of Object.entries(personalObject(x.methods)))if(typeof v==='string'&&v.length<=20000)Object.defineProperty(out.methods,id,{value:v,writable:true,enumerable:true,configurable:true});
  for(const [plan,items] of Object.entries(personalObject(x.shopping))){const cleanItems={};for(const [id,v] of Object.entries(personalObject(items)))if(v&&typeof v.unit==='string'&&validAmount(v.quantity)&&v.quantity!==null)Object.defineProperty(cleanItems,id,{value:{quantity:v.quantity,unit:v.unit},writable:true,enumerable:true,configurable:true});if(Object.keys(cleanItems).length)Object.defineProperty(out.shopping,plan,{value:cleanItems,writable:true,enumerable:true,configurable:true});}
+ const recipes={};for(const [id,v] of Object.entries(personalObject(x.customRecipes))){const definition=cleanCustomRecipe(id,v);if(definition)recipes[id]=definition;}
+ if(Object.keys(recipes).length)out.customRecipes=recipes;
  return out;
 }
 function readPersonalProfiles(storage){try{storage??=globalThis.localStorage;const x=JSON.parse(storage.getItem(personalPrefix+'profiles')||'{}'),profiles=[defaultProfile,...(Array.isArray(x.profiles)?x.profiles:[]).filter(p=>p&&typeof p.id==='string'&&/^p-[a-z0-9-]+$/i.test(p.id)&&typeof p.name==='string'&&p.name.trim()).map(p=>({id:p.id,name:p.name.slice(0,60)}))];return {profiles,active:profiles.some(p=>p.id===x.active)?x.active:'default'};}catch{return {profiles:[defaultProfile],active:'default'};}}
@@ -704,7 +728,7 @@ function copyCloudImport(source,account,storage=globalThis.localStorage){
 // Reuse the existing exported parser without requiring a new export in personal-edits.js.
 const syncCleanPersonal=input=>readPersonalEdits('sync-validation',{getItem:()=>JSON.stringify(input)});
 
-const syncTables={profiles:['user_id'],preferences:['user_id','zip_code'],favorites:['user_id','zip_code','recipe_id'],graveyard:['user_id','zip_code','recipe_id'],meal_selections:['user_id','zip_code','recipe_id'],meal_presets:['user_id','zip_code','preset_id'],preparation_transfers:['user_id','zip_code','ingredient_id'],shopping_checkmarks:['user_id','zip_code','check_id'],shopping_overrides:['user_id','plan_key','item_key'],recipe_ingredient_edits:['user_id','ingredient_id'],recipe_method_edits:['user_id','recipe_id'],browse_filters:['user_id','zip_code']};
+const syncTables={profiles:['user_id'],preferences:['user_id','zip_code'],favorites:['user_id','zip_code','recipe_id'],graveyard:['user_id','zip_code','recipe_id'],meal_selections:['user_id','zip_code','recipe_id'],meal_presets:['user_id','zip_code','preset_id'],preparation_transfers:['user_id','zip_code','ingredient_id'],shopping_checkmarks:['user_id','zip_code','check_id'],shopping_overrides:['user_id','plan_key','item_key'],recipe_ingredient_edits:['user_id','ingredient_id'],recipe_method_edits:['user_id','recipe_id'],custom_recipes:['user_id','recipe_id'],browse_filters:['user_id','zip_code']};
 const syncCopy=x=>JSON.parse(JSON.stringify(x));
 function syncCanonical(x){if(Array.isArray(x))return x.map(syncCanonical);if(x&&typeof x==='object')return Object.fromEntries(Object.keys(x).sort().map(k=>[k,syncCanonical(x[k])]));return x;}
 const syncEqual=(a,b)=>JSON.stringify(syncCanonical(a))===JSON.stringify(syncCanonical(b));
@@ -729,6 +753,7 @@ function plannerPersonalRows(user_id,input){
  const e=syncCleanPersonal(input),rows=[],add=(table,values)=>rows.push({table,row:{user_id,...values}});
  for(const [ingredient_id,v] of Object.entries(e.ingredients))add('recipe_ingredient_edits',{ingredient_id,quantity:v.quantity,quantity_max:v.quantityMax,unit:v.unit});
  for(const [recipe_id,method] of Object.entries(e.methods))add('recipe_method_edits',{recipe_id,method});
+ for(const [recipe_id,definition] of Object.entries(e.customRecipes||{}))add('custom_recipes',{recipe_id,definition});
  for(const [plan_key,items] of Object.entries(e.shopping))for(const [item_key,v] of Object.entries(items))add('shopping_overrides',{plan_key,item_key,quantity:v.quantity,unit:v.unit});
  return rows;
 }
@@ -737,7 +762,7 @@ function plannerDecode(entries,zip){
  const m=scoped('meal_selections');
  const state=clean({...p&&{theme:p.theme,stores:p.stores,groupByStore:p.group_by_store,showPrices:p.show_prices,keepAwake:p.keep_awake,checkedToBottom:p.checked_to_bottom,mealTree:p.meal_tree},...f&&{tags:f.tags,search:f.search,starredOnly:f.starred_only},favorites:scoped('favorites').sort(syncOrder).map(r=>r.recipe_id),graveyard:scoped('graveyard').sort(syncOrder).map(r=>r.recipe_id),selected:m.filter(r=>r.selected).sort((a,b)=>a.selected_position-b.selected_position||a.recipe_id.localeCompare(b.recipe_id)).map(r=>r.recipe_id),portions:Object.fromEntries(m.filter(r=>r.portion!==null).map(r=>[r.recipe_id,r.portion])),mealSets:scoped('meal_presets').sort(syncOrder).map(r=>({id:r.preset_id,name:r.name,selected:r.selected_recipe_ids,portions:r.portions,prepTransfers:r.prep_transfers})),prepTransfers:scoped('preparation_transfers').sort(syncOrder).map(r=>({ingredientId:r.ingredient_id,edgeId:r.edge_id})),checked:Object.fromEntries(scoped('shopping_checkmarks').map(r=>[r.check_id,r.is_checked]))});
  const plans=new Map();for(const r of all('shopping_overrides')){if(!plans.has(r.plan_key))plans.set(r.plan_key,[]);plans.get(r.plan_key).push([r.item_key,{quantity:r.quantity,unit:r.unit}]);}
- const personal=syncCleanPersonal({ingredients:Object.fromEntries(all('recipe_ingredient_edits').map(r=>[r.ingredient_id,{quantity:r.quantity,quantityMax:r.quantity_max,unit:r.unit}])),methods:Object.fromEntries(all('recipe_method_edits').map(r=>[r.recipe_id,r.method])),shopping:Object.fromEntries([...plans].map(([k,v])=>[k,Object.fromEntries(v)]))});
+ const personal=syncCleanPersonal({ingredients:Object.fromEntries(all('recipe_ingredient_edits').map(r=>[r.ingredient_id,{quantity:r.quantity,quantityMax:r.quantity_max,unit:r.unit}])),methods:Object.fromEntries(all('recipe_method_edits').map(r=>[r.recipe_id,r.method])),customRecipes:Object.fromEntries(all('custom_recipes').map(r=>[r.recipe_id,r.definition])),shopping:Object.fromEntries([...plans].map(([k,v])=>[k,Object.fromEntries(v)]))});
  return {state,personal,profile:all('profiles')[0]||null};
 }
 // Diff only the UI snapshot that the user actually saw, not the newest server snapshot.
@@ -788,16 +813,17 @@ async function syncApply(db,op){
  }
  throw Error('The record changed repeatedly. Synchronization will retry.');
 }
-async function syncFetchAll(db,id){
+async function syncFetchAll(db,id,capabilities){
  const pages=await Promise.all(Object.entries(syncTables).map(async([table,keys])=>{
   const rows=[];let offset=0;
-  for(;;){let q=db.from(table).select('*').eq('user_id',id);for(const k of keys)q=q.order(k==='plan_key'?'plan_hash':k);const page=syncThrow(await q.range(offset,offset+499));if(!page.length)break;rows.push(...page);offset+=page.length;}
+  for(;;){let q=db.from(table).select('*').eq('user_id',id);for(const k of keys)q=q.order(k==='plan_key'?'plan_hash':k);const result=await q.range(offset,offset+499);if(table==='custom_recipes'&&['42P01','PGRST205'].includes(result.error?.code)&&capabilities.customRecipes!==true){capabilities.customRecipes=false;return [];}const page=syncThrow(result);if(table==='custom_recipes')capabilities.customRecipes=true;if(!page.length)break;rows.push(...page);offset+=page.length;}
   return rows.map(row=>({table,row}));
  }));return pages.flat();
 }
 function createPlannerSync({db,account,storage=globalThis.localStorage,onStatus=()=>{},onRemote=()=>{},confirmImport=()=>false,initialZip='',allowedZips=[]}){
  if(account.anonymous)throw Error('Guest data cannot be synchronized.');
  const id=account.id,prefix='recipePlanner:sync:v1:'+encodeURIComponent(id)+':',journalPrefix=prefix+'op:',archivePrefix=prefix+'recovery:',validZips=new Set([...allowedZips,'']),keys=()=>Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(Boolean),unique=()=>globalThis.crypto.randomUUID(),readJson=k=>JSON.parse(storage.getItem(k)||'null');
+ const capabilities={customRecipes:null};
  let rows=[],baselines=new Map(),virtuals=new Map(),closed=false,running=null,timer=null,poll=null,channel=null,started=false,dirty=0,lastError='',sequence=0;
  const status=()=>{const archives=keys().filter(k=>k.startsWith(archivePrefix));onStatus({pending:keys().filter(k=>k.startsWith(journalPrefix)).length,recovery:archives.length,conflicts:archives.filter(k=>!k.endsWith('initial-browser-backup')).length,error:lastError,running:!!running});};
  const archive=(kind,value,key=unique())=>storage.setItem(archivePrefix+key,JSON.stringify({kind,at:new Date().toISOString(),...value}));
@@ -820,12 +846,12 @@ function createPlannerSync({db,account,storage=globalThis.localStorage,onStatus=
   if(globalThis.navigator?.locks)await navigator.locks.request(prefix+'writer',work);else await work();
  }
  async function refresh(){if(closed)return;if(running)return running;
-  running=(async()=>{try{await drain();const generation=dirty;const fresh=await syncFetchAll(db,id);if(closed)return;if(dirty!==generation||queued().length){schedule();return;}rows=fresh;lastError='';onRemote();}
+  running=(async()=>{try{await drain();const generation=dirty;const fresh=await syncFetchAll(db,id,capabilities);if(closed)return;if(dirty!==generation||queued().length){schedule();return;}rows=fresh;lastError='';onRemote();}
    catch(e){lastError=e.message||'Database synchronization failed.';throw e;}
    finally{running=null;status();}})();status();return running;
  }
  async function start(){
-  rows=await syncFetchAll(db,id);
+  rows=await syncFetchAll(db,id,capabilities);
   if(!storage.getItem(prefix+'initialized')){
    const local=localSnapshot(),entries=localEntries(local);const hasLocal=entries.length>0;
    if(hasLocal){if(!storage.getItem(archivePrefix+'initial-browser-backup'))archive('pre-sync-browser-data',local,'initial-browser-backup');
@@ -838,16 +864,17 @@ function createPlannerSync({db,account,storage=globalThis.localStorage,onStatus=
    }
    storage.setItem(prefix+'initialized','1');
   }else if(!rows.some(e=>e.table==='profiles')&&!queued().some(([,ops])=>ops.some(o=>o.table==='profiles'))){enqueue([{table:'profiles',before:null,after:{user_id:id,username:account.name,active_zip:initialZip}}]);}
-  await drain();rows=await syncFetchAll(db,id);started=true;
+  await drain();rows=await syncFetchAll(db,id,capabilities);started=true;
   try{await db.realtime.setAuth();if(closed)return;channel=db.channel('meal-planner:user:'+id,{config:{private:true}}).on('broadcast',{event:'planner_changed'},()=>schedule(450)).subscribe(s=>{if(s==='SUBSCRIBED')schedule(100);});}catch{/* API polling remains active */}
   poll=setInterval(()=>{if(!globalThis.document?.hidden)schedule(0);},60000);status();
  }
  function recover(){return keys().filter(k=>k.startsWith(archivePrefix)||k.startsWith(journalPrefix)).map(k=>({key:k,value:readJson(k)}));}
  return {start,refresh,snapshot:z=>plannerDecode(rows,z),hasZip:z=>rows.some(e=>e.table==='preferences'&&e.row.zip_code===z),initializeShared(s){const scope='zip:';const actual=rows.filter(e=>e.row.zip_code==='').map(e=>({table:e.table,row:syncValues(e.row)}));displayBaseline(scope,actual);capture(scope,plannerZipRows(id,'',s));},zipCodes:()=>[...new Set(rows.map(e=>e.row.zip_code).filter(syncZip))],
   showZip(z,s){displayBaseline('zip:'+z,plannerZipRows(id,z,s));},ensureZip(z,s){if(!baselines.has('zip:'+z))displayBaseline('zip:'+z,plannerZipRows(id,z,s));},showPersonal(e){displayBaseline('personal',plannerPersonalRows(id,e));},showProfile(p){displayBaseline('profile',p?[{table:'profiles',row:syncValues(p)}]:[]);},
-  saveZip(z,s){capture('zip:'+z,plannerZipRows(id,z,s));},savePersonal(e){capture('personal',plannerPersonalRows(id,e));},saveProfile(z){if(!validZips.has(z))throw Error('Invalid ZIP.');capture('profile',[{table:'profiles',row:{user_id:id,username:account.name,active_zip:z}}]);},
+  saveZip(z,s){capture('zip:'+z,plannerZipRows(id,z,s));},savePersonal(e){if(capabilities.customRecipes!==true&&Object.keys(e.customRecipes||{}).length)throw Error('Apply the custom recipes database migration first.');capture('personal',plannerPersonalRows(id,e));},saveProfile(z){if(!validZips.has(z))throw Error('Invalid ZIP.');capture('profile',[{table:'profiles',row:{user_id:id,username:account.name,active_zip:z}}]);},
   recover,status,async stop(){closed=true;clearTimeout(timer);clearInterval(poll);if(channel)try{await db.removeChannel(channel);}catch{}if(running)try{await running;}catch{}},
-  get pending(){return queued().reduce((n,[,ops])=>n+ops.length,0);}};
+  get supportsCustomRecipes(){return capabilities.customRecipes===true;},
+ get pending(){return queued().reduce((n,[,ops])=>n+ops.length,0);}};
 }
 
 // recipe-components.js
@@ -1850,7 +1877,7 @@ function fraction(n){
  if(!numerator)return part>1e-6?prefix+sign+String(Number(value.toPrecision(6))):prefix+sign+String(whole);
  return prefix+sign+(whole?whole+' ':'')+numerator+'/'+denominator;
 }
-let data,state,context={},zip='',household='',activeAccount=null;
+let data,baseCatalog,state,context={},zip='',household='',activeAccount=null;
 const guestPlannerStorage=createMemoryStorage();
 function plannerStorage(){return activeAccount?.anonymous?guestPlannerStorage:globalThis.localStorage;}
 let personalEdits=emptyPersonalEdits(),personalMemo={},editSession=null;
@@ -1915,7 +1942,7 @@ function filterTagMarkup(d){
  for(const t of [...new Set([...d.recipes.flatMap(r=>r.tags),'Graveyard','Mother','Daughter'])].sort((a,b)=>a.localeCompare(b))){const k=t.toLowerCase();groups[cuisine.has(k)?'Cuisine':style.has(k)?'Cooking style':'Etc.'].push(t);}
  return '<legend class="visually-hidden">Recipe tags</legend>'+Object.entries(groups).map(([name,tags])=>`<div class="filter-category"><h3>${name}</h3><div class="filter-category-tags">${tags.map(t=>`<label><input type="checkbox" data-tag="${esc(t)}"> ${esc(t)}</label>`).join('')}</div></div>`).join('');
 }
-function setup(d){data=d;zip=data.pricing.zipCodes.includes(context.zip)?context.zip:(data.pricing.zipCodes[0]||'');$('#zip').innerHTML=zip?data.pricing.zipCodes.map(z=>`<option value="${z}">${z}</option>`).join(''):'<option value="">No pricing ZIPs loaded</option>';$('#zip').value=zip;$('#zip').disabled=!zip;$('#tag').innerHTML=filterTagMarkup(data);notice('');switchContext();}
+function setup(d){baseCatalog=d;data=customRecipeCatalog(d,personalEdits);zip=data.pricing.zipCodes.includes(context.zip)?context.zip:(data.pricing.zipCodes[0]||'');$('#zip').innerHTML=zip?data.pricing.zipCodes.map(z=>`<option value="${z}">${z}</option>`).join(''):'<option value="">No pricing ZIPs loaded</option>';$('#zip').value=zip;$('#zip').disabled=!zip;$('#tag').innerHTML=filterTagMarkup(data);notice('');switchContext();}
 function restoreControls(){
  document.documentElement.dataset.theme=state.theme;applyAppearance();applyBoxOpacity();restoreMealTree();document.querySelectorAll('input[name=theme]').forEach(el=>el.checked=el.value===state.theme);for(const id of ['groupByStore','showPrices','checkedToBottom','keepAwake'])$('#'+id).checked=state[id];syncWakeLock();$('#search').value=state.search;$('#starredOnly').checked=state.starredOnly;
  document.querySelectorAll('[data-tag]').forEach(el=>el.checked=state.tags.includes(el.dataset.tag));
@@ -1980,12 +2007,12 @@ function htmlView(selector,html){
 }
 function gridView(selector,list){htmlView(selector,cards(list));}
 let shoppingMemo={};
-const customShoppingPlan='[["@custom-shopping-v1",1]]', removalPrefix='@removed:',customPrefix='@custom:';
+const customShoppingPlan='[["@custom-shopping-v1",1]]', removalPrefix='@removed:',customPrefix='@custom:',customBasePrefix='@custom-base:';
 function customItems(){
  return Object.entries(personalEdits.shopping[customShoppingPlan]||{}).flatMap(([key,v])=>{
   if(!key.startsWith(customPrefix))return [];
   try{const [id,name,cost]=JSON.parse(key.slice(customPrefix.length));if(typeof name!=='string'||!name||typeof id!=='string'||!Number.isFinite(v.quantity)||v.quantity<=0||!(cost===null||Number.isFinite(cost)&&cost>=0))return [];
-   return [{key,foodId:key,name,quantity:v.quantity,baseQuantity:v.quantity,unit:v.unit,optional:false,custom:true,reason:'Manually added item',offer:cost===null?null:{chain:'Custom items',storeId:'custom',source:'Manually entered total cost',quantity:v.quantity,unit:v.unit,packages:1,useCost:cost,purchaseCost:cost}}];
+   return [{key,foodId:key,name,quantity:v.quantity,baseQuantity:personalEdits.shopping[customShoppingPlan]?.[customBasePrefix+key]?.quantity??v.quantity,unit:v.unit,optional:false,custom:true,reason:'Manually added item',offer:cost===null?null:{chain:'Custom items',storeId:'custom',source:'Manually entered total cost',quantity:v.quantity,unit:v.unit,packages:1,useCost:cost,purchaseCost:cost}}];
   }catch{return [];}
  });
 }
@@ -2054,7 +2081,7 @@ let previewId=null,previewOpener=null;
 function openPreview(id,opener){
  if(!activeAccount||!state)return;const r=data.recipes.find(r=>r.id===id);if(!r)return;previewId=id;previewOpener=opener;
  $('#previewTitle').textContent=r.name;const foods=new Map(data.foods.map(f=>[f.id,f.name]));
- $('#previewBody').innerHTML=`${thumbnail(r)}<p class="preview-note">${r.prepMinutes==null?'':`Prep ${esc(r.prepMinutes)} min · `}${r.cookMinutes==null?'':`Cook ${esc(r.cookMinutes)} min`}</p><div class="dialog-actions"><div class="preview-primary-actions"><button id="previewSelect" class="btn"></button><button id="previewStar" class="btn secondary card-star" data-star="${esc(r.id)}" aria-label="Star recipe"></button></div>${portionControl(r)}</div><div class="tags">${recipeTags(data,r,state).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${editableRecipeSection(r,'ingredients','Ingredients','<ul id="previewIngredients"></ul>')}${editableRecipeSection(r,'method','Method',methodMarkup(r))}${macroSection(r)}<p class="small">${esc(r.notes||'')}</p><div class="preview-footer"><span class="preview-source">${safeLink(r.sourceUrl,sourceSite(r.sourceUrl))}</span><button class="btn secondary grave-button" data-bury="${esc(r.id)}" title="Send recipe to graveyard" aria-label="Send ${esc(r.name)} to the recipe graveyard"><svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h6v1h2v2h1v10h1v2H1v-2h1V4h1V2h2z"/><path fill="var(--card)" d="M7 4h2v2h2v2H9v4H7V8H5V6h2z"/></svg></button></div>`;
+ $('#previewBody').innerHTML=`${thumbnail(r)}<p class="preview-note">${r.prepMinutes==null?'':`Prep ${esc(r.prepMinutes)} min · `}${r.cookMinutes==null?'':`Cook ${esc(r.cookMinutes)} min`}</p><div class="dialog-actions"><div class="preview-primary-actions"><button id="previewSelect" class="btn"></button><button id="previewStar" class="btn secondary card-star" data-star="${esc(r.id)}" aria-label="Star recipe"></button></div>${portionControl(r)}</div><div class="tags">${recipeTags(data,r,state).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${editableRecipeSection(r,'ingredients','Ingredients','<ul id="previewIngredients"></ul>')}${editableRecipeSection(r,'method','Method',methodMarkup(r))}${macroSection(r)}<p class="small">${esc(r.notes||'')}</p><div class="preview-footer"><span class="preview-source">${safeLink(r.sourceUrl,esc(r.sourceName||sourceSite(r.sourceUrl)))}</span><button class="btn secondary grave-button" data-bury="${esc(r.id)}" title="Send recipe to graveyard" aria-label="Send ${esc(r.name)} to the recipe graveyard"><svg viewBox="0 0 16 16" width="32" height="32" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M5 1h6v1h2v2h1v10h1v2H1v-2h1V4h1V2h2z"/><path fill="var(--card)" d="M7 4h2v2h2v2H9v4H7V8H5V6h2z"/></svg></button></div>`;
  updatePreview();$('#recipePreview').showModal();$('#selectionFeedback').hidden=true;$('#dialogFeedback').hidden=true;$('#previewTitle').focus();
 }
 function updatePreview(){if(!previewId)return;const r=data.recipes.find(r=>r.id===previewId),foods=new Map(data.foods.map(f=>[f.id,f.name]));
@@ -2557,7 +2584,7 @@ $('#wheelLess').onclick=()=>stepWheel(-1);$('#wheelMore').onclick=()=>stepWheel(
 
 function presentQuantityDropdown(anchor,value,custom,portion=false){
  const modal=anchor.closest('dialog[open]');(modal||document.body).appendChild(quantityPanel);
- quantityPanel.hidden=false;anchor.setAttribute('aria-expanded','true');buildQuantityWheel(value,custom,portion);$('#shoppingQuantityError').textContent='';
+ quantityPanel.hidden=false;anchor.setAttribute('aria-expanded','true');$('#resetShoppingQuantity').hidden=portion;buildQuantityWheel(value,custom,portion);$('#shoppingQuantityError').textContent='';
  positionDropdown(quantityPanel,anchor,260);requestAnimationFrame(()=>{if(quantityAnchor===anchor){centerQuantityWheel();$('#quantityWheel').focus({preventScroll:true});}});
 }
 function openQuantityDropdown(anchor){
@@ -2565,7 +2592,7 @@ function openQuantityDropdown(anchor){
  const item=currentShopping()[Number(anchor.dataset.shoppingQuantity)];if(!item)return;
  const a=item.custom?{quantity:item.quantity,unit:item.unit}:shoppingDisplayAmount(item,personalData(),state);
  quantityAnchor=anchor;quantityContext={kind:'shopping',key:item.key,plan:item.custom?customShoppingPlan:personalPlanKey(data,state),account:activeAccount.id,unit:a.unit,zip,initial:a.quantity};
- $('#shoppingQuantityName').textContent=item.name;$('#shoppingQuantityUnit').textContent=a.unit||'count';presentQuantityDropdown(anchor,a.quantity,item.custom);
+ $('#shoppingQuantityName').textContent=item.name;$('#shoppingQuantityUnit').textContent=a.unit||'count';$('#resetShoppingQuantity').disabled=false;presentQuantityDropdown(anchor,a.quantity,item.custom);
 }
 function openPortionDropdown(anchor){
  if(quantityAnchor===anchor){applyShoppingQuantity();return;}if(quantityAnchor&&!applyShoppingQuantity(false,true))return;
@@ -2585,15 +2612,17 @@ function applyShoppingQuantity(reset=false,deferRender=false){
   if(c.zip!==zip){closeQuantityDropdown();return false;}
   const item=currentShopping().find(i=>i.key===c.key);if(!item||(!item.custom&&personalPlanKey(data,state)!==c.plan)){closeQuantityDropdown();return false;}
   if(!Number.isFinite(quantity)||quantity<0)throw Error('Enter a valid quantity.');
-  if(c.initial!==null&&sameAmount(quantity,c.initial)){closeQuantityDropdown();return true;}
+  if(!reset&&c.initial!==null&&sameAmount(quantity,c.initial)){closeQuantityDropdown();return true;}
   const next=JSON.parse(JSON.stringify(personalEdits)),entries={...(next.shopping[c.plan]||{})};
-  if(item.custom&&quantity===0)entries[removalPrefix+item.key]={quantity:0,unit:'removed'};else if(item.custom)entries[item.key]={quantity,unit:item.unit};else{const converted=convertAmount(quantity,c.unit,item.unit,item.foodId,data.conversions);if(!converted||!Number.isFinite(converted.quantity)||converted.quantity>1e9)throw Error('Quantity cannot be converted.');if(sameAmount(converted.quantity,item.baseQuantity))delete entries[item.key];else entries[item.key]={quantity:converted.quantity,unit:item.unit};}
+  if(reset){if(item.custom)entries[item.key]={quantity:item.baseQuantity,unit:item.unit};else delete entries[item.key];}
+  else if(item.custom&&quantity===0)entries[removalPrefix+item.key]={quantity:0,unit:'removed'};else if(item.custom){if(!Object.hasOwn(entries,customBasePrefix+item.key))entries[customBasePrefix+item.key]={quantity:item.quantity,unit:item.unit};entries[item.key]={quantity,unit:item.unit};}else{const converted=convertAmount(quantity,c.unit,item.unit,item.foodId,data.conversions);if(!converted||!Number.isFinite(converted.quantity)||converted.quantity>1e9)throw Error('Quantity cannot be converted.');if(sameAmount(converted.quantity,item.baseQuantity))delete entries[item.key];else entries[item.key]={quantity:converted.quantity,unit:item.unit};}
   if(Object.keys(entries).length)next.shopping[c.plan]=entries;else delete next.shopping[c.plan];
-  commitShoppingEdit(next,c.plan);closeQuantityDropdown();const refresh=()=>{if(c.account!==activeAccount?.id)return;render();shoppingFeedback('Quantity updated.');};if(deferRender)setTimeout(refresh,0);else refresh();return true;
+  commitShoppingEdit(next,c.plan);closeQuantityDropdown();const refresh=()=>{if(c.account!==activeAccount?.id)return;render();shoppingFeedback(reset?'Quantity reset.':'Quantity updated.');};if(deferRender)setTimeout(refresh,0);else refresh();return true;
  }catch(e){$('#shoppingQuantityError').textContent=e.message;return false;}
 }
 $('#shoppingQuantityForm').onsubmit=e=>{e.preventDefault();applyShoppingQuantity();};
 $('#closeShoppingQuantity').onclick=()=>applyShoppingQuantity();
+$('#resetShoppingQuantity').onclick=()=>applyShoppingQuantity(true);
 $('#shoppingList').addEventListener('click',e=>{const b=e.target.closest('[data-shopping-quantity]');if(b)openQuantityDropdown(b);});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-portion],[data-tree-portion]');if(b?.tagName==='BUTTON')openPortionDropdown(b);});
 // Commit before the outside action changes account, view, plan, or DOM. Re-render after its event handlers.
@@ -2791,19 +2820,23 @@ function exportSyncRecovery(){
 }
 for(const el of document.querySelectorAll('[data-sync-retry]'))el.onclick=()=>plannerSync?.refresh().catch(()=>{});
 for(const el of document.querySelectorAll('[data-sync-recovery]'))el.onclick=exportSyncRecovery;
-function syncCanApply(){return !syncUnsaved&&!editSession&&!screenBusy&&!weekDrag&&!swipe?.dragging&&!quantityContext&&!document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]');}
+function syncCanApply(){return !recipeEditor.open&&!syncUnsaved&&!editSession&&!screenBusy&&!weekDrag&&!swipe?.dragging&&!quantityContext&&!document.activeElement?.matches('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]');}
 function syncHydrate(d,initial=false){
  if(!plannerSync||!activeAccount||activeAccount.anonymous)return;
  if(!initial&&!syncCanApply()){syncDeferred=true;return;}
  syncDeferred=false;
  const oldZip=zip,oldState=state,oldPersonal=personalEdits;
- const profile=plannerSync.snapshot('').profile;
+ const snapshot=plannerSync.snapshot(''),profile=snapshot.profile;
+ const incoming=snapshot.personal;
+ const catalogChanged=!syncEqual(oldPersonal.customRecipes||{},incoming.customRecipes||{});
+ if(initial||catalogChanged){baseCatalog=d;data=customRecipeCatalog(d,incoming);if(!initial)$('#tag').innerHTML=filterTagMarkup(data);}
+
  const nextZip=d.pricing.zipCodes.includes(profile?.active_zip)?profile.active_zip:(d.pricing.zipCodes[0]||'');
  // Refresh every available ZIP cache so context changes are synchronous and do not
  // overwrite remote values with old local preferences.
  for(const z of new Set([...d.pricing.zipCodes,'',...plannerSync.zipCodes()])){
   const remote=plannerSync.snapshot(z).state;
-  const ids=new Set(d.recipes.map(r=>r.id));for(const k of ['selected','favorites'])remote[k]=remote[k].filter(id=>ids.has(id));
+  const ids=new Set(data.recipes.map(r=>r.id));for(const k of ['selected','favorites'])remote[k]=remote[k].filter(id=>ids.has(id));
   syncZipCache.set(z,remote);write(z,activeAccount.id,remote,plannerStorage());plannerSync.showZip(z,remote);
  }
  if(plannerSync.hasZip(''))sharedPlan=nextZip?sharedFrom(syncZipCache.get('')):clean(syncZipCache.get(''));
@@ -2812,16 +2845,16 @@ function syncHydrate(d,initial=false){
   plannerSync.initializeShared(sharedPlan);
  }
  write('',activeAccount.id,sharedPlan,plannerStorage());plannerStorage().setItem(sharedMarker(),'1');
- const remote=plannerSync.snapshot(nextZip);personalEdits=remote.personal;
+ personalEdits=incoming;
  writePersonalEdits(activeAccount.id,personalEdits,plannerStorage());plannerSync.showPersonal(personalEdits);plannerSync.showProfile(profile);
  context={zip:nextZip,household:activeAccount.id};remember(nextZip,activeAccount.id,plannerStorage());
  if(initial)return;
  const next=nextZip?withShared(clean(syncZipCache.get(nextZip))):clean(sharedPlan);
  // No needless DOM rebuilds or loss of an in-progress meal-tree draft.
- if(oldZip===nextZip&&syncEqual(oldState,next)&&syncEqual(oldPersonal,personalEdits)){personalEdits=oldPersonal;return;}
+ if(!catalogChanged&&oldZip===nextZip&&syncEqual(oldState,next)&&syncEqual(oldPersonal,personalEdits)){personalEdits=oldPersonal;return;}
  zip=nextZip;$('#zip').value=zip;state=next;
  if(treeDraftOwner===oldState)treeDraftOwner=state;
- personalMemo={};shoppingMemo={};restoreControls();render();updatePreview();
+ personalMemo={};shoppingMemo={};restoreControls();render();if(previewId&&!data.recipes.some(r=>r.id===previewId))$('#recipePreview').close();else updatePreview();
 }
 function syncRefreshVisible(){if(plannerSync&&!document.hidden)plannerSync.refresh().catch(()=>{});}
 window.addEventListener('online',syncRefreshVisible);window.addEventListener('focus',syncRefreshVisible);document.addEventListener('visibilitychange',syncRefreshVisible);
@@ -2851,9 +2884,9 @@ async function signOut(){
  }catch(error){notice('Could not clear the saved login. '+error.message);return;}
  finally{authBusy=false;$('#logout').disabled=false;$('#welcomeLogout').disabled=false;}
  revealTimers.forEach(clearTimeout);dismissFeedback();closeFilterDropdown();closeOverflowDropdown();closeShoppingSource();
- if($('#recipePreview').open)$('#recipePreview').close();if($('#plannerSettings').open)$('#plannerSettings').close();
+ if(recipeEditor.open){newRecipeDraft=null;recipeEditor.close();}if($('#recipePreview').open)$('#recipePreview').close();if($('#plannerSettings').open)$('#plannerSettings').close();
  $('#plannerApp').hidden=true;$('#plannerApp').inert=true;$('#welcome').hidden=true;$('#welcome').inert=true;
- guestPlannerStorage.clear();syncZipCache.clear();syncUnsaved=false;syncDeferred=false;activeAccount=null;sharedPlan=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();personalMemo={};shoppingMemo={};editSession=null;previewId=null;previewOpener=null;treeDraft=newTreeDraft();treeDraftOwner=null;viewCache.clear();viewScroll.clear();
+ guestPlannerStorage.clear();syncZipCache.clear();syncUnsaved=false;syncDeferred=false;activeAccount=null;sharedPlan=null;household='';context={};state=undefined;personalEdits=emptyPersonalEdits();data=baseCatalog;personalMemo={};shoppingMemo={};editSession=null;previewId=null;previewOpener=null;treeDraft=newTreeDraft();treeDraftOwner=null;viewCache.clear();viewScroll.clear();
  // Remove the previous account's displayed material before revealing the login screen.
  for(const id of ['previewBody','previewTitle','recipeGrid','weeklyGrid','presetGrid','graveyardGrid','shoppingList','shoppingEditHeader','treeGuide','mealTreeGraph','selectedTagChips','stores','accountName','welcomeAccountName','shoppingSourcePopover','shoppingEditHint','weekSummary','status','resultCount','treeDraftSummary','dockCount','dockCost','feedbackText','dialogFeedbackText'])$('#'+id).textContent='';
  for(const id of ['useCost','packageCost','shoppingUseTotal','shoppingPurchaseTotal','available','selectedCount','filterBadge'])$('#'+id).textContent='—';
@@ -2916,5 +2949,78 @@ async function submitPlannerQr(qr){
 })();
 // Browsers may navigate to a fragment without reloading an already open page.
 window.addEventListener('hashchange',()=>{const qr=consumePlannerQr();if(qr)void submitPlannerQr(qr);});
+
+// A draft is isolated from the saved catalog until the complete form validates.
+const recipeEditor=$('#customRecipeDialog'),recipeForm=$('#customRecipeForm');
+let newRecipeDraft=null;
+const recipeQuantityChoices=[.125,.25,1/3,.5,2/3,.75,1,1.25,1.5,1.75,2,2.5,3,3.5,4,4.5,5,6,7,8,9,10,12,15,16,20,24,30,32,40,48,50,60,64,75,100,125,150,200,250,300,400,500,750,1000];
+function recipeUnitChoices(foodId){
+ const canonical=['count','tsp','tbsp','cup','oz','lb','g','kg','ml','l','fl oz'];
+ const extra=[...data.ingredients.filter(i=>i.foodId===foodId).map(i=>i.unit),...data.conversions.conversions.filter(c=>c.foodId===foodId).flatMap(c=>[c.fromUnit,c.toUnit]),...data.pricing.prices.filter(p=>p.foodId===foodId).map(p=>p.unit)];
+ const units=[...new Set([...canonical,...extra].filter(u=>u&&u.length<=40))];
+ return units;
+}
+function defaultRecipeUnit(foodId){const units=data.ingredients.filter(i=>i.foodId===foodId&&i.quantity>0&&i.unit).map(i=>i.unit),counts=new Map();for(const u of units)counts.set(u,(counts.get(u)||0)+1);return [...counts].sort((a,b)=>b[1]-a[1])[0]?.[0]||'count';}
+function recipeSearchFoods(query){const words=query.toLowerCase().trim().split(/\s+/).filter(Boolean);return data.foods.filter(f=>words.every(w=>`${f.name} ${f.id}`.toLowerCase().includes(w))).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,60);}
+function renderRecipeFoodResults(){
+ const q=$('#recipeFoodSearch').value,results=recipeSearchFoods(q);$('#recipeFoodResults').hidden=!q.trim();
+ $('#recipeFoodResults').innerHTML=results.length?results.map(f=>`<button type="button" data-new-food="${esc(f.id)}">${esc(f.name)}</button>`).join(''):'<p class="small">No matching food in the database.</p>';
+}
+function renderRecipeEditorRows(){
+ const names=new Map(data.foods.map(f=>[f.id,f.name]));
+ $('#newRecipeIngredients').innerHTML=newRecipeDraft.rows.length?newRecipeDraft.rows.map((r,i)=>{
+  const selected=recipeQuantityChoices.find(n=>sameAmount(n,r.quantity)),custom=selected===undefined;
+  const units=recipeUnitChoices(r.foodId);if(!units.includes(r.unit))units.push(r.unit);
+  return `<div class="recipe-editor-row" data-new-row="${i}"><div class="recipe-editor-food"><strong>${esc(names.get(r.foodId)||r.foodId)}</strong><button type="button" class="recipe-editor-remove" data-remove-new-food="${i}" aria-label="Remove ${esc(names.get(r.foodId)||r.foodId)}">×</button></div><div class="recipe-editor-measures"><label>Quantity<select data-new-quantity aria-label="Quantity for ${esc(names.get(r.foodId)||r.foodId)}">${recipeQuantityChoices.map(n=>`<option value="${n}" ${selected===n?'selected':''}>${fraction(n)}</option>`).join('')}<option value="other" ${custom?'selected':''}>Other…</option></select></label>${custom?`<label>Custom amount<input data-new-amount type="number" min="0.000001" max="1000000000" step="any" inputmode="decimal" value="${esc(r.quantity)}" required></label>`:''}<label>Unit<select data-new-unit aria-label="Unit for ${esc(names.get(r.foodId)||r.foodId)}">${units.map(u=>`<option value="${esc(u)}" ${u===r.unit?'selected':''}>${esc(u==='count'?'count / each':u)}</option>`).join('')}</select></label></div></div>`;
+ }).join(''):'<p class="small recipe-editor-empty">Search the food database to add ingredients.</p>';
+}
+function recipeAvailableTags(){return [...new Map(data.recipes.flatMap(r=>r.tags||[]).filter(t=>!['mother','daughter','graveyard'].includes(t.toLowerCase())).sort((a,b)=>a.localeCompare(b)).map(t=>[t.toLowerCase(),t])).values()];}
+function renderRecipeEditorTags(){
+ $('#newRecipeTags').innerHTML=newRecipeDraft.tags.map((t,i)=>`<button class="remove-tag" type="button" data-remove-new-tag="${i}" aria-label="Remove ${esc(t)}">${esc(t)} <span aria-hidden="true">×</span></button>`).join('');
+ const q=$('#recipeTagSearch').value.trim().toLowerCase(),options=recipeAvailableTags().filter(t=>t.toLowerCase().includes(q)&&!newRecipeDraft.tags.some(v=>v.toLowerCase()===t.toLowerCase()));
+ $('#recipeTagOptions').innerHTML=options.slice(0,60).map(t=>`<button type="button" class="recipe-tag-option" data-new-tag="${esc(t)}">${esc(t)}</button>`).join('');
+}
+function addRecipeEditorTag(value){const tag=value.trim(),key=tag.toLowerCase();if(!tag)return;if(tag.length>60||['mother','daughter','graveyard'].includes(key)){ $('#customRecipeError').textContent='Choose a tag of 60 characters or fewer; Mother, Daughter and Graveyard are automatic.';return; }if(newRecipeDraft.tags.length>=40){$('#customRecipeError').textContent='Use at most 40 tags.';return;}const canonical=recipeAvailableTags().find(t=>t.toLowerCase()===key)||tag;if(!newRecipeDraft.tags.some(t=>t.toLowerCase()===key))newRecipeDraft.tags.push(canonical);$('#recipeTagSearch').value='';$('#customRecipeError').textContent='';renderRecipeEditorTags();}
+function openRecipeEditor(){
+ if(!activeAccount||!state||!data||recipeEditor.open)return;
+ if(!discardPersonalEdit())return;
+ closeFilterDropdown();closeShoppingSource();if(quantityAnchor&&!applyShoppingQuantity())return;
+ recipeForm.reset();newRecipeDraft={id:'C-'+crypto.randomUUID(),account:activeAccount.id,rows:[],tags:[],counter:0};
+ $('#customRecipeError').textContent='';$('#customRecipeAvailability').textContent=activeAccount.anonymous?'Guest recipes last only for this guest session.':plannerSync?.supportsCustomRecipes?'Recipes are private to your account and synchronize across devices.':'Apply the v4.5.17 custom recipes Supabase migration before saving.';
+ $('#saveCustomRecipe').disabled=!activeAccount.anonymous&&!plannerSync?.supportsCustomRecipes;
+ renderRecipeEditorRows();renderRecipeEditorTags();renderRecipeFoodResults();recipeEditor.showModal();$('#customRecipeName').focus({preventScroll:true});
+}
+function recipeDraftChanged(){return !!(newRecipeDraft&&(newRecipeDraft.rows.length||newRecipeDraft.tags.length||['customRecipeName','customRecipeMethod','customRecipeSource','customRecipeUrl'].some(id=>$('#'+id).value.trim())||$('#customRecipeServings').value!=='4'));}
+function closeRecipeEditor(){if(recipeDraftChanged()&&!confirm('Discard this unsaved recipe?'))return;recipeEditor.close();}
+$('#addRecipe').onclick=openRecipeEditor;$('#closeCustomRecipe').onclick=closeRecipeEditor;$('#cancelCustomRecipe').onclick=closeRecipeEditor;
+recipeEditor.addEventListener('cancel',e=>{e.preventDefault();closeRecipeEditor();});
+recipeEditor.addEventListener('close',()=>{newRecipeDraft=null;recipeForm.reset();$('#newRecipeIngredients').textContent='';$('#newRecipeTags').textContent='';$('#recipeFoodResults').textContent='';$('#recipeTagOptions').textContent='';$('#customRecipeError').textContent='';$('#addRecipe').focus({preventScroll:true});if(syncDeferred)syncRefreshVisible();});
+$('#recipeFoodSearch').oninput=renderRecipeFoodResults;
+$('#recipeFoodSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#recipeFoodResults [data-new-food]')?.click();}});
+$('#recipeFoodResults').onclick=e=>{const b=e.target.closest('[data-new-food]');if(!b||!newRecipeDraft)return;if(newRecipeDraft.rows.length>=200){$('#customRecipeError').textContent='Use at most 200 ingredients.';return;}const foodId=b.dataset.newFood;newRecipeDraft.rows.push({id:newRecipeDraft.id+':'+String(++newRecipeDraft.counter).padStart(3,'0'),foodId,quantity:1,unit:defaultRecipeUnit(foodId)});$('#recipeFoodSearch').value='';renderRecipeFoodResults();renderRecipeEditorRows();$('#recipeFoodSearch').focus({preventScroll:true});};
+$('#newRecipeIngredients').addEventListener('change',e=>{const el=e.target,rowEl=el.closest('[data-new-row]'),row=rowEl&&newRecipeDraft?.rows[Number(rowEl.dataset.newRow)];if(!row)return;if(el.hasAttribute('data-new-quantity')){if(el.value==='other'){// Use a separate numeric input for unusual quantities.
+ const label=document.createElement('label');label.textContent='Custom amount';const input=document.createElement('input');Object.assign(input,{type:'number',min:'0.000001',max:'1000000000',step:'any',inputMode:'decimal',value:String(row.quantity),required:true});input.setAttribute('data-new-amount','');label.appendChild(input);rowEl.querySelector('[data-new-amount]')?.closest('label').remove();el.closest('label').after(label);input.focus();}else{row.quantity=Number(el.value);rowEl.querySelector('[data-new-amount]')?.closest('label').remove();}}else if(el.hasAttribute('data-new-unit'))row.unit=el.value;});
+$('#newRecipeIngredients').addEventListener('input',e=>{const el=e.target,rowEl=el.closest('[data-new-row]'),row=rowEl&&newRecipeDraft?.rows[Number(rowEl.dataset.newRow)];if(row&&el.hasAttribute('data-new-amount'))row.quantity=el.value===''?null:Number(el.value);});
+$('#newRecipeIngredients').onclick=e=>{const b=e.target.closest('[data-remove-new-food]');if(b&&newRecipeDraft){newRecipeDraft.rows.splice(Number(b.dataset.removeNewFood),1);renderRecipeEditorRows();}};
+$('#recipeTagSearch').oninput=renderRecipeEditorTags;
+$('#recipeTagSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addRecipeEditorTag(e.target.value);}});
+$('#addRecipeTag').onclick=()=>addRecipeEditorTag($('#recipeTagSearch').value);
+$('#recipeTagOptions').onclick=e=>{const b=e.target.closest('[data-new-tag]');if(b)addRecipeEditorTag(b.dataset.newTag);};
+$('#newRecipeTags').onclick=e=>{const b=e.target.closest('[data-remove-new-tag]');if(b&&newRecipeDraft){newRecipeDraft.tags.splice(Number(b.dataset.removeNewTag),1);renderRecipeEditorTags();}};
+recipeForm.onsubmit=e=>{
+ e.preventDefault();if(!newRecipeDraft||!activeAccount||newRecipeDraft.account!==activeAccount.id)return;
+ try{
+  if(!activeAccount.anonymous&&!plannerSync?.supportsCustomRecipes)throw Error('Apply the custom recipes database migration first.');
+  if(!newRecipeDraft.rows.length)throw Error('Add at least one ingredient from the food database.');
+  const sourceUrl=$('#customRecipeUrl').value.trim(),sourceName=$('#customRecipeSource').value.trim()||(sourceUrl?sourceSite(sourceUrl):'');
+  const definition=cleanCustomRecipe(newRecipeDraft.id,{name:$('#customRecipeName').value,servings:Number($('#customRecipeServings').value),instructions:$('#customRecipeMethod').value,sourceUrl,sourceName,tags:newRecipeDraft.tags,ingredients:newRecipeDraft.rows});
+  if(!definition)throw Error('Check the name, servings, positive ingredient quantities, method and source URL. A source name requires a valid HTTP(S) URL.');
+  const foods=new Set(data.foods.map(f=>f.id));if(definition.ingredients.some(i=>!foods.has(i.foodId)))throw Error('An ingredient is no longer available in the food database.');
+  const id=newRecipeDraft.id,next={...personalEdits,customRecipes:{...(personalEdits.customRecipes||{}),[id]:definition}};
+  savePersonal(next);data=customRecipeCatalog(baseCatalog,personalEdits);personalMemo={};shoppingMemo={};
+  $('#tag').innerHTML=filterTagMarkup(data);restoreControls();render();
+  newRecipeDraft=null;recipeEditor.close();const opener=[...$('#recipeGrid').querySelectorAll('[data-preview]')].find(b=>b.dataset.preview===id);openPreview(id,opener||$('#addRecipe'));
+ }catch(error){$('#customRecipeError').textContent=error.message;}
+};
 
 })();
