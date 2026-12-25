@@ -97,59 +97,142 @@ async function syncFetchAll(db,id,capabilities){
   return rows.map(row=>({table,row}));
  }));return pages.flat();
 }
+// The v1 browser journal is retained, so pending edits survive upgrades.
+// The new server accepts unique operation IDs, not device timestamps.
+export function plannerOperations(previous,next,virtual=new Set(),options={}){
+ const ops=plannerDiff(previous,next);const order=entries=>entries.filter(e=>e.table==='meal_selections'&&e.row.selected).sort((a,b)=>a.row.selected_position-b.row.selected_position||a.row.recipe_id.localeCompare(b.row.recipe_id)).map(e=>e.row.recipe_id);
+ const oldOrder=order(previous),wanted=order(next),nextSet=new Set(wanted),oldSet=new Set(oldOrder);
+ const result=[];
+ for(const op of ops){
+  const row=op.after||op.before,key=syncKey(op.table,row);
+  // A UI default is a virtual base, not an unconditional insert over another device's preference.
+  if(virtual.has(key))op.virtual=true;
+  if(options.strict)op.strict=true;
+  if(op.table==='meal_selections'&&op.before?.selected&&op.after?.selected){op.after={...op.after,selected_position:op.before.selected_position};if(syncEqual(op.before,op.after))continue;}
+  result.push(op);
+ }
+ const added=result.filter(o=>o.table==='meal_selections'&&o.after?.selected&&!o.before?.selected).sort((a,b)=>a.after.selected_position-b.after.selected_position);
+ let addedIndex=0;for(let i=0;i<result.length;i++)if(result[i].table==='meal_selections'&&result[i].after?.selected&&!result[i].before?.selected)result[i]=added[addedIndex++];
+ // Selection additions append on the server. Reordering is a distinct anchored
+ // intent, so a concurrent insert or move of an unrelated meal is not erased.
+ let work=[...oldOrder.filter(id=>nextSet.has(id)),...wanted.filter(id=>!oldSet.has(id))];
+ const scope=next.find(e=>e.table==='meal_selections')?.row||previous.find(e=>e.table==='meal_selections')?.row;
+ if(scope&&!syncEqual(work,wanted)){
+  // Keep a longest common subsequence; an explicit dragged ID is preferred.
+  const n=work.length,m=wanted.length,dp=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let a=n-1;a>=0;a--)for(let b=m-1;b>=0;b--)dp[a][b]=work[a]===wanted[b]?1+dp[a+1][b+1]:Math.max(dp[a+1][b],dp[a][b+1]);
+  const keep=new Set();let a=0,b=0;while(a<n&&b<m){if(work[a]===wanted[b]){keep.add(work[a]);a++;b++;}else if(dp[a+1][b]>=dp[a][b+1])a++;else b++;}
+  if(options.moved&&wanted.includes(options.moved)&&syncEqual(work.filter(id=>id!==options.moved),wanted.filter(id=>id!==options.moved))){keep.clear();wanted.filter(id=>id!==options.moved).forEach(id=>keep.add(id));}
+  for(let j=wanted.length-1;j>=0;j--){const id=wanted[j];if(keep.has(id))continue;const before=wanted[j+1]||null;
+   const base=[...work];work=work.filter(x=>x!==id);const after=before?(wanted[j-1]||null):(work.at(-1)||null);let at=before?work.indexOf(before):work.length;if(at<0)at=after&&work.includes(after)?work.indexOf(after)+1:0;work.splice(at,0,id);
+   if(syncEqual(base,work))continue;
+   result.push({table:'meal_selections',kind:'move',user_id:scope.user_id,zip_code:scope.zip_code,recipe_id:id,before_id:before,after_id:after,base_order:base,...options.strict&&{strict:true}});
+  }
+ }
+ return result;
+}
+function opIdentity(op){return op.kind==='move'?JSON.stringify(['meal_selections',op.user_id,op.zip_code,op.recipe_id]):syncKey(op.table,op.after||op.before);}
+function opOwner(op){return op.kind==='move'?op.user_id:(op.after||op.before)?.user_id;}
+function opScope(op){const r=op.after||op.before||op;return r.zip_code;}
+function opReferences(op,recipeId){const r=op.after||op.before||op;return r.recipe_id===recipeId||(typeof r.ingredient_id==='string'&&r.ingredient_id.startsWith(recipeId+':'))||(Array.isArray(r.selected_recipe_ids)&&r.selected_recipe_ids.includes(recipeId))||(typeof r.plan_key==='string'&&r.plan_key.includes(JSON.stringify(recipeId)))||(typeof r.edge_id==='string'&&r.edge_id.split('>').includes(recipeId));}
+function dependentOperation(op,failed){return failed.some(f=>{if(syncEqual(op,f))return false;if(opIdentity(op)===opIdentity(f))return true;if(f.table==='custom_recipes')return opReferences(op,(f.after||f.before).recipe_id);if(op.kind==='move'&&f.table==='meal_selections'&&opScope(op)===opScope(f))return true;return false;});}
+async function operationHash(key,op){const hash=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(key+'\n'+JSON.stringify(syncCanonical(op))));return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');}
 export function createPlannerSync({db,account,storage=globalThis.localStorage,onStatus=()=>{},onRemote=()=>{},confirmImport=()=>false,initialZip='',allowedZips=[]}){
  if(account.anonymous)throw Error('Guest data cannot be synchronized.');
- const id=account.id,prefix='recipePlanner:sync:v1:'+encodeURIComponent(id)+':',journalPrefix=prefix+'op:',archivePrefix=prefix+'recovery:',validZips=new Set([...allowedZips,'']),keys=()=>Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(Boolean),unique=()=>globalThis.crypto.randomUUID(),readJson=k=>JSON.parse(storage.getItem(k)||'null');
- const capabilities={customRecipes:null};
- let rows=[],baselines=new Map(),virtuals=new Map(),closed=false,running=null,timer=null,poll=null,channel=null,started=false,dirty=0,lastError='',sequence=0;
- const status=()=>{const archives=keys().filter(k=>k.startsWith(archivePrefix));onStatus({pending:keys().filter(k=>k.startsWith(journalPrefix)).length,recovery:archives.length,conflicts:archives.filter(k=>!k.endsWith('initial-browser-backup')).length,error:lastError,running:!!running});};
+ const id=account.id,prefix='recipePlanner:sync:v1:'+encodeURIComponent(id)+':',journalPrefix=prefix+'op:',archivePrefix=prefix+'recovery:',validZips=new Set([...allowedZips,'']),keys=()=>Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(Boolean),unique=()=>globalThis.crypto.randomUUID();
+ const readJson=k=>{const raw=storage.getItem(k);try{return JSON.parse(raw||'null');}catch{return {invalidJournal:true,raw};}};
+ const capabilities={customRecipes:null,transactional:null};
+ let device=storage.getItem(prefix+'device');if(!device){device=unique();storage.setItem(prefix+'device',device);}
+ let rows=[],baselines=new Map(),virtuals=new Map(),closed=false,running=null,timer=null,poll=null,channel=null,started=false,dirty=0,lastError='',sequence=0,cloudHistory=0,serverRevision=0,repairing=false;
  const archive=(kind,value,key=unique())=>storage.setItem(archivePrefix+key,JSON.stringify({kind,at:new Date().toISOString(),...value}));
- const queued=()=>keys().filter(k=>k.startsWith(journalPrefix)).sort().map(k=>[k,readJson(k)]).filter(([,v])=>v);
- function enqueue(ops){if(!ops.length)return;const key=journalPrefix+String(Date.now()).padStart(16,'0')+'-'+String(sequence++).padStart(8,'0')+'-'+unique();storage.setItem(key,JSON.stringify(ops));dirty++;schedule();status();}
+ const queued=()=>keys().filter(k=>k.startsWith(journalPrefix)).sort().map(k=>[k,readJson(k)]).filter(([,v])=>v!==null);
+ const pendingCount=()=>queued().reduce((n,[,ops])=>n+(Array.isArray(ops)?ops.length:1),0);
+ const status=()=>{const archives=keys().filter(k=>k.startsWith(archivePrefix));const issue=archives.map(readJson).filter(x=>x?.detail).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0];onStatus({issue:issue?`${issue.operation?.table||'Sync'}: ${issue.detail}`.slice(0,400):'',pending:pendingCount(),recovery:archives.length,conflicts:archives.filter(k=>!k.endsWith('initial-browser-backup')).length,cloudHistory,serverRevision,legacy:capabilities.transactional===false,error:lastError,running:!!running||repairing});};
+ function enqueue(ops){if(!ops.length)return;const key=journalPrefix+String(Date.now()).padStart(16,'0')+'-'+String(sequence++).padStart(8,'0')+'-'+unique();storage.setItem(key,JSON.stringify(capabilities.transactional?ops.map(op=>({...op,protocol:2})):ops));dirty++;schedule();status();}
  function displayBaseline(scope,entries){baselines.set(scope,syncCopy(entries));const known=syncMap(rows);virtuals.set(scope,new Set(entries.filter(e=>!known.has(syncKey(e.table,e.row))).map(e=>syncKey(e.table,e.row))));}
- function capture(scope,next){if(closed)throw Error('Synchronization is closed.');const old=baselines.get(scope)||[],v=virtuals.get(scope)||new Set();const ops=plannerDiff(old,next,v);enqueue(ops);const changed=new Set(ops.map(o=>syncKey(o.table,o.after||o.before)));baselines.set(scope,syncCopy(next));virtuals.set(scope,new Set([...v].filter(k=>!changed.has(k))));}
+ function capture(scope,next,options={}){if(closed||repairing)throw Error('Synchronization is temporarily unavailable.');const old=baselines.get(scope)||[],v=virtuals.get(scope)||new Set();const ops=capabilities.transactional?plannerOperations(old,next,v,options):plannerDiff(old,next,v);enqueue(ops);const changed=new Set(ops.map(opIdentity));baselines.set(scope,syncCopy(next));virtuals.set(scope,new Set([...v].filter(k=>!changed.has(k))));}
  function localSnapshot(){const suffix=':'+encodeURIComponent(id),zips=new Set();for(const k of keys())if(k.startsWith('recipePlanner:v1:')&&k.endsWith(suffix)){const z=decodeURIComponent(k.slice('recipePlanner:v1:'.length,-suffix.length));if(syncZip(z)||z==='unpriced')zips.add(z==='unpriced'?'':z);}
   const personal=readPersonalEdits(id,storage),context=last(id,storage),states=Object.fromEntries([...zips].map(z=>[z,read(z,id,storage)]));return {states,personal,context};}
  function localEntries(local){return [...Object.entries(local.states).flatMap(([z,s])=>plannerZipRows(id,z,s)),...plannerPersonalRows(id,local.personal)];}
- function schedule(delay=300){if(closed||!started)return;clearTimeout(timer);timer=setTimeout(()=>{refresh().catch(()=>{});},delay);}
+ function schedule(delay=300){if(closed||!started||repairing)return;clearTimeout(timer);timer=setTimeout(()=>{refresh().catch(()=>{});},delay);}
+ async function fetchAll(){
+  if(typeof db.rpc==='function'&&capabilities.transactional!==false){const response=await db.rpc('planner_sync_snapshot');
+   if(['PGRST202','42883'].includes(response.error?.code)&&capabilities.transactional!==true)capabilities.transactional=false;
+   else{const data=syncThrow(response);if(!Array.isArray(data?.rows)||data.rows.some(e=>!syncTables[e.table]||e.row?.user_id!==id))throw Error('Invalid account snapshot.');capabilities.transactional=true;capabilities.customRecipes=true;cloudHistory=Number(data.history)||0;serverRevision=Number(data.revision)||0;return data.rows;}
+  }else if(typeof db.rpc!=='function')capabilities.transactional=false;
+  return syncFetchAll(db,id,capabilities);
+ }
+ async function applyOperation(key,op,held=false){
+  if(capabilities.transactional){const operation=held?{table:op.table,kind:'hold',original:op}:op;const p_id=await operationHash(key,operation);const result=syncThrow(await db.rpc('planner_apply_operation',{p_id,p_device:device,p_operation:operation}));if(!['applied','merged','superseded','no_change','rejected','held'].includes(result?.outcome))throw Error('Unrecognized synchronization response.');return result;}
+  if(held)return {outcome:'held',detail:'Dependency failed; retained in recovery'};
+  if(op.kind==='move')throw Error('Apply migration 15 before synchronizing the new cooking order.');
+  const result=await syncApply(db,op);return {outcome:result.decision.kind==='conflict'?'superseded':'applied',previous:result.current,result:result.current};
+ }
  async function drain(){
-  // Same-origin tabs share the durable journal. Web Locks serialize their writes when available.
-  const work=async()=>{for(const [key,original] of queued()){
-   let ops=readJson(key)||[];while(ops.length&&!closed){const op=ops[0];if(!syncTables[op.table]||(op.after||op.before)?.user_id!==id)throw Error('Invalid synchronization journal.');
-    const result=await syncApply(db,op);if(result.decision.kind==='conflict')archive('concurrent-edit',{operation:op,server:result.current},key.slice(journalPrefix.length)+'-'+ops.length);
+  // Serialize same-browser tabs and deduplicate ambiguous network retries on the server.
+  const work=async()=>{for(const [key] of queued()){
+   const failed=recover().filter(x=>x.value?.blockingKeys?.includes(key)&&x.value.operation).map(x=>x.value.operation);
+   let ops=readJson(key);if(ops===null)continue;
+   if(!Array.isArray(ops)){archive('invalid-journal',{key,raw:storage.getItem(key)});storage.removeItem(key);continue;}
+   while(ops.length&&!closed){const saved=ops[0],op=saved?.heldOperation||saved;
+    if(!op||!Object.hasOwn(syncTables,op.table)||opOwner(op)!==id){archive('invalid-operation',{operation:op},key.slice(journalPrefix.length)+'-'+ops.length);}
+    else{
+     let result;const held=!!saved?.heldOperation||dependentOperation(op,failed);
+     if(held&&!saved.heldOperation){ops[0]={heldOperation:op};storage.setItem(key,JSON.stringify(ops));}
+     try{result=await applyOperation(key,op,held);}catch(e){
+      // Legacy deterministic DB constraints are isolated too. Transport and
+      // permission/schema errors are not discarded or guessed at.
+      if(/^(22|23)/.test(e.code||''))result={outcome:'rejected',detail:(e.code||'')+': '+e.message};else {e.message=op.table+' ('+(op.kind||(!op.after?'delete':!op.before?'insert':'update'))+'): '+e.message;throw e;}
+     }
+     if(['rejected','held','superseded'].includes(result.outcome)){
+      archive(result.outcome==='superseded'?'concurrent-edit':result.outcome==='held'?'dependency-held':'rejected-operation',{operation:op,server:result.previous,result:result.result,detail:result.detail,revision:result.revision,...(['rejected','held'].includes(result.outcome)?{blockingKeys:queued().map(([k])=>k)}:{})},key.slice(journalPrefix.length)+'-'+ops.length);
+      if(result.outcome==='rejected'||result.outcome==='held')failed.push(op);
+     }
+    }
     ops=ops.slice(1);if(ops.length)storage.setItem(key,JSON.stringify(ops));else storage.removeItem(key);
    }
   }};
   if(globalThis.navigator?.locks)await navigator.locks.request(prefix+'writer',work);else await work();
  }
- async function refresh(){if(closed)return;if(running)return running;
-  running=(async()=>{try{await drain();const generation=dirty;const fresh=await syncFetchAll(db,id,capabilities);if(closed)return;if(dirty!==generation||queued().length){schedule();return;}rows=fresh;lastError='';onRemote();}
-   catch(e){lastError=e.message||'Database synchronization failed.';throw e;}
+ async function refresh(){if(closed||repairing||!started)return;if(running)return running;
+  running=(async()=>{try{await drain();const generation=dirty;const fresh=await fetchAll();if(closed)return;if(dirty!==generation||queued().length){schedule();return;}rows=fresh;lastError='';onRemote();}
+   catch(e){lastError=[e.code,e.message||'Database synchronization failed.'].filter(Boolean).join(': ');throw e;}
    finally{running=null;status();}})();status();return running;
  }
  async function start(){
-  rows=await syncFetchAll(db,id,capabilities);
+  rows=await fetchAll();
   if(!storage.getItem(prefix+'initialized')){
    const local=localSnapshot(),entries=localEntries(local);const hasLocal=entries.length>0;
    if(hasLocal){if(!storage.getItem(archivePrefix+'initial-browser-backup'))archive('pre-sync-browser-data',local,'initial-browser-backup');
     if(!rows.length&&!queued().length&&confirmImport())enqueue(entries.map(e=>({table:e.table,before:null,after:e.row})));
    }
-   // Stage the profile in the same durable journal before marking initialization.
-   if(!rows.some(e=>e.table==='profiles')&&!queued().some(([,ops])=>ops.some(o=>o.table==='profiles'))){
+   if(!rows.some(e=>e.table==='profiles')&&!queued().some(([,ops])=>Array.isArray(ops)&&ops.some(o=>o?.table==='profiles'))){
     const z=syncZip(local.context.zip)&&validZips.has(local.context.zip)?local.context.zip:initialZip;
     enqueue([{table:'profiles',before:null,after:{user_id:id,username:account.name,active_zip:z}}]);
    }
    storage.setItem(prefix+'initialized','1');
-  }else if(!rows.some(e=>e.table==='profiles')&&!queued().some(([,ops])=>ops.some(o=>o.table==='profiles'))){enqueue([{table:'profiles',before:null,after:{user_id:id,username:account.name,active_zip:initialZip}}]);}
-  await drain();rows=await syncFetchAll(db,id,capabilities);started=true;
-  try{await db.realtime.setAuth();if(closed)return;channel=db.channel('meal-planner:user:'+id,{config:{private:true}}).on('broadcast',{event:'planner_changed'},()=>schedule(450)).subscribe(s=>{if(s==='SUBSCRIBED')schedule(100);});}catch{/* API polling remains active */}
+  }else if(!rows.some(e=>e.table==='profiles')&&!queued().some(([,ops])=>Array.isArray(ops)&&ops.some(o=>o?.table==='profiles'))){enqueue([{table:'profiles',before:null,after:{user_id:id,username:account.name,active_zip:initialZip}}]);}
+  // A normal login with an empty journal needs only one account snapshot.
+  if(queued().length){await drain();rows=await fetchAll();}started=true;
+  // Do not delay the homepage waiting for a WebSocket connection.
+  Promise.resolve().then(async()=>{try{await db.realtime.setAuth();if(closed)return;channel=db.channel('meal-planner:user:'+id,{config:{private:true}}).on('broadcast',{event:'planner_changed'},()=>schedule(450)).subscribe(s=>{if(s==='SUBSCRIBED')schedule(100);});}catch{/* API polling remains active */}});
   poll=setInterval(()=>{if(!globalThis.document?.hidden)schedule(0);},60000);status();
  }
  function recover(){return keys().filter(k=>k.startsWith(archivePrefix)||k.startsWith(journalPrefix)).map(k=>({key:k,value:readJson(k)}));}
- return {start,refresh,snapshot:z=>plannerDecode(rows,z),hasZip:z=>rows.some(e=>e.table==='preferences'&&e.row.zip_code===z),initializeShared(s){const scope='zip:';const actual=rows.filter(e=>e.row.zip_code==='').map(e=>({table:e.table,row:syncValues(e.row)}));displayBaseline(scope,actual);capture(scope,plannerZipRows(id,'',s));},zipCodes:()=>[...new Set(rows.map(e=>e.row.zip_code).filter(syncZip))],
+ async function cloudRecovery(){if(!capabilities.transactional)return [];const result=[];for(let offset=0;;offset+=500){const page=syncThrow(await db.from('planner_sync_history').select('*').eq('user_id',id).order('server_revision').range(offset,offset+499));result.push(...page);if(page.length<500)break;}return result;}
+ async function forceSync(){if(closed||repairing)return;if(running)try{await running;}catch{}try{if(db.auth?.refreshSession){const r=await db.auth.refreshSession();syncThrow(r);if((r.data?.user?.id||r.data?.session?.user?.id)!==id)throw Error('Account changed; log in again.');}await refresh();}catch(e){lastError=[e.code,e.message].filter(Boolean).join(': ');status();throw e;}}
+ async function repair(){
+  if(closed||repairing)throw Error('Synchronization is not available.');repairing=true;clearTimeout(timer);status();
+  try{if(running)try{await running;}catch{}const work=async()=>{
+    // Preserve the complete queue and local account snapshot before changing anything.
+    const fresh=await fetchAll();const pending=queued();archive('repair-backup',{snapshot:localSnapshot(),pending:pending.map(([key,value])=>({key,value})),serverRevision});
+    for(const [key] of pending)storage.removeItem(key);rows=fresh;baselines.clear();virtuals.clear();lastError='';dirty++;};
+   if(globalThis.navigator?.locks)await navigator.locks.request(prefix+'writer',work);else await work();
+  }finally{repairing=false;status();}
+ }
+ return {start,refresh,forceSync,repair,cloudRecovery,localBackup:localSnapshot,snapshot:z=>plannerDecode(rows,z),hasZip:z=>rows.some(e=>e.table==='preferences'&&e.row.zip_code===z),initializeShared(s){const scope='zip:';const actual=rows.filter(e=>e.row.zip_code==='').map(e=>({table:e.table,row:syncValues(e.row)}));displayBaseline(scope,actual);capture(scope,plannerZipRows(id,'',s));},zipCodes:()=>[...new Set(rows.map(e=>e.row.zip_code).filter(syncZip))],
   showZip(z,s){displayBaseline('zip:'+z,plannerZipRows(id,z,s));},ensureZip(z,s){if(!baselines.has('zip:'+z))displayBaseline('zip:'+z,plannerZipRows(id,z,s));},showPersonal(e){displayBaseline('personal',plannerPersonalRows(id,e));},showProfile(p){displayBaseline('profile',p?[{table:'profiles',row:syncValues(p)}]:[]);},
-  saveZip(z,s){capture('zip:'+z,plannerZipRows(id,z,s));},savePersonal(e){if(capabilities.customRecipes!==true&&Object.keys(e.customRecipes||{}).length)throw Error('Apply the custom recipes database migration first.');capture('personal',plannerPersonalRows(id,e));},saveProfile(z){if(!validZips.has(z))throw Error('Invalid ZIP.');capture('profile',[{table:'profiles',row:{user_id:id,username:account.name,active_zip:z}}]);},
+  saveZip(z,s,options){capture('zip:'+z,plannerZipRows(id,z,s),options);},savePersonal(e,options){if(capabilities.customRecipes!==true&&Object.keys(e.customRecipes||{}).length)throw Error('Apply the custom recipes database migration first.');capture('personal',plannerPersonalRows(id,e),options);},saveProfile(z){if(!validZips.has(z))throw Error('Invalid ZIP.');capture('profile',[{table:'profiles',row:{user_id:id,username:account.name,active_zip:z}}]);},
   recover,status,async stop(){closed=true;clearTimeout(timer);clearInterval(poll);if(channel)try{await db.removeChannel(channel);}catch{}if(running)try{await running;}catch{}},
-  get supportsCustomRecipes(){return capabilities.customRecipes===true;},
- get pending(){return queued().reduce((n,[,ops])=>n+ops.length,0);}};
+  get supportsCustomRecipes(){return capabilities.customRecipes===true;},get transactional(){return capabilities.transactional===true;},get pending(){return pendingCount();}};
 }

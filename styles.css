@@ -685,3 +685,16 @@ html #customRecipeDialog,html #customRecipeDialog .dialog-head{background:var(--
 @media(max-width:500px){.recipe-editor-form{padding:12px;gap:14px}.recipe-editor-basics{grid-template-columns:minmax(0,1fr) 84px;gap:8px}.recipe-editor-actions{bottom:-12px}.recipe-editor-measures label{flex-basis:100px}}
 
 html #customRecipeDialog .recipe-editor-form{background:var(--card);color:var(--ink)}
+
+/* 4.5.18: retain the seasonal scene through authentication and account loading. */
+body[data-loading=true] #authScreen,body[data-loading=true] #welcome,body[data-loading=true] #plannerApp{visibility:hidden!important;pointer-events:none!important}
+.transition-loading{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:auto;touch-action:none;background:transparent}
+.transition-loading[hidden]{display:none!important}
+.transition-spinner{width:26px;height:26px;border:2px solid #ffffff30;border-top-color:#fff;border-radius:50%;opacity:0;transition:opacity .2s;animation:planner-loading-spin .9s linear infinite}
+.transition-loading.show-indicator .transition-spinner{opacity:.85}
+@keyframes planner-loading-spin{to{transform:rotate(360deg)}}
+#authScreen,#welcome,#plannerApp{transition:opacity .24s ease,transform .24s ease}
+.transition-arrive{opacity:0;transform:translateY(4px)}
+.sync-popover{overflow-wrap:anywhere;max-height:min(70vh,440px);overflow:auto}
+.sync-popover [data-sync-repair],.sync-popover [data-sync-retry],.sync-popover [data-sync-recovery]{width:100%;min-height:44px}
+@media(prefers-reduced-motion:reduce){.transition-spinner{animation:none;border-color:#ffffff80}.transition-arrive{opacity:1;transform:none}#authScreen,#welcome,#plannerApp{transition:none}}
